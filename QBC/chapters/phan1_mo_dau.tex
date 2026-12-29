@@ -1,0 +1,67 @@
+% =============================================================================
+% PHẦN MỘT: MỞ ĐẦU
+% =============================================================================
+\chapter*{PHẦN MỘT: MỞ ĐẦU}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHẦN MỘT: MỞ ĐẦU}
+
+% Đặt lại bộ đếm để mục đánh số 1..6 và Bảng đánh số 1, 2... (tránh 0.1)
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{p1.\arabic{section}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\theHtable}{p1.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\theHfigure}{p1.\arabic{figure}}
+
+\section{Đặt vấn đề}
+\textit{[Hướng dẫn: Nêu bối cảnh thực tế của lĩnh vực đề tài, những khó khăn/bất cập của quy trình thủ công hiện tại và lý do cấp thiết phải xây dựng hệ thống website.]}
+
+\section{Ý nghĩa lý thuyết, thực tiễn của đề tài}
+\subsection{Ý nghĩa lý thuyết}
+\textit{[Hướng dẫn: Trình bày đóng góp về mặt kiến thức, áp dụng quy trình phân tích thiết kế hệ thống thông tin và công nghệ ASP.NET Web Forms, SQL Server.]}
+
+\subsection{Ý nghĩa thực tiễn}
+\textit{[Hướng dẫn: Trình bày lợi ích cụ thể cho người dùng, đơn vị/cửa hàng áp dụng (tiết kiệm thời gian, hạn chế sai sót, quản lý tập trung, dễ mở rộng).]}
+
+\section{Mục tiêu của đề tài}
+\textit{[Hướng dẫn: Liệt kê các mục tiêu cụ thể mà nhóm cần đạt được khi hoàn thiện website (về nghiệp vụ, kỹ thuật, giao diện, bảo mật và cơ sở dữ liệu).]}
+\begin{itemize}
+    \item \textit{Mục tiêu 1: ...}
+    \item \textit{Mục tiêu 2: ...}
+    \item \textit{Mục tiêu 3: ...}
+\end{itemize}
+
+\section{Phạm vi của đề tài}
+\textit{[Hướng dẫn: Xác định rõ đối tượng người dùng, các chức năng nằm trong phạm vi thực hiện của bài tập lớn và các nội dung chưa triển khai (ví dụ: thanh toán thật qua cổng ngân hàng, ứng dụng di động gốc).]}
+
+\section{Các phương pháp nghiên cứu}
+Để thực hiện đề tài, nhóm sử dụng kết hợp hai nhóm phương pháp chính sau đây:
+\begin{itemize}
+    \item \textbf{Phương pháp nghiên cứu lý thuyết:} Tìm hiểu tài liệu về công nghệ ASP.NET Web Forms, ngôn ngữ C\#, cơ chế quản lý trạng thái, hệ quản trị cơ sở dữ liệu (CSDL) Microsoft SQL Server và phương pháp phân tích thiết kế hệ thống theo hướng đối tượng.
+    \item \textbf{Phương pháp nghiên cứu thực nghiệm:} Khảo sát nghiệp vụ thực tế, xây dựng mô hình CSDL, lập trình các chức năng theo từng phân hệ, chạy kiểm thử và hiệu chỉnh chương trình dựa trên kết quả thực nghiệm.
+\end{itemize}
+
+\section{Kế hoạch thực hiện đề tài}
+Lộ trình triển khai bài tập lớn của nhóm được phân chia theo từng giai đoạn cụ thể như trình bày tại Bảng~\ref{tab:ke_hoach}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kế hoạch thực hiện đề tài bài tập lớn}\label{tab:ke_hoach}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\textwidth}{c l X l}
+        \toprule
+        \textbf{STT} & \textbf{Thời gian} & \textbf{Nội dung công việc thực hiện} & \textbf{Người thực hiện} \\
+        \midrule
+        1 & Tuần 1--2 & Khảo sát đề tài, thu thập yêu cầu nghiệp vụ và tài liệu ASP.NET Web Forms, SQL Server & Cả nhóm \\
+        2 & Tuần 3--4 & Phân tích thiết kế hệ thống (Use Case, Activity, ERD) và xây dựng CSDL (\texttt{script.sql}) & Cả nhóm \\
+        3 & Tuần 5--8 & Lập trình các phân hệ chức năng người dùng, quản trị và các module xử lý chính & Theo phân công \\
+        4 & Tuần 9 & Tích hợp, kiểm thử chức năng, rà soát bảo mật cơ bản và hiệu chỉnh giao diện & Cả nhóm \\
+        5 & Tuần 10 & Hoàn thiện quyển báo cáo, slide PowerPoint và chuẩn bị demo trên lớp & Cả nhóm \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

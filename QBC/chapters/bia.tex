@@ -1,0 +1,66 @@
+% =============================================================================
+% TRANG BÌA BÁO CÁO BÀI TẬP LỚN (CHUẨN ĐH ĐỒNG THÁP)
+% =============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    % Khung viền đôi trang bìa bằng TikZ
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt, color=dthuBlue]
+            ($(current page.north west) + (2.4cm,-1.8cm)$)
+            rectangle
+            ($(current page.south east) + (-1.6cm,1.8cm)$);
+        \draw[line width=0.6pt, color=dthuBlue]
+            ($(current page.north west) + (2.55cm,-1.95cm)$)
+            rectangle
+            ($(current page.south east) + (-1.75cm,1.95cm)$);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.3cm}
+    {\fontsize{13}{16}\selectfont\textbf{\TenTruong}\par}
+    \vspace{4pt}
+    {\fontsize{13}{16}\selectfont\textbf{\TenKhoa}\par}
+
+    \vspace{0.6cm}
+    \includegraphics[width=3.2cm]{logokonen.png}
+
+    \vspace{1.2cm}
+    {\fontsize{16}{20}\selectfont\textbf{BÁO CÁO BÀI TẬP LỚN MÔN HỌC}\par}
+    \vspace{0.35cm}
+    {\fontsize{17}{21}\selectfont\textbf{\TenMonHoc}\par}
+
+    \vspace{0.7cm}
+    {\fontsize{13}{16}\selectfont Lớp: \LopHoc\ -- Chuyên ngành: \ChuyenNganh\par}
+
+    \vspace{1.2cm}
+    \begin{flushleft}
+        \hspace{1.0cm}{\fontsize{13}{16}\selectfont\textbf{Đề tài:}\par}
+    \end{flushleft}
+    \vspace{0.25cm}
+    \begin{minipage}{0.86\textwidth}
+        \centering
+        {\fontsize{16}{22}\selectfont\textbf{\TenDeTai}\par}
+    \end{minipage}
+
+    \vfill
+
+    \begin{flushleft}
+        \hspace{1.2cm}
+        \begin{minipage}{0.82\textwidth}
+            \fontsize{12.5}{18}\selectfont
+            \textbf{GVHD:} \TenGVHD \\[0.4cm]
+            \textbf{Thành viên nhóm:}
+            \begin{itemize}[leftmargin=1.4cm, label={}, itemsep=4pt, topsep=4pt]
+                \item \SVMot
+                \item \SVHai
+                \item \SVBa
+            \end{itemize}
+        \end{minipage}
+    \end{flushleft}
+
+    \vfill
+
+    {\fontsize{12.5}{15}\selectfont\textbf{\NgayThangNam}\par}
+    \vspace*{0.4cm}
+\end{titlepage}

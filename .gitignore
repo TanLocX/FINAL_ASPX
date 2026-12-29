@@ -1,0 +1,28 @@
+# Visual Studio / ASP.NET Web Forms (.NET Framework)
+**/bin/
+**/obj/
+**/packages/
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# LaTeX temporary build files
+QBC/*.aux
+QBC/*.bbl
+QBC/*.blg
+QBC/*.fdb_latexmk
+QBC/*.fls
+QBC/*.lof
+QBC/*.log
+QBC/*.lot
+QBC/*.out
+QBC/*.synctex.gz
+QBC/*.toc
+QBC/*.xdv

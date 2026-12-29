@@ -1,0 +1,64 @@
+% =============================================================================
+% PHỤ LỤC
+% =============================================================================
+\clearpage
+\chapter*{PHỤ LỤC}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{pl.\arabic{section}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{PL.\arabic{table}}
+\renewcommand{\theHtable}{pl.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{PL.\arabic{figure}}
+\renewcommand{\theHfigure}{pl.\arabic{figure}}
+
+\section{Hướng dẫn sử dụng}
+\subsection{Cài đặt và cấu hình chương trình}
+\begin{enumerate}
+    \item Mở SQL Server Management Studio (phiên bản 2016 trở lên) và thực thi tệp \texttt{script.sql} để khởi tạo cơ sở dữ liệu cùng dữ liệu mẫu.
+    \item Giải nén mã nguồn dự án và mở tệp solution (\texttt{.sln}) bằng Visual Studio 2019 trở lên.
+    \item Cập nhật chuỗi kết nối (\texttt{connectionStrings}) trong tệp \texttt{Web.config} cho phù hợp với tên máy chủ SQL Server trên máy chạy demo.
+    \item Nhấn \texttt{F5} (hoặc \texttt{Ctrl+F5}) để biên dịch và chạy ứng dụng trên trình duyệt.
+\end{enumerate}
+
+\subsection{Hướng dẫn thao tác theo vai trò}
+\textit{[Hướng dẫn: Ghi rõ tài khoản demo (User / Admin) và các bước thao tác chính cho từng vai trò.]}
+\begin{itemize}
+    \item \textbf{Người dùng (User):} \textit{<Tài khoản demo và hướng dẫn các bước thao tác chính>}
+    \item \textbf{Quản trị viên (Admin):} \textit{<Tài khoản demo và hướng dẫn quản trị, xem thống kê>}
+\end{itemize}
+
+\section{Bảng phân công công việc}
+Nhiệm vụ của từng thành viên trong nhóm thực hiện bài tập lớn được phân công cụ thể như trình bày tại Bảng~\ref{tab:phan_cong}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng phân công công việc của các thành viên trong nhóm}\label{tab:phan_cong}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{c p{4.6cm} X c}
+        \toprule
+        \textbf{STT} & \textbf{MSSV -- Họ và tên sinh viên} & \textbf{Nội dung công việc thực hiện} & \textbf{Tỷ lệ} \\
+        \midrule
+        1 & \SVMot & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\[6pt]
+        2 & \SVHai & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\[6pt]
+        3 & \SVBa  & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Các biểu mẫu của hệ thống}
+\textit{[Hướng dẫn: Chèn ảnh hoặc mẫu thiết kế các biểu mẫu đầu ra như hóa đơn, đơn đặt hàng, phiếu xác nhận, biên bản bàn giao...]}
+
+Một biểu mẫu tiêu biểu được xuất từ hệ thống (ví dụ: hóa đơn / đơn đặt hàng) được trình bày tại Hình~\ref{fig:bieu_mau_hoadon}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/bieu\_mau\_hoa\_don.png}\\Biểu mẫu hóa đơn / đơn đặt hàng của hệ thống}
+    \caption{Mẫu hóa đơn / đơn đặt hàng của hệ thống}\label{fig:bieu_mau_hoadon}
+\end{figure}

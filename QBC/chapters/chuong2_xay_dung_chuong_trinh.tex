@@ -1,0 +1,253 @@
+% =============================================================================
+% CHƯƠNG 2: XÂY DỰNG CHƯƠNG TRÌNH
+% =============================================================================
+\chapter{XÂY DỰNG CHƯƠNG TRÌNH}\label{chap:xay_dung}
+
+\section{Đặc tả bài toán}\label{sec:dac_ta}
+\textit{[Hướng dẫn: Mô tả tổng quan bài toán nghiệp vụ theo yêu cầu môn Phân tích thiết kế hệ thống thông tin (PTTK HTTT), liệt kê rõ chức năng cho từng nhóm tác nhân.]}
+
+\begin{itemize}
+    \item \textbf{Khách hàng / Người dùng cuối:} \textit{<Mô tả các chức năng: xem danh mục, tìm kiếm, đăng ký/đăng nhập, thực hiện nghiệp vụ chính, theo dõi lịch sử...>}
+    \item \textbf{Nhân viên (nếu có):} \textit{<Mô tả các chức năng xử lý đơn/phiếu, cập nhật trạng thái...>}
+    \item \textbf{Quản trị viên (Admin):} \textit{<Mô tả các chức năng quản lý danh mục, sản phẩm/dữ liệu nghiệp vụ, tài khoản, phân quyền, thống kê...>}
+\end{itemize}
+
+\section{Phân tích thiết kế hệ thống}\label{sec:pttk}
+\textit{[Hướng dẫn: Trình bày đầy đủ các sơ đồ phân tích như môn PTTK HTTT đã học. Ưu tiên xuất sơ đồ dạng vector (\texttt{.pdf}) hoặc ảnh PNG sắc nét, đặt vào thư mục \texttt{images/}.]}
+
+\subsection{Sơ đồ hệ thống}
+Tổng quan cấu trúc chức năng theo từng nhóm người dùng của hệ thống được minh họa tại Hình~\ref{fig:so_do_he_thong}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/so\_do\_he\_thong.png} (hoặc \texttt{.pdf})\\Sơ đồ phân rã chức năng / Sơ đồ hệ thống}
+    \caption{Sơ đồ tổng quan các chức năng của hệ thống}\label{fig:so_do_he_thong}
+\end{figure}
+
+\subsection{Sơ đồ Use Case}
+\subsubsection{Sơ đồ Use Case tổng quát}
+Mối quan hệ giữa các tác nhân (Actor) và các ca sử dụng (Use Case) chính của hệ thống được thể hiện tại Hình~\ref{fig:usecase_tong_quat}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.5cm}{Chèn ảnh tại \texttt{images/usecase\_tong\_quat.png}\\Sơ đồ Use Case tổng quát của hệ thống}
+    \caption{Sơ đồ Use Case tổng quát}\label{fig:usecase_tong_quat}
+\end{figure}
+
+\subsubsection{Sơ đồ Use Case thành phần}
+\textit{[Hướng dẫn: Nhân bản khối mô tả và hình dưới đây cho từng Use Case quan trọng: Đăng nhập, Quản lý dữ liệu chính, Nghiệp vụ đặt/xử lý đơn, Quản lý người dùng...]}
+
+\begin{itemize}
+    \item \textbf{Tác nhân:} \textit{<Tên tác nhân thực hiện>}
+    \item \textbf{Điều kiện tiên quyết:} \textit{<Ví dụ: Người dùng đã có tài khoản và đăng nhập thành công>}
+    \item \textbf{Mô tả:} \textit{<Mô tả ngắn gọn luồng chính và các trường hợp ngoại lệ>}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{4.2cm}{Chèn ảnh tại \texttt{images/usecase\_thanh\_phan\_1.png}\\Use Case thành phần: <Tên Use Case>}
+    \caption{Sơ đồ Use Case thành phần mẫu}\label{fig:usecase_tp1}
+\end{figure}
+
+\subsection{Sơ đồ hoạt động (Activity Diagram)}
+\textit{[Hướng dẫn: Vẽ sơ đồ hoạt động cho chức năng đăng nhập và các quy trình nghiệp vụ cốt lõi.]}
+
+Luồng xử lý của chức năng đăng nhập và phân quyền truy cập được mô tả chi tiết tại Hình~\ref{fig:activity_login}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/activity\_dang\_nhap.png}\\Sơ đồ hoạt động chức năng Đăng nhập}
+    \caption{Sơ đồ hoạt động chức năng đăng nhập}\label{fig:activity_login}
+\end{figure}
+
+\subsection{Sơ đồ thành phần / Sơ đồ lớp}
+Kiến trúc thành phần phần mềm và mối liên hệ giữa các lớp xử lý trong ứng dụng được minh họa tại Hình~\ref{fig:component_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{4.8cm}{Chèn ảnh tại \texttt{images/component\_diagram.png}\\Sơ đồ thành phần / Sơ đồ lớp (Component / Class Diagram)}
+    \caption{Sơ đồ thành phần của hệ thống}\label{fig:component_diagram}
+\end{figure}
+
+\section{Thiết kế cơ sở dữ liệu}\label{sec:thiet_ke_csdl}
+
+\subsection{Thiết kế dữ liệu vật lý -- PDM}
+\textit{[Hướng dẫn: Trình bày lần lượt từng bảng dữ liệu theo đúng mẫu của Khoa. Mỗi bảng gồm: (1) tên và chức năng bảng, (2) bảng lưu trữ dữ liệu minh họa các thuộc tính, và (3) bảng cấu trúc đủ 5 cột: STT, Tên trường, Kiểu dữ liệu, Ràng buộc, Mô tả.]}
+
+\subsubsection{Bảng NGUOIDUNG: Lưu trữ thông tin tài khoản và phân quyền}
+Bảng \texttt{NGUOIDUNG} dùng để lưu trữ thông tin đăng nhập, hồ sơ cơ bản và vai trò phân quyền của người dùng trong hệ thống. Các thuộc tính của bảng được thể hiện gọn trong Bảng~\ref{tab:pdm_nguoidung_dl}, và đặc tả cấu trúc chi tiết được trình bày tại Bảng~\ref{tab:pdm_nguoidung}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu của bảng \texttt{NGUOIDUNG}}\label{tab:pdm_nguoidung_dl}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+        \toprule
+        \textbf{MaND} & \textbf{TenDangNhap} & \textbf{MatKhau} & \textbf{HoTen} & \textbf{VaiTro} & \textbf{TrangThai} \\
+        \midrule
+        \textit{1} & \textit{admin} & \textit{<hash>} & \textit{Quản trị viên} & \textit{Admin} & \textit{1} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{NGUOIDUNG}}\label{tab:pdm_nguoidung}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{c l l l X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{MaND} & \texttt{INT} & PK, IDENTITY & Mã người dùng (tự tăng) \\
+        2 & \texttt{TenDangNhap} & \texttt{VARCHAR(50)} & UNIQUE, NOT NULL & Tên tài khoản đăng nhập \\
+        3 & \texttt{MatKhau} & \texttt{VARCHAR(255)} & NOT NULL & Mật khẩu đã băm bảo mật \\
+        4 & \texttt{HoTen} & \texttt{NVARCHAR(100)} & NOT NULL & Họ và tên đầy đủ \\
+        5 & \texttt{VaiTro} & \texttt{VARCHAR(20)} & NOT NULL, CHECK & Vai trò (\texttt{Admin}/\texttt{User}) \\
+        6 & \texttt{TrangThai} & \texttt{BIT} & DEFAULT 1 & Trạng thái hoạt động \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bảng <TENBANG\_MAU>: <Mô tả chức năng bảng>}
+\textit{[Hướng dẫn: Nhân bản mẫu dưới đây cho toàn bộ các bảng nghiệp vụ còn lại của đề tài.]} Danh sách thuộc tính và đặc tả cấu trúc minh họa được trình bày tại Bảng~\ref{tab:pdm_mau_dl} và Bảng~\ref{tab:pdm_mau}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu của bảng \texttt{<TENBANG\_MAU>}}\label{tab:pdm_mau_dl}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+        \toprule
+        \textbf{<MaChinh>} & \textbf{<Ten>} & \textbf{<MaND>} & \textbf{<NgayTao>} & \textbf{<GhiChu>} \\
+        \midrule
+        \textit{\ldots} & \textit{\ldots} & \textit{\ldots} & \textit{\ldots} & \textit{\ldots} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{<TENBANG\_MAU>}}\label{tab:pdm_mau}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{c l l l X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{<MaChinh>} & \texttt{INT} & PK, IDENTITY & Khóa chính của bảng \\
+        2 & \texttt{<Ten>} & \texttt{NVARCHAR(150)} & NOT NULL & Tên đối tượng nghiệp vụ \\
+        3 & \texttt{<MaND>} & \texttt{INT} & FK (\texttt{NGUOIDUNG}) & Mã người dùng liên quan \\
+        4 & \texttt{<NgayTao>} & \texttt{DATETIME} & DEFAULT \texttt{GETDATE()} & Ngày giờ tạo bản ghi \\
+        5 & \texttt{<GhiChu>} & \texttt{NVARCHAR(500)} & NULL & Thông tin ghi chú thêm \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Các ràng buộc toàn vẹn trên dữ liệu}
+\begin{itemize}
+    \item \textbf{Ràng buộc tham chiếu:} \textit{<Liệt kê các khóa ngoại FK giữa các bảng, ví dụ: khóa ngoại \texttt{MaND} ở bảng \texttt{<TENBANG\_MAU>} tham chiếu tới \texttt{MaND} của \texttt{NGUOIDUNG}.>}
+    \item \textbf{Ràng buộc miền giá trị:} \textit{<Liệt kê các ràng buộc \texttt{CHECK}, ví dụ: số lượng $\ge 0$, đơn giá $> 0$, giá trị cột \texttt{VaiTro} chỉ nhận tập giá trị hợp lệ.>}
+    \item \textbf{Các ràng buộc dữ liệu khác:} \textit{<Liệt kê các ràng buộc duy nhất (\texttt{UNIQUE}), nghiệp vụ liên bảng hoặc ràng buộc thời gian nếu có.>}
+\end{itemize}
+
+\subsection{Diagram}
+Sơ đồ quan hệ giữa các bảng dữ liệu (Database Diagram / ERD) được kết xuất từ SQL Server Management Studio được trình bày tại Hình~\ref{fig:erd_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.5cm}{Chèn ảnh tại \texttt{images/database\_diagram.png}\\Database Diagram xuất từ SQL Server}
+    \caption{Sơ đồ quan hệ cơ sở dữ liệu (Database Diagram)}\label{fig:erd_diagram}
+\end{figure}
+
+\section{Các giải thuật, module xử lý tiêu biểu}\label{sec:giai_thuat}
+\textit{[Hướng dẫn: Trình bày 2--3 kỹ thuật hoặc giải thuật nổi bật nhất của đề tài (khớp với phần slide báo cáo 15 phút trên lớp).]}
+
+\subsection{Module tìm kiếm, lọc và phân trang dữ liệu}
+\begin{itemize}
+    \item \textbf{Mục tiêu:} Cho phép người dùng tra cứu nhanh, kết hợp lọc đa tiêu chí và phân trang trực tiếp để tối ưu tốc độ hiển thị.
+    \item \textbf{Đầu vào:} Từ khóa tìm kiếm, tiêu chí lọc, chỉ số trang hiện tại và số bản ghi trên mỗi trang.
+    \item \textbf{Các bước xử lý:} Kiểm tra đầu vào $\rightarrow$ Truy vấn có tham số (hoặc các toán tử LINQ \texttt{Where}, \texttt{Contains}, \texttt{OrderBy}) $\rightarrow$ Phân trang dữ liệu $\rightarrow$ Hiển thị lên điều khiển \texttt{GridView} hoặc \texttt{Repeater}.
+\end{itemize}
+
+\subsection{Module xác thực, phân quyền và xử lý nghiệp vụ cốt lõi}
+Đoạn mã~\ref{lst:auth_sample} minh họa cách bố trí khối mã nguồn C\# chống ngắt đôi trang bằng môi trường \texttt{minipage}. Nhóm có thể thay thế bằng hàm xử lý nghiệp vụ đặc trưng của đề tài.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language={[Sharp]C}, caption={Minh họa kiểm tra phiên đăng nhập và phân quyền trang quản trị}, label={lst:auth_sample}]
+protected void Page_Load(object sender, EventArgs e)
+{
+    if (Session["UserName"] == null || Session["Role"] == null)
+    {
+        Response.Redirect("~/Login.aspx");
+        return;
+    }
+
+    string role = Session["Role"].ToString();
+    if (!string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase))
+    {
+        Response.Redirect("~/AccessDenied.aspx");
+        return;
+    }
+}
+\end{lstlisting}
+\end{minipage}
+
+\section{Phát triển hệ thống}\label{sec:phat_trien}
+
+\subsection{Công cụ và môi trường phát triển}
+Các công cụ, nền tảng và môi trường được sử dụng để xây dựng, kiểm thử và triển khai chương trình được tổng hợp tại Bảng~\ref{tab:cong_cu}.
+
+\begin{table}[H]
+    \centering
+    \caption{Danh sách công cụ và môi trường phát triển hệ thống}\label{tab:cong_cu}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Thành phần} & \textbf{Phiên bản tối thiểu} & \textbf{Vai trò trong dự án} \\
+        \midrule
+        Visual Studio & 2019 trở lên & Môi trường lập trình, thiết kế giao diện và gỡ lỗi \\
+        SQL Server & 2016 trở lên & Hệ quản trị cơ sở dữ liệu lưu trữ dữ liệu \\
+        ASP.NET Web Forms & .NET Framework 4.7.2+ & Nền tảng xây dựng ứng dụng web ASPX phía máy chủ \\
+        IIS / IIS Express & Theo Visual Studio & Máy chủ chạy thử nghiệm và triển khai ứng dụng \\
+        HTML5 / CSS3 / JS & Chuẩn hiện hành & Xây dựng giao diện và xử lý tương tác phía trình duyệt \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Một số giao diện chính của chương trình}
+\textit{[Hướng dẫn: Chụp màn hình ở độ phân giải gốc (100\%), cắt sạch thanh taskbar và các tab trình duyệt không liên quan. Mỗi hình đều kèm mô tả ngắn gọn chức năng chính.]}
+
+\subsubsection{Giao diện trang chủ người dùng}
+Trang chủ cung cấp thanh điều hướng, khu vực tìm kiếm và danh sách dữ liệu nổi bật cho người dùng như minh họa tại Hình~\ref{fig:ui_home}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_trang\_chu.png}\\Ảnh chụp giao diện trang chủ (User)}
+    \caption{Giao diện trang chủ phía người dùng}\label{fig:ui_home}
+\end{figure}
+
+\subsubsection{Giao diện trang quản trị (Admin)}
+Trang quản trị cho phép người dùng có quyền \texttt{Admin} thực hiện các thao tác tạo, đọc, cập nhật và xóa dữ liệu (CRUD), quản lý tài khoản và theo dõi báo cáo thống kê như thể hiện tại Hình~\ref{fig:ui_admin}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_admin.png}\\Ảnh chụp giao diện trang quản trị (Admin)}
+    \caption{Giao diện trang quản trị hệ thống}\label{fig:ui_admin}
+\end{figure}
+
+\subsubsection{Các giao diện tiêu biểu khác}
+\textit{[Hướng dẫn: Bổ sung thêm các màn hình nổi bật nhất của đề tài (chi tiết sản phẩm/dịch vụ, giỏ hàng/đặt hàng, trang tương tác đặc trưng, đăng nhập/đăng ký...).]} Minh họa vị trí chèn giao diện tiêu biểu tại Hình~\ref{fig:ui_other}.
+
+\begin{figure}[H]
+    \centering
+    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_tieu\_bieu.png}\\Ảnh chụp các giao diện tiêu biểu khác}
+    \caption{Giao diện chức năng tiêu biểu của chương trình}\label{fig:ui_other}
+\end{figure}

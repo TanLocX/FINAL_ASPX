@@ -1,0 +1,41 @@
+% =============================================================================
+% PHẦN HAI: NỘI DUNG -- CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+% =============================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{PHẦN HAI: NỘI DUNG}
+\begin{center}
+    {\fontsize{16}{20}\selectfont\bfseries\color{dthuBlue} PHẦN HAI: NỘI DUNG\par}
+\end{center}
+\vspace{0.5cm}
+
+% Khôi phục cách đánh số chuẩn theo chương (1.1, 1.2, Bảng 1.1, Hình 1.1...)
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\theHsection}{\thechapter.\arabic{section}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\theHtable}{\thechapter.\arabic{table}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\theHfigure}{\thechapter.\arabic{figure}}
+
+% Giữ tiêu đề PHẦN HAI và CHƯƠNG 1 chung trên cùng một trang như mẫu Word
+\begingroup
+\let\clearpage\relax
+\chapter{CƠ SỞ LÝ THUYẾT}\label{chap:ly_thuyet}
+\endgroup
+
+\textit{[Hướng dẫn: Trình bày cô đọng các lý thuyết và công nghệ thực sự được nhóm ứng dụng trong bài tập lớn. Lưu ý: lần đầu tiên xuất hiện thuật ngữ viết tắt trong nội dung, luôn viết đầy đủ kèm chữ viết tắt trong ngoặc đơn.]}
+
+\section{Tổng quan về công nghệ Web và ASP.NET Web Forms}\label{sec:ly_thuyet_webforms}
+\textit{[Hướng dẫn: Trình bày mô hình client-server qua giao thức truyền tải siêu văn bản (HyperText Transfer Protocol --- HTTP), ngôn ngữ đánh dấu siêu văn bản (HyperText Markup Language --- HTML), ngôn ngữ định kiểu trang web (Cascading Style Sheets --- CSS), khái niệm ASP.NET Web Forms (Active Server Pages Extended --- ASPX), vòng đời trang (Page Life Cycle) và ưu/nhược điểm~\cite{ms_webforms,thuan2015web}.]}
+
+\section{Ngôn ngữ C\# và cơ chế quản lý trạng thái}\label{sec:ly_thuyet_csharp}
+\textit{[Hướng dẫn: Giới thiệu vai trò của ngôn ngữ C\# trong mã xử lý phía máy chủ (code-behind) và so sánh ngắn gọn ba cơ chế quản lý trạng thái thường dùng trong Web Forms gồm \texttt{Session}, \texttt{Cookie} và \texttt{ViewState}~\cite{ms_csharp}.]}
+
+\section{Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và truy xuất dữ liệu}\label{sec:ly_thuyet_sql}
+\textit{[Hướng dẫn: Giới thiệu Microsoft SQL Server (phiên bản 2016 trở lên), ngôn ngữ truy vấn có cấu trúc (Structured Query Language --- SQL) và cơ chế kết nối/truy xuất dữ liệu được nhóm sử dụng như \texttt{ADO.NET} hoặc truy vấn tích hợp ngôn ngữ (Language Integrated Query --- LINQ) to Entities~\cite{ms_sqlserver}.]}
+
+\section{Công cụ phát triển Visual Studio và máy chủ ứng dụng IIS}\label{sec:ly_thuyet_vs}
+\textit{[Hướng dẫn: Trình bày vai trò của Visual Studio (phiên bản 2019 trở lên) trong quá trình thiết kế, lập trình, gỡ lỗi và triển khai ứng dụng trên máy chủ web Internet Information Services (IIS) hoặc IIS Express~\cite{ms_vs}.]}
+
+\section{Phân tích và thiết kế hệ thống hướng đối tượng với UML}\label{sec:ly_thuyet_uml}
+\textit{[Hướng dẫn: Giới thiệu ngôn ngữ mô hình hóa thống nhất (Unified Modeling Language --- UML) và các sơ đồ được sử dụng trong Chương~\ref{chap:xay_dung} như sơ đồ Use Case, sơ đồ hoạt động (Activity Diagram), sơ đồ thành phần (Component Diagram) và sơ đồ cơ sở dữ liệu~\cite{cuong2013uml}.]}
