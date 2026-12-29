@@ -11,7 +11,6 @@ namespace ShopVongTay
 
         protected void Page_Load(object sender, EventArgs e)
         {
-
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -22,6 +21,7 @@ namespace ShopVongTay
             var nd = csdl.NguoiDungs.FirstOrDefault(x => x.TenDangNhap == u && x.MatKhau == p);
             if (nd != null)
             {
+                Session["MaND"] = nd.MaND;
                 Session["Username"] = nd.TenDangNhap;
                 Session["HoTen"] = nd.HoTen;
                 Session["Quyen"] = nd.Quyen;

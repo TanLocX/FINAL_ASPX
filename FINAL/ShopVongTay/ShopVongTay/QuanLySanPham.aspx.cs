@@ -136,6 +136,7 @@ namespace ShopVongTay
         {
             int masp = int.Parse(e.CommandArgument.ToString());
             var sp = csdl.SanPhams.FirstOrDefault(x => x.MaSP == masp);
+            if (sp == null) return;
 
             if (e.CommandName == "Chon")
             {
@@ -164,8 +165,12 @@ namespace ShopVongTay
             }
             else if (e.CommandName == "Xoa")
             {
-                var dsct = csdl.ChiTietDonHangs.Where(x => x.MaSP == masp).ToList();
-                csdl.ChiTietDonHangs.RemoveRange(dsct);
+                if (csdl.ChiTietDonHangs.Any(x => x.MaSP == masp))
+                {
+                    lblKQ.Text = "Không thể xóa sản phẩm đã có trong đơn hàng! Bạn có thể cập nhật tồn kho về 0 để ngừng bán.";
+                    lblKQ.ForeColor = Color.Red;
+                    return;
+                }
 
                 csdl.SanPhams.Remove(sp);
                 csdl.SaveChanges();

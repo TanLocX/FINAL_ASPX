@@ -11,6 +11,7 @@ namespace ShopVongTay
 {
     public partial class AdminDashboard
     {
+        protected global::ShopVongTay.Controls.AdminNav AdminNav1;
         protected global::System.Web.UI.WebControls.DropDownList ddlNam;
         protected global::System.Web.UI.WebControls.Button btnXuatExcel;
         protected global::System.Web.UI.WebControls.Label lblTongDoanhThu;

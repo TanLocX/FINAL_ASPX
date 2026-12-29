@@ -1,14 +1,13 @@
 <%@ Page Title="Quản lý vòng tay" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
     CodeBehind="QuanLySanPham.aspx.cs" Inherits="ShopVongTay.QuanLySanPham" %>
+<%@ Register Src="~/Controls/AdminNav.ascx" TagPrefix="uc" TagName="AdminNav" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="d-flex flex-wrap gap-2 mb-4 pb-3 border-bottom">
-        <a href="AdminDashboard.aspx" class="nutvien py-1 px-3">Dashboard &amp; Thống kê</a>
-        <a href="QuanLySanPham.aspx" class="nutden py-1 px-3">Quản lý sản phẩm</a>
-        <a href="TrangChu.aspx" class="nutvien py-1 px-3">Về cửa hàng</a>
+    <div class="mb-4 pb-3 border-bottom">
+        <uc:AdminNav ID="AdminNav1" runat="server" ActiveTab="SanPham" />
     </div>
 
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
@@ -16,7 +15,7 @@
             <h3 class="fw-semibold mb-1" style="color:#1c1917;">Quản lý sản phẩm</h3>
             <div class="text-muted small">Thêm, chỉnh sửa, tìm kiếm và quản lý tồn kho các mẫu vòng tay</div>
         </div>
-        <span class="badge rounded-pill px-3 py-2 fw-medium" style="background:#f5efe6;color:#1c1917;border:1px solid #ece7df;">
+        <span class="px-3 py-1 fw-medium small" style="display:inline-block;border-radius:0;background:#f5efe6;color:#1c1917;border:1px solid #ece7df;">
             <asp:Label ID="lblTongSP" runat="server" Text="0" /> sản phẩm
         </span>
     </div>
@@ -74,8 +73,8 @@
                                 <td class="small text-muted"><%# Eval("TenLoai") %></td>
                                 <td class="small text-end gia text-nowrap"><%# Eval("Gia", "{0:N0}") %> đ</td>
                                 <td class="text-center">
-                                    <span class='badge rounded-pill fw-normal px-2 py-1'
-                                        style='<%# Convert.ToInt32(Eval("SoLuong")) < 10 ? "background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;" : "background:#f5efe6;color:#44403c;border:1px solid #e7e0d3;" %>'>
+                                    <span class='fw-normal'
+                                        style='<%# Convert.ToInt32(Eval("SoLuong")) < 10 ? "display:inline-block;font-size:12px;padding:2px 8px;border-radius:0;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;" : "display:inline-block;font-size:12px;padding:2px 8px;border-radius:0;background:#f5efe6;color:#44403c;border:1px solid #e7e0d3;" %>'>
                                         <%# Eval("SoLuong") %>
                                     </span>
                                 </td>
@@ -85,6 +84,7 @@
                                         CssClass="nutvien py-1 px-2 me-1" Style="font-size:12px;" />
                                     <asp:Button ID="btnDelete" runat="server" Text="Xóa" CommandName="Xoa"
                                         CommandArgument='<%# Eval("MaSP") %>' CausesValidation="false"
+                                        OnClientClick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');"
                                         CssClass="btn btn-outline-danger btn-sm py-1 px-2" Style="font-size:12px;" />
                                 </td>
                             </tr>
@@ -202,8 +202,10 @@
         function xemAnh() {
             var fu = document.getElementById('fuHinhAnh');
             var img = document.getElementById('imgSP');
-            img.src = URL.createObjectURL(fu.files[0]);
-            img.style.display = 'block';
+            if (fu.files && fu.files[0]) {
+                img.src = URL.createObjectURL(fu.files[0]);
+                img.style.display = 'block';
+            }
         }
     </script>
 </asp:Content>

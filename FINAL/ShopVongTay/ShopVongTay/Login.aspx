@@ -9,7 +9,7 @@
         <div class="col-md-5 col-lg-4">
             <div class="khungform p-4 p-md-5">
                 <div class="text-center mb-4">
-                    <div class="nhan-loai mb-1" style="color:#b08d57;">Shop Vòng Tay</div>
+                    <div class="nhan-loai mb-1" style="color:#b08d57;">Tiệm Vòng Tay Mộc An</div>
                     <h3 class="fw-semibold mb-0" style="color:#1c1917;">Đăng nhập</h3>
                 </div>
 
@@ -33,7 +33,15 @@
                 <asp:Button ID="btnLogin" runat="server" Text="Đăng nhập" ValidationGroup="valLogin"
                     OnClick="btnLogin_Click" CssClass="nutden w-100 mb-3" />
 
-                <asp:Label ID="lblKQ" runat="server" CssClass="fw-semibold small d-block text-center" />
+                <asp:Label ID="lblKQ" runat="server" CssClass="fw-semibold small d-block text-center mb-3" />
+
+                <div class="text-center small text-muted mb-3">
+                    Chưa có tài khoản? <a href="DangKy.aspx" style="color:#b08d57;" class="fw-semibold text-decoration-none">Đăng ký ngay</a>
+                </div>
+
+                <div class="p-2 rounded small text-muted text-center" style="background:#faf8f5;border:1px solid #ece7df;">
+                    Tài khoản mẫu: <strong>admin / 123</strong> &bull; <strong>user / 123</strong>
+                </div>
             </div>
         </div>
     </div>

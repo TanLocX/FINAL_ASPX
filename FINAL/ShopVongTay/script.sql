@@ -1,5 +1,16 @@
+USE master;
+GO
+
+IF DB_ID(N'ShopVongTay') IS NOT NULL
+BEGIN
+    ALTER DATABASE ShopVongTay SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE ShopVongTay;
+END
+GO
+
 CREATE DATABASE ShopVongTay;
 GO
+
 USE ShopVongTay;
 GO
 
@@ -8,7 +19,8 @@ CREATE TABLE NguoiDung (
     TenDangNhap NVARCHAR(50) NOT NULL UNIQUE,
     MatKhau NVARCHAR(100) NOT NULL,
     HoTen NVARCHAR(100) NOT NULL,
-    Quyen NVARCHAR(20) NOT NULL DEFAULT 'User'
+    Quyen NVARCHAR(20) NOT NULL DEFAULT N'User'
+        CONSTRAINT CK_NguoiDung_Quyen CHECK (Quyen IN (N'Admin', N'User'))
 );
 
 CREATE TABLE LoaiVong (
@@ -21,32 +33,36 @@ CREATE TABLE SanPham (
     MaLoai INT NOT NULL FOREIGN KEY REFERENCES LoaiVong(MaLoai),
     TenSP NVARCHAR(150) NOT NULL,
     MoTa NVARCHAR(500) NULL,
-    Gia DECIMAL(18,0) NOT NULL,
-    SoLuong INT NOT NULL DEFAULT 0,
+    Gia DECIMAL(18,0) NOT NULL CONSTRAINT CK_SanPham_Gia CHECK (Gia > 0),
+    SoLuong INT NOT NULL DEFAULT 0 CONSTRAINT CK_SanPham_SoLuong CHECK (SoLuong >= 0),
     HinhAnh NVARCHAR(255) NULL
 );
 
 CREATE TABLE DonHang (
     MaDH INT IDENTITY(1,1) PRIMARY KEY,
+    MaND INT NULL FOREIGN KEY REFERENCES NguoiDung(MaND),
     TenKhach NVARCHAR(100) NOT NULL,
     SoDienThoai NVARCHAR(20) NOT NULL,
     DiaChi NVARCHAR(255) NOT NULL,
     NgayDat DATETIME NOT NULL DEFAULT GETDATE(),
-    TongTien DECIMAL(18,0) NOT NULL
+    PhiShip DECIMAL(18,0) NOT NULL DEFAULT 0 CONSTRAINT CK_DonHang_PhiShip CHECK (PhiShip >= 0),
+    TrangThai NVARCHAR(30) NOT NULL DEFAULT N'Chờ xác nhận'
+        CONSTRAINT CK_DonHang_TrangThai CHECK (TrangThai IN (N'Chờ xác nhận', N'Đang giao', N'Hoàn thành', N'Đã hủy')),
+    TongTien DECIMAL(18,0) NOT NULL CONSTRAINT CK_DonHang_TongTien CHECK (TongTien >= 0)
 );
 
 CREATE TABLE ChiTietDonHang (
     MaCT INT IDENTITY(1,1) PRIMARY KEY,
     MaDH INT NOT NULL FOREIGN KEY REFERENCES DonHang(MaDH),
     MaSP INT NOT NULL FOREIGN KEY REFERENCES SanPham(MaSP),
-    SoLuong INT NOT NULL,
-    DonGia DECIMAL(18,0) NOT NULL
+    SoLuong INT NOT NULL CONSTRAINT CK_CTDH_SoLuong CHECK (SoLuong > 0),
+    DonGia DECIMAL(18,0) NOT NULL CONSTRAINT CK_CTDH_DonGia CHECK (DonGia > 0)
 );
 GO
 
 INSERT INTO NguoiDung (TenDangNhap, MatKhau, HoTen, Quyen) VALUES
 (N'admin', N'123', N'Quản trị viên', N'Admin'),
-(N'user', N'123', N'Khách hàng mẫu', N'User');
+(N'user', N'123', N'Nguyễn Minh Anh', N'User');
 
 INSERT INTO LoaiVong (TenLoai) VALUES
 (N'Vòng tay đá phong thủy'),
@@ -82,46 +98,46 @@ INSERT INTO SanPham (MaLoai, TenSP, MoTa, Gia, SoLuong, HinhAnh) VALUES
 (4, N'Lắc tay bạc tennis ngôi sao đá hồng', N'Dây mắt xích hình ngôi sao bạc xen kẽ ngôi sao đính đá hồng ngọt ngào.', 490000, 9, N'z1.jpg');
 GO
 
--- Dữ liệu mẫu đơn hàng (phục vụ Dashboard & thống kê doanh thu)
-INSERT INTO DonHang (TenKhach, SoDienThoai, DiaChi, NgayDat, TongTien) VALUES
-(N'Nguyễn Minh Anh', N'0901234561', N'Cao Lãnh, Đồng Tháp', '2026-07-12', 510000),
-(N'Trần Hoàng Nam', N'0912345672', N'Sa Đéc, Đồng Tháp', '2026-07-26', 620000),
-(N'Lê Thị Bảo Ngọc', N'0987654323', N'Quận 1, TP.HCM', '2026-08-09', 640000),
-(N'Phạm Quốc Huy', N'0934567894', N'Ninh Kiều, Cần Thơ', '2026-08-22', 840000),
-(N'Võ Ngọc Hân', N'0978123455', N'Thủ Dầu Một, Bình Dương', '2026-09-14', 1240000),
-(N'Đặng Tuấn Kiệt', N'0908765436', N'Biên Hòa, Đồng Nai', '2026-10-05', 830000),
-(N'Huỳnh Thảo Vy', N'0965432187', N'Cao Lãnh, Đồng Tháp', '2026-10-21', 1270000),
-(N'Bùi Thanh Phong', N'0945678918', N'Long Xuyên, An Giang', '2026-11-11', 870000),
-(N'Ngô Mỹ Duyên', N'0923456789', N'Mỹ Tho, Tiền Giang', '2026-12-03', 1290000),
-(N'Lý Gia Bảo', N'0919876540', N'Quận 3, TP.HCM', '2026-12-18', 1350000);
+-- Dữ liệu mẫu đơn hàng (tất cả đơn mẫu >= 500.000đ nên PhiShip = 0; 2 đơn gắn với tài khoản 'user' MaND = 2)
+INSERT INTO DonHang (MaND, TenKhach, SoDienThoai, DiaChi, NgayDat, PhiShip, TrangThai, TongTien) VALUES
+(2,    N'Nguyễn Minh Anh', N'0901234561', N'Cao Lãnh, Đồng Tháp',      '2026-07-12', 0, N'Hoàn thành',   510000),
+(NULL, N'Trần Hoàng Nam',  N'0912345672', N'Sa Đéc, Đồng Tháp',        '2026-07-26', 0, N'Hoàn thành',   620000),
+(NULL, N'Lê Thị Bảo Ngọc', N'0987654323', N'Quận 1, TP.HCM',           '2026-08-09', 0, N'Hoàn thành',   640000),
+(NULL, N'Phạm Quốc Huy',   N'0934567894', N'Ninh Kiều, Cần Thơ',       '2026-08-22', 0, N'Hoàn thành',   840000),
+(NULL, N'Võ Ngọc Hân',     N'0978123455', N'Thủ Dầu Một, Bình Dương',  '2026-09-14', 0, N'Hoàn thành',   1240000),
+(NULL, N'Đặng Tuấn Kiệt',  N'0908765436', N'Biên Hòa, Đồng Nai',       '2026-10-05', 0, N'Hoàn thành',   830000),
+(NULL, N'Huỳnh Thảo Vy',   N'0965432187', N'Cao Lãnh, Đồng Tháp',      '2026-10-21', 0, N'Hoàn thành',   1270000),
+(NULL, N'Bùi Thanh Phong', N'0945678918', N'Long Xuyên, An Giang',     '2026-11-11', 0, N'Hoàn thành',   870000),
+(2,    N'Nguyễn Minh Anh', N'0901234561', N'Cao Lãnh, Đồng Tháp',      '2026-12-03', 0, N'Đang giao',    1290000),
+(NULL, N'Lý Gia Bảo',      N'0919876540', N'Quận 3, TP.HCM',           '2026-12-18', 0, N'Chờ xác nhận', 1350000);
 
 INSERT INTO ChiTietDonHang (MaDH, MaSP, SoLuong, DonGia)
 SELECT dh.MaDH, sp.MaSP, v.SoLuong, sp.Gia
 FROM (VALUES
-    (N'0901234561', N'lac-bac.jpg', 1),
-    (N'0901234561', N'charm-hoa-cuc.jpg', 2),
-    (N'0912345672', N'tram-huong.jpg', 2),
-    (N'0912345672', N'mat-ho-vang.jpg', 1),
-    (N'0987654323', N'a1.jpg', 1),
-    (N'0987654323', N'b1.jpg', 1),
-    (N'0934567894', N'd1.jpg', 1),
-    (N'0934567894', N'c1.jpg', 1),
-    (N'0978123455', N'l1.jpg', 1),
-    (N'0978123455', N's1.jpg', 2),
-    (N'0908765436', N'o1.jpg', 1),
-    (N'0908765436', N'm1.jpg', 1),
-    (N'0965432187', N'z1.jpg', 1),
-    (N'0965432187', N'k1.jpg', 1),
-    (N'0965432187', N'j1.jpg', 2),
-    (N'0945678918', N't1.jpg', 1),
-    (N'0945678918', N'n1.jpg', 1),
-    (N'0923456789', N'e1.jpg', 2),
-    (N'0923456789', N'f1.jpg', 1),
-    (N'0923456789', N'g1.jpg', 1),
-    (N'0919876540', N'l1.jpg', 1),
-    (N'0919876540', N'z1.jpg', 1),
-    (N'0919876540', N's1.jpg', 1)
-) AS v(SDT, HinhAnh, SoLuong)
-JOIN DonHang dh ON dh.SoDienThoai = v.SDT
+    (1,  N'lac-bac.jpg',       1),
+    (1,  N'charm-hoa-cuc.jpg', 2),
+    (2,  N'tram-huong.jpg',    2),
+    (2,  N'mat-ho-vang.jpg',   1),
+    (3,  N'a1.jpg',            1),
+    (3,  N'b1.jpg',            1),
+    (4,  N'd1.jpg',            1),
+    (4,  N'c1.jpg',            1),
+    (5,  N'l1.jpg',            1),
+    (5,  N's1.jpg',            2),
+    (6,  N'o1.jpg',            1),
+    (6,  N'm1.jpg',            1),
+    (7,  N'z1.jpg',            1),
+    (7,  N'k1.jpg',            1),
+    (7,  N'j1.jpg',            2),
+    (8,  N't1.jpg',            1),
+    (8,  N'n1.jpg',            1),
+    (9,  N'e1.jpg',            2),
+    (9,  N'f1.jpg',            1),
+    (9,  N'g1.jpg',            1),
+    (10, N'l1.jpg',            1),
+    (10, N'z1.jpg',            1),
+    (10, N's1.jpg',            1)
+) AS v(MaDH, HinhAnh, SoLuong)
+JOIN DonHang dh ON dh.MaDH = v.MaDH
 JOIN SanPham sp ON sp.HinhAnh = v.HinhAnh;
 GO

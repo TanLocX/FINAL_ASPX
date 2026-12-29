@@ -12,6 +12,7 @@
 # OS files
 Thumbs.db
 .DS_Store
+desktop.ini
 
 # LaTeX temporary build files
 QBC/*.aux

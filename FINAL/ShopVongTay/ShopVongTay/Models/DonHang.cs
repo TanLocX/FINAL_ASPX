@@ -4,12 +4,10 @@ namespace ShopVongTay.Models
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
 
     [Table("DonHang")]
     public partial class DonHang
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public DonHang()
         {
             ChiTietDonHangs = new HashSet<ChiTietDonHang>();
@@ -17,6 +15,8 @@ namespace ShopVongTay.Models
 
         [Key]
         public int MaDH { get; set; }
+
+        public int? MaND { get; set; }
 
         [Required]
         [StringLength(100)]
@@ -32,9 +32,16 @@ namespace ShopVongTay.Models
 
         public DateTime NgayDat { get; set; }
 
+        public decimal PhiShip { get; set; }
+
+        [Required]
+        [StringLength(30)]
+        public string TrangThai { get; set; }
+
         public decimal TongTien { get; set; }
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual NguoiDung NguoiDung { get; set; }
+
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
     }
 }

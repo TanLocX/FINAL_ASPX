@@ -1,17 +1,14 @@
 <%@ Page Title="Dashboard Quản trị" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
     CodeBehind="AdminDashboard.aspx.cs" Inherits="ShopVongTay.AdminDashboard" %>
+<%@ Register Src="~/Controls/AdminNav.ascx" TagPrefix="uc" TagName="AdminNav" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="Scripts/chart.umd.min.js"></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-3 border-bottom">
-        <div class="d-flex flex-wrap gap-2">
-            <a href="AdminDashboard.aspx" class="nutden py-1 px-3">Dashboard &amp; Thống kê</a>
-            <a href="QuanLySanPham.aspx" class="nutvien py-1 px-3">Quản lý sản phẩm</a>
-            <a href="TrangChu.aspx" class="nutvien py-1 px-3">Về cửa hàng</a>
-        </div>
+        <uc:AdminNav ID="AdminNav1" runat="server" ActiveTab="Dashboard" />
         <div class="d-flex align-items-center gap-2">
             <asp:DropDownList ID="ddlNam" runat="server" CssClass="form-select form-select-sm"
                 Style="width: 170px;" AutoPostBack="true" OnSelectedIndexChanged="ddlNam_SelectedIndexChanged" />
@@ -22,7 +19,7 @@
 
     <div class="mb-3">
         <h3 class="fw-semibold mb-1" style="color:#1c1917;">Tổng quan doanh thu</h3>
-        <div class="text-muted small">Báo cáo đơn hàng, doanh thu và hiệu quả bán hàng của Shop Vòng Tay</div>
+        <div class="text-muted small">Doanh thu tính trên các đơn không bị hủy</div>
     </div>
 
     <div class="row g-3 mb-4">
@@ -37,11 +34,11 @@
         </div>
         <div class="col-6 col-lg-3">
             <div class="khungform p-3 h-100">
-                <div class="nhan-loai mb-1">Tổng đơn hàng</div>
+                <div class="nhan-loai mb-1">Đơn hợp lệ</div>
                 <div class="fs-4 fw-bold" style="color:#1c1917;">
                     <asp:Label ID="lblTongDonHang" runat="server" Text="0" />
                 </div>
-                <div class="text-muted small mt-1">Đơn đã ghi nhận</div>
+                <div class="text-muted small mt-1">Không tính đơn đã hủy</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
@@ -102,16 +99,20 @@
         </div>
         <div class="col-lg-7">
             <div class="khungform p-4 h-100">
-                <h5 class="fw-semibold mb-3">Đơn hàng gần đây</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-semibold mb-0">Đơn hàng gần đây</h5>
+                    <a href="QuanLyDonHang.aspx" class="menu-link small">Xem tất cả ›</a>
+                </div>
                 <div class="table-responsive">
                     <table class="table table-sm table-hover align-middle mb-0">
                         <thead>
                             <tr class="text-muted small">
                                 <th>Mã ĐH</th>
                                 <th>Khách hàng</th>
-                                <th>SĐT</th>
                                 <th>Ngày đặt</th>
+                                <th>Trạng thái</th>
                                 <th class="text-end">Tổng tiền</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -120,9 +121,10 @@
                                     <tr class="small">
                                         <td class="fw-semibold">#<%# Eval("MaDH") %></td>
                                         <td><%# Eval("TenKhach") %></td>
-                                        <td><%# Eval("SoDienThoai") %></td>
                                         <td><%# Eval("NgayDat", "{0:dd/MM/yyyy}") %></td>
+                                        <td><span class='<%# LayMauTrangThai(Eval("TrangThai").ToString()) %>'><%# Eval("TrangThai") %></span></td>
                                         <td class="text-end gia text-nowrap"><%# Eval("TongTien", "{0:N0}") %> đ</td>
+                                        <td class="text-end"><a href='HoaDon.aspx?id=<%# Eval("MaDH") %>' class="menu-link small">Hóa đơn</a></td>
                                     </tr>
                                 </ItemTemplate>
                             </asp:Repeater>

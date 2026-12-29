@@ -11,6 +11,7 @@ namespace ShopVongTay
 {
     public partial class QuanLySanPham
     {
+        protected global::ShopVongTay.Controls.AdminNav AdminNav1;
         protected global::System.Web.UI.WebControls.Label lblTongSP;
         protected global::System.Web.UI.WebControls.DropDownList ddlLocLoai;
         protected global::System.Web.UI.WebControls.TextBox txtTimAdmin;

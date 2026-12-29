@@ -6,7 +6,7 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <nav class="small text-muted mb-3">
-        <a href="TrangChu.aspx" class="text-decoration-none text-muted">Trang chủ</a>
+        <a href="TrangChu.aspx" class="text-decoration-none text-muted">Cửa hàng</a>
         <span class="mx-2">/</span>
         <asp:Label ID="lblLoaiNav" runat="server" />
         <span class="mx-2">/</span>
@@ -43,7 +43,7 @@
                     <asp:Label ID="lblGia" runat="server" /> VNĐ
                 </div>
                 <div class="small text-muted mb-3">
-                    Tình trạng: <span class="text-dark fw-semibold">Còn <asp:Label ID="lblSoLuong" runat="server" /> sản phẩm</span>
+                    Tình trạng: <span class="text-dark fw-semibold"><asp:Label ID="lblSoLuong" runat="server" /></span>
                 </div>
                 <p class="text-muted mb-4" style="line-height:1.75;">
                     <asp:Label ID="lblMoTa" runat="server" />
@@ -71,9 +71,9 @@
                 <asp:Label ID="lblKQ" runat="server" CssClass="fw-semibold small d-block mb-3" />
 
                 <div class="border-top pt-3 mt-3 small text-muted" style="line-height:2;">
-                    <div>• Cam kết hình ảnh sản phẩm chụp thực tế</div>
-                    <div>• Đóng gói hộp quà sang trọng miễn phí</div>
-                    <div>• Hỗ trợ đổi trả trong vòng 7 ngày</div>
+                    <div>• Miễn phí giao hàng cho đơn từ 500.000đ (dưới 500.000đ phí ship 30.000đ)</div>
+                    <div>• Kiểm tra hàng trước khi thanh toán</div>
+                    <div>• Hỗ trợ chỉnh size dây miễn phí</div>
                 </div>
             </div>
         </div>

@@ -13,14 +13,23 @@
 
             <asp:Repeater ID="RepeaterGio" runat="server" OnItemCommand="RepeaterGio_ItemCommand">
                 <ItemTemplate>
-                    <div class="d-flex gap-3 thesp p-3 mb-2 align-items-center">
+                    <div class="d-flex flex-wrap gap-3 thesp p-3 mb-2 align-items-center">
                         <img src='hinh_anh/<%# Eval("HinhAnh") %>' class="anhsp" alt="Ảnh" />
-                        <div class="flex-grow-1">
+                        <div class="flex-grow-1" style="min-width:180px;">
                             <div class="fw-semibold mb-1"><%# Eval("TenSP") %></div>
-                            <div class="text-muted small mb-1">
-                                Đơn giá: <%# Eval("Gia", "{0:N0}") %> VNĐ &nbsp;•&nbsp; Số lượng: <%# Eval("SoLuong") %>
+                            <div class="text-muted small mb-2">
+                                Đơn giá: <%# Eval("Gia", "{0:N0}") %> VNĐ
                             </div>
-                            <div class="gia"><%# Eval("ThanhTien", "{0:N0}") %> VNĐ</div>
+                            <div class="d-flex align-items-center gap-2">
+                                <asp:Button ID="btnGiam" runat="server" Text="-" CommandName="Giam"
+                                    CommandArgument='<%# Eval("MaSP") %>' CausesValidation="false"
+                                    CssClass="nutvien py-0 px-2" />
+                                <span class="fw-semibold px-2"><%# Eval("SoLuong") %></span>
+                                <asp:Button ID="btnTang" runat="server" Text="+" CommandName="Tang"
+                                    CommandArgument='<%# Eval("MaSP") %>' CausesValidation="false"
+                                    CssClass="nutvien py-0 px-2" />
+                                <span class="gia ms-3"><%# Eval("ThanhTien", "{0:N0}") %> VNĐ</span>
+                            </div>
                         </div>
                         <asp:Button ID="btnXoa" runat="server" Text="Xóa" CommandName="Delete"
                             CommandArgument='<%# Eval("MaSP") %>' CausesValidation="false"
@@ -29,16 +38,28 @@
                 </ItemTemplate>
             </asp:Repeater>
 
-            <div class="khungform p-3 d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                <a href="TrangChu.aspx" class="nutvien">‹ Tiếp tục mua sắm</a>
-                <div class="fs-5 fw-semibold gia">
-                    Tổng tiền: <asp:Label ID="lblTongTien" runat="server" Text="0" /> VNĐ
+            <div class="khungform p-3 mt-3">
+                <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Tạm tính</span>
+                    <span><asp:Label ID="lblTamTinh" runat="server" Text="0" /> VNĐ</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2 pb-2 border-bottom">
+                    <span class="text-muted">Phí vận chuyển (Miễn phí đơn từ 500.000đ)</span>
+                    <span><asp:Label ID="lblPhiShip" runat="server" Text="0 VNĐ" /></span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <a href="TrangChu.aspx" class="nutvien">‹ Tiếp tục mua sắm</a>
+                    <div class="fs-5 fw-semibold gia">
+                        Tổng thanh toán: <asp:Label ID="lblTongTien" runat="server" Text="0" /> VNĐ
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="col-lg-4">
             <asp:Label ID="lblKQ" runat="server" Text="" CssClass="fw-semibold small d-block mb-2" />
+            <asp:HyperLink ID="lnkHoaDon" runat="server" Visible="false" CssClass="nutvien w-100 text-center mb-3" Text="Xem / In hóa đơn đơn vừa đặt" />
+
             <asp:Panel ID="PanelDatHang" runat="server" CssClass="khungform p-4">
                 <h5 class="fw-semibold mb-3">Thông tin đặt hàng</h5>
                 <div class="mb-3">
