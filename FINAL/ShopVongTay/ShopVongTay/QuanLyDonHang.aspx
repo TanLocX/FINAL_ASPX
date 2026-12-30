@@ -3,6 +3,52 @@
 <%@ Register Src="~/Controls/AdminNav.ascx" TagPrefix="uc" TagName="AdminNav" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style>
+        .anh-don-nho {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            background: #fcfbf9;
+            border: 1px solid #ece7df;
+            border-radius: 6px;
+        }
+        .anh-ct-don {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            object-fit: contain;
+            background: #fcfbf9;
+            border: 1px solid #ece7df;
+            border-radius: 6px;
+            cursor: zoom-in;
+            transition: border-color 0.15s;
+        }
+        .anh-ct-don:hover {
+            border-color: #b08d57;
+        }
+        .badge-tk {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border: 1px solid #e6d3ad;
+            background: #faf4e8;
+            color: #7c5c2b;
+            white-space: nowrap;
+        }
+        .badge-them-sp {
+            position: absolute;
+            right: -5px;
+            bottom: -4px;
+            background: #1c1917;
+            color: #fff;
+            font-size: 9.5px;
+            font-weight: 600;
+            padding: 0 4px;
+            border-radius: 4px;
+            line-height: 15px;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -46,9 +92,20 @@
                             <asp:Repeater ID="RepeaterDH" runat="server" OnItemCommand="RepeaterDH_ItemCommand">
                                 <ItemTemplate>
                                     <tr class="small">
-                                        <td class="ps-3 fw-semibold">#<%# Eval("MaDH") %></td>
+                                        <td class="ps-3 fw-semibold">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="position-relative flex-shrink-0">
+                                                    <img src='<%# "hinh_anh/" + Eval("AnhDaiDien") %>' class="anh-don-nho" alt="Sản phẩm" />
+                                                    <%# Convert.ToInt32(Eval("SoMatHang")) > 1 ? "<span class=\"badge-them-sp\">+" + (Convert.ToInt32(Eval("SoMatHang")) - 1) + "</span>" : "" %>
+                                                </div>
+                                                <span>#<%# Eval("MaDH") %></span>
+                                            </div>
+                                        </td>
                                         <td>
-                                            <div class="fw-medium"><%# Eval("TenKhach") %></div>
+                                            <div class="fw-medium">
+                                                <%# Eval("TenKhach") %>
+                                                <%# (bool)Eval("CoThietKe") ? " <span class=\"badge-tk\">Tự thiết kế</span>" : "" %>
+                                            </div>
                                             <div class="text-muted" style="font-size:11.5px;"><%# Eval("SoDienThoai") %></div>
                                         </td>
                                         <td><%# Eval("NgayDat", "{0:dd/MM/yyyy}") %></td>
@@ -58,7 +115,7 @@
                                             <asp:Button ID="btnXem" runat="server" Text="Chi tiết" CommandName="Xem"
                                                 CommandArgument='<%# Eval("MaDH") %>' CausesValidation="false"
                                                 CssClass="nutvien py-1 px-2 me-1" Style="font-size:12px;" />
-                                            <a href='HoaDon.aspx?id=<%# Eval("MaDH") %>' class="menu-link small">In</a>
+                                            <a href='HoaDon.aspx?id=<%# Eval("MaDH") %>' class="nutvien py-1 px-2" style="font-size:12px;">In</a>
                                         </td>
                                     </tr>
                                 </ItemTemplate>
@@ -99,10 +156,25 @@
                     <tbody>
                         <asp:Repeater ID="RepeaterCT" runat="server">
                             <ItemTemplate>
-                                <tr>
-                                    <td><%# Eval("TenSP") %></td>
+                                <tr class="align-middle">
+                                    <td>
+                                        <div class="d-flex align-items-start gap-2">
+                                            <img src='<%# "hinh_anh/" + Eval("HinhAnh") %>' class="anh-ct-don"
+                                                alt='<%# Eval("TenSP") %>'
+                                                data-ten='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("TenSP"))) %>'
+                                                title="Bấm để phóng to ảnh"
+                                                onclick="phongToAnh(this);" />
+                                            <div>
+                                                <div class="fw-medium text-dark">
+                                                    <%# Eval("TenSP") %>
+                                                    <%# (bool)Eval("LaThietKe") ? " <span class=\"badge-tk\">Tự thiết kế</span>" : "" %>
+                                                </div>
+                                                <%# (bool)Eval("LaThietKe") ? "<div class=\"text-muted mt-1\" style=\"font-size:11px;line-height:1.4;\">" + Server.HtmlEncode(LayMoTaThietKe(Eval("MoTa"))) + "</div>" : "" %>
+                                            </div>
+                                        </div>
+                                    </td>
                                     <td class="text-center"><%# Eval("SoLuong") %></td>
-                                    <td class="text-end"><%# Eval("ThanhTien", "{0:N0}") %> đ</td>
+                                    <td class="text-end text-nowrap"><%# Eval("ThanhTien", "{0:N0}") %> đ</td>
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>
@@ -132,4 +204,29 @@
             </asp:Panel>
         </div>
     </div>
+
+    <div class="modal fade" id="modalXemAnh" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border:1px solid #ece7df;">
+                <div class="modal-header py-2" style="background:#faf8f5;border-bottom:1px solid #ece7df;">
+                    <h6 class="modal-title fw-semibold mb-0" id="modalXemAnhTen"></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body text-center p-4" style="background:#fcfbf9;">
+                    <img id="modalXemAnhImg" src="" alt="Xem ảnh lớn" class="img-fluid" style="max-height:460px;object-fit:contain;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function phongToAnh(imgEl) {
+            var src = imgEl.getAttribute('src');
+            var ten = imgEl.getAttribute('data-ten') || 'Ảnh sản phẩm';
+            document.getElementById('modalXemAnhImg').src = src;
+            document.getElementById('modalXemAnhTen').textContent = ten;
+            var modal = new bootstrap.Modal(document.getElementById('modalXemAnh'));
+            modal.show();
+        }
+    </script>
 </asp:Content>

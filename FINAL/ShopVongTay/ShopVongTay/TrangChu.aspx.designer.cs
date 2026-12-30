@@ -12,10 +12,14 @@ namespace ShopVongTay
     public partial class TrangChu
     {
         protected global::System.Web.UI.WebControls.Label lblTong;
-        protected global::System.Web.UI.WebControls.DropDownList ddlLoaiLoc;
-        protected global::System.Web.UI.WebControls.DropDownList ddlSapXep;
+        protected global::System.Web.UI.WebControls.HiddenField hfMaLoai;
+        protected global::System.Web.UI.WebControls.Repeater RepeaterLoai;
         protected global::System.Web.UI.WebControls.TextBox txtTimKiem;
         protected global::System.Web.UI.WebControls.Button btnTim;
+        protected global::System.Web.UI.WebControls.DropDownList ddlKhoangGia;
+        protected global::System.Web.UI.WebControls.DropDownList ddlSapXep;
+        protected global::System.Web.UI.WebControls.CheckBox chkConHang;
+        protected global::System.Web.UI.WebControls.LinkButton btnXoaLoc;
         protected global::System.Web.UI.WebControls.ListView ListViewSP;
         protected global::System.Web.UI.WebControls.DataPager DataPagerSP;
     }

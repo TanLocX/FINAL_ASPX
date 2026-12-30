@@ -79,8 +79,9 @@ namespace ShopVongTay
             decimal tongDoanhThu = dsHopLe.Sum(x => (decimal?)x.TongTien) ?? 0;
             lblTongDoanhThu.Text = tongDoanhThu.ToString("N0");
             lblTongDonHang.Text = dsHopLe.Count.ToString();
-            lblTongSanPham.Text = csdl.SanPhams.Count().ToString();
-            lblTongTonKho.Text = (csdl.SanPhams.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
+            var spBanSan = csdl.SanPhams.Where(x => x.MoTa == null || !x.MoTa.StartsWith("[Thiết kế riêng]"));
+            lblTongSanPham.Text = spBanSan.Count().ToString();
+            lblTongTonKho.Text = (spBanSan.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
             lblTongDaBan.Text = (dsCT.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
 
             JavaScriptSerializer js = new JavaScriptSerializer();

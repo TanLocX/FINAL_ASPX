@@ -9,10 +9,6 @@ namespace ShopVongTay
     {
         private ShopVongTayModel csdl = new ShopVongTayModel();
 
-        protected void Page_Load(object sender, EventArgs e)
-        {
-        }
-
         protected void btnDangKy_Click(object sender, EventArgs e)
         {
             string u = txtUsername.Text.Trim();

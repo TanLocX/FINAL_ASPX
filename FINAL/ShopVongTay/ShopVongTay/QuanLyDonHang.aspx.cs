@@ -31,7 +31,26 @@ namespace ShopVongTay
             if (!string.IsNullOrEmpty(tt))
                 query = query.Where(x => x.TrangThai == tt);
 
-            RepeaterDH.DataSource = query.OrderByDescending(x => x.NgayDat).ToList();
+            var ds = query
+                .OrderByDescending(x => x.NgayDat)
+                .Select(x => new
+                {
+                    x.MaDH,
+                    x.TenKhach,
+                    x.SoDienThoai,
+                    x.NgayDat,
+                    x.TrangThai,
+                    x.TongTien,
+                    AnhDaiDien = x.ChiTietDonHangs
+                        .OrderBy(ct => ct.MaCT)
+                        .Select(ct => ct.SanPham.HinhAnh)
+                        .FirstOrDefault(),
+                    SoMatHang = x.ChiTietDonHangs.Count,
+                    CoThietKe = x.ChiTietDonHangs.Any(ct => ct.SanPham.MoTa != null && ct.SanPham.MoTa.StartsWith("[Thiết kế riêng]"))
+                })
+                .ToList();
+
+            RepeaterDH.DataSource = ds;
             RepeaterDH.DataBind();
         }
 
@@ -73,6 +92,9 @@ namespace ShopVongTay
                         select new
                         {
                             sp.TenSP,
+                            sp.HinhAnh,
+                            sp.MoTa,
+                            LaThietKe = sp.MoTa != null && sp.MoTa.StartsWith("[Thiết kế riêng]"),
                             ct.SoLuong,
                             ThanhTien = ct.SoLuong * ct.DonGia
                         }).ToList();
@@ -81,10 +103,14 @@ namespace ShopVongTay
             RepeaterCT.DataBind();
         }
 
+        public string LayMoTaThietKe(object moTaObj)
+        {
+            return Convert.ToString(moTaObj).Replace("[Thiết kế riêng]", "").Trim();
+        }
+
         protected void btnCapNhat_Click(object sender, EventArgs e)
         {
-            int maDH;
-            if (!int.TryParse(hfMaDH.Value, out maDH)) return;
+            int maDH = int.Parse(hfMaDH.Value);
 
             var dh = csdl.DonHangs.FirstOrDefault(x => x.MaDH == maDH);
             if (dh == null) return;

@@ -48,6 +48,7 @@ namespace ShopVongTay
 
             var query = from sp in csdl.SanPhams
                         join lh in csdl.LoaiVongs on sp.MaLoai equals lh.MaLoai
+                        where sp.MoTa == null || !sp.MoTa.StartsWith("[Thiết kế riêng]")
                         select new
                         {
                             sp.MaSP,
@@ -102,34 +103,26 @@ namespace ShopVongTay
 
         protected void BtnInsert_Click(object sender, EventArgs e)
         {
-            try
+            SanPham spmoi = new SanPham();
+            spmoi.TenSP = txtTenSP.Text.Trim();
+            spmoi.MaLoai = int.Parse(ddlLoaiHang.SelectedValue);
+            spmoi.MoTa = txtMoTa.Text.Trim();
+            spmoi.Gia = decimal.Parse(txtGia.Text.Trim());
+            spmoi.SoLuong = int.Parse(txtSoLuong.Text.Trim());
+
+            if (fuHinhAnh.HasFile)
             {
-                SanPham spmoi = new SanPham();
-                spmoi.TenSP = txtTenSP.Text.Trim();
-                spmoi.MaLoai = int.Parse(ddlLoaiHang.SelectedValue);
-                spmoi.MoTa = txtMoTa.Text.Trim();
-                spmoi.Gia = decimal.Parse(txtGia.Text.Trim());
-                spmoi.SoLuong = int.Parse(txtSoLuong.Text.Trim());
-
-                if (fuHinhAnh.HasFile)
-                {
-                    string tenanh = fuHinhAnh.FileName;
-                    fuHinhAnh.SaveAs(Server.MapPath("~/hinh_anh/") + tenanh);
-                    spmoi.HinhAnh = tenanh;
-                }
-
-                csdl.SanPhams.Add(spmoi);
-                csdl.SaveChanges();
-
-                LamMoiForm();
-                lblKQ.Text = "Thêm sản phẩm thành công!";
-                lblKQ.ForeColor = Color.Green;
+                string tenanh = fuHinhAnh.FileName;
+                fuHinhAnh.SaveAs(Server.MapPath("~/hinh_anh/") + tenanh);
+                spmoi.HinhAnh = tenanh;
             }
-            catch (Exception)
-            {
-                lblKQ.Text = "Thêm sản phẩm thất bại!";
-                lblKQ.ForeColor = Color.Red;
-            }
+
+            csdl.SanPhams.Add(spmoi);
+            csdl.SaveChanges();
+
+            LamMoiForm();
+            lblKQ.Text = "Thêm sản phẩm thành công!";
+            lblKQ.ForeColor = Color.Green;
         }
 
         protected void ListViewSP_ItemCommand(object sender, ListViewCommandEventArgs e)

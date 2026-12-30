@@ -88,6 +88,34 @@
     <Content Include="hinh_anh\a2.jpg" />
     <Content Include="hinh_anh\a3.jpg" />
     <Content Include="hinh_anh\a4.jpg" />
+    <Content Include="hinh_anh\ab1.jpg" />
+    <Content Include="hinh_anh\ab2.jpg" />
+    <Content Include="hinh_anh\ab3.jpg" />
+    <Content Include="hinh_anh\ab4.jpg" />
+    <Content Include="hinh_anh\ac1.jpg" />
+    <Content Include="hinh_anh\ac2.jpg" />
+    <Content Include="hinh_anh\ac3.jpg" />
+    <Content Include="hinh_anh\ac4.jpg" />
+    <Content Include="hinh_anh\ad1.jpg" />
+    <Content Include="hinh_anh\ad2.jpg" />
+    <Content Include="hinh_anh\ad3.jpg" />
+    <Content Include="hinh_anh\ad4.jpg" />
+    <Content Include="hinh_anh\af1.jpg" />
+    <Content Include="hinh_anh\af2.jpg" />
+    <Content Include="hinh_anh\af3.jpg" />
+    <Content Include="hinh_anh\af4.jpg" />
+    <Content Include="hinh_anh\ag1.jpg" />
+    <Content Include="hinh_anh\ag2.jpg" />
+    <Content Include="hinh_anh\ag3.jpg" />
+    <Content Include="hinh_anh\ag4.jpg" />
+    <Content Include="hinh_anh\ah1.jpg" />
+    <Content Include="hinh_anh\ah2.jpg" />
+    <Content Include="hinh_anh\ah3.jpg" />
+    <Content Include="hinh_anh\ah4.jpg" />
+    <Content Include="hinh_anh\at1.jpg" />
+    <Content Include="hinh_anh\at2.jpg" />
+    <Content Include="hinh_anh\at3.jpg" />
+    <Content Include="hinh_anh\at4.jpg" />
     <Content Include="hinh_anh\b1.jpg" />
     <Content Include="hinh_anh\b2.jpg" />
     <Content Include="hinh_anh\b3.jpg" />
@@ -142,10 +170,34 @@
     <Content Include="hinh_anh\o2.jpg" />
     <Content Include="hinh_anh\o3.jpg" />
     <Content Include="hinh_anh\o4.jpg" />
+    <Content Include="hinh_anh\p1.jpg" />
+    <Content Include="hinh_anh\p2.jpg" />
+    <Content Include="hinh_anh\p3.jpg" />
+    <Content Include="hinh_anh\p4.jpg" />
+    <Content Include="hinh_anh\pt01.jpg" />
+    <Content Include="hinh_anh\pt02.jpg" />
+    <Content Include="hinh_anh\pt03.jpg" />
+    <Content Include="hinh_anh\pt04.jpg" />
+    <Content Include="hinh_anh\pt05.jpg" />
+    <Content Include="hinh_anh\pt06.jpg" />
+    <Content Include="hinh_anh\pt07.jpg" />
+    <Content Include="hinh_anh\pt08.jpg" />
+    <Content Include="hinh_anh\pt09.jpg" />
+    <Content Include="hinh_anh\pt10.jpg" />
+    <Content Include="hinh_anh\pt11.jpg" />
+    <Content Include="hinh_anh\pt12.jpg" />
+    <Content Include="hinh_anh\pt13.jpg" />
+    <Content Include="hinh_anh\pt14.jpg" />
+    <Content Include="hinh_anh\pt15.jpg" />
+    <Content Include="hinh_anh\pt16.jpg" />
     <Content Include="hinh_anh\q1.jpg" />
     <Content Include="hinh_anh\q2.jpg" />
     <Content Include="hinh_anh\q3.jpg" />
     <Content Include="hinh_anh\q4.jpg" />
+    <Content Include="hinh_anh\r1.jpg" />
+    <Content Include="hinh_anh\r2.jpg" />
+    <Content Include="hinh_anh\r3.jpg" />
+    <Content Include="hinh_anh\r4.jpg" />
     <Content Include="hinh_anh\s1.jpg" />
     <Content Include="hinh_anh\s2.jpg" />
     <Content Include="hinh_anh\s3.jpg" />
@@ -156,6 +208,18 @@
     <Content Include="hinh_anh\t4.jpg" />
     <Content Include="hinh_anh\thach-anh-trang.jpg" />
     <Content Include="hinh_anh\tram-huong.jpg" />
+    <Content Include="hinh_anh\u1.jpg" />
+    <Content Include="hinh_anh\u2.jpg" />
+    <Content Include="hinh_anh\u3.jpg" />
+    <Content Include="hinh_anh\u4.jpg" />
+    <Content Include="hinh_anh\v1.jpg" />
+    <Content Include="hinh_anh\v2.jpg" />
+    <Content Include="hinh_anh\v3.jpg" />
+    <Content Include="hinh_anh\v4.jpg" />
+    <Content Include="hinh_anh\w1.jpg" />
+    <Content Include="hinh_anh\w2.jpg" />
+    <Content Include="hinh_anh\w3.jpg" />
+    <Content Include="hinh_anh\w4.jpg" />
     <Content Include="hinh_anh\y1.jpg" />
     <Content Include="hinh_anh\y2.jpg" />
     <Content Include="hinh_anh\y3.jpg" />
@@ -164,12 +228,96 @@
     <Content Include="hinh_anh\z2.jpg" />
     <Content Include="hinh_anh\z3.jpg" />
     <Content Include="hinh_anh\z4.jpg" />
+    <Content Include="hinh_anh\studio\charm_BANH-1.png" />
+    <Content Include="hinh_anh\studio\charm_BANH-2.png" />
+    <Content Include="hinh_anh\studio\charm_BANH-3.png" />
+    <Content Include="hinh_anh\studio\charm_BANH-4.png" />
+    <Content Include="hinh_anh\studio\charm_BCINNA-1_bac.png" />
+    <Content Include="hinh_anh\studio\charm_BCINNA-1_vang.png" />
+    <Content Include="hinh_anh\studio\charm_BEAR-1.png" />
+    <Content Include="hinh_anh\studio\charm_BEAR-10.png" />
+    <Content Include="hinh_anh\studio\charm_BEAR-5.png" />
+    <Content Include="hinh_anh\studio\charm_BEAR-6.png" />
+    <Content Include="hinh_anh\studio\charm_BEAR-8.png" />
+    <Content Include="hinh_anh\studio\charm_BGAU-1_bac.png" />
+    <Content Include="hinh_anh\studio\charm_BGAU-1_vang.png" />
+    <Content Include="hinh_anh\studio\charm_BHK-10_bac.png" />
+    <Content Include="hinh_anh\studio\charm_BHK-10_vang.png" />
+    <Content Include="hinh_anh\studio\charm_BKURO-1_bac.png" />
+    <Content Include="hinh_anh\studio\charm_BMELO-10_bac.png" />
+    <Content Include="hinh_anh\studio\charm_CINNA-1.png" />
+    <Content Include="hinh_anh\studio\charm_CINNA-10.png" />
+    <Content Include="hinh_anh\studio\charm_CINNA-2.png" />
+    <Content Include="hinh_anh\studio\charm_CINNA-3.png" />
+    <Content Include="hinh_anh\studio\charm_DT-100.png" />
+    <Content Include="hinh_anh\studio\charm_DT-100_trenvong.png" />
+    <Content Include="hinh_anh\studio\charm_DT-101.png" />
+    <Content Include="hinh_anh\studio\charm_DT-101_trenvong.png" />
+    <Content Include="hinh_anh\studio\charm_DT-103.png" />
+    <Content Include="hinh_anh\studio\charm_DT-104.png" />
+    <Content Include="hinh_anh\studio\charm_HK-1.png" />
+    <Content Include="hinh_anh\studio\charm_HK-10.png" />
+    <Content Include="hinh_anh\studio\charm_HK-100.png" />
+    <Content Include="hinh_anh\studio\charm_HK-101.png" />
+    <Content Include="hinh_anh\studio\charm_PHAT-1.png" />
+    <Content Include="hinh_anh\studio\charm_PHAT-2.png" />
+    <Content Include="hinh_anh\studio\charm_PHAT-3.png" />
+    <Content Include="hinh_anh\studio\charm_PHAT-4.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-1.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-10.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-11.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-12.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-13.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-19.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-20.png" />
+    <Content Include="hinh_anh\studio\charm_SANRIO-21.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-1.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-2.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-3.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-4.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-5.png" />
+    <Content Include="hinh_anh\studio\day_CUOC-6.png" />
+    <Content Include="hinh_anh\studio\day_DAN-1.png" />
+    <Content Include="hinh_anh\studio\day_DAN-10.png" />
+    <Content Include="hinh_anh\studio\day_DAN-11.png" />
+    <Content Include="hinh_anh\studio\day_DAN-14.png" />
+    <Content Include="hinh_anh\studio\day_DAN-15.png" />
+    <Content Include="hinh_anh\studio\day_DAN-2.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-1.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-1_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-2.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-2_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-3.png" />
+    <Content Include="hinh_anh\studio\vc_DUA-3_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-1.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-1_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-2.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-2_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-3.png" />
+    <Content Include="hinh_anh\studio\vc_HOA-3_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_KHOEN-1.png" />
+    <Content Include="hinh_anh\studio\vc_KHOEN-2.png" />
+    <Content Include="hinh_anh\studio\vc_KHOEN-3.png" />
+    <Content Include="hinh_anh\studio\vc_NHU-1.png" />
+    <Content Include="hinh_anh\studio\vc_NHU-1_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_NHU-2.png" />
+    <Content Include="hinh_anh\studio\vc_NHU-2_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_VC-1.png" />
+    <Content Include="hinh_anh\studio\vc_VC-10.png" />
+    <Content Include="hinh_anh\studio\vc_VC-10_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_VC-11.png" />
+    <Content Include="hinh_anh\studio\vc_VC-11_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_VC-1_trenvong.png" />
+    <Content Include="hinh_anh\studio\vc_VC-2.png" />
+    <Content Include="hinh_anh\studio\vc_VC-2_trenvong.png" />
     <Content Include="Login.aspx" />
     <Content Include="Logout.aspx" />
     <Content Include="QuanLyDonHang.aspx" />
     <Content Include="QuanLyLoai.aspx" />
     <Content Include="QuanLySanPham.aspx" />
+    <Content Include="QuanLyThietKe.aspx" />
     <Content Include="Site.Master" />
+    <Content Include="ThietKeVong.aspx" />
     <Content Include="TrangChu.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -242,6 +390,7 @@
     <Compile Include="Models\DonHang.cs" />
     <Compile Include="Models\LoaiVong.cs" />
     <Compile Include="Models\NguoiDung.cs" />
+    <Compile Include="Models\NguyenLieuThietKe.cs" />
     <Compile Include="Models\SanPham.cs" />
     <Compile Include="Models\ShopVongTayModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -266,12 +415,26 @@
     <Compile Include="QuanLySanPham.aspx.designer.cs">
       <DependentUpon>QuanLySanPham.aspx</DependentUpon>
     </Compile>
+    <Compile Include="QuanLyThietKe.aspx.cs">
+      <DependentUpon>QuanLyThietKe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="QuanLyThietKe.aspx.designer.cs">
+      <DependentUpon>QuanLyThietKe.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="ThietKeVong.aspx.cs">
+      <DependentUpon>ThietKeVong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ThietKeVong.aspx.designer.cs">
+      <DependentUpon>ThietKeVong.aspx</DependentUpon>
     </Compile>
     <Compile Include="TrangChu.aspx.cs">
       <DependentUpon>TrangChu.aspx</DependentUpon>

@@ -167,17 +167,15 @@
 
                     <div class="mb-3">
                         <label class="form-label small text-muted mb-1">Ảnh sản phẩm</label>
-                        <div class="d-flex align-items-center gap-3 p-2 rounded" style="background:#faf8f5;border:1px solid #ece7df;">
-                            <div class="rounded border bg-white d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden"
-                                style="width:72px;height:72px;">
+                        <div class="p-3 rounded text-center" style="background:#faf8f5;border:1px solid #ece7df;">
+                            <div class="rounded border bg-white d-flex align-items-center justify-content-center mx-auto mb-3 overflow-hidden"
+                                style="width:180px;height:180px;border-color:#ece7df !important;">
                                 <asp:Image ID="imgSP" runat="server" ClientIDMode="Static"
-                                    Style="width:72px;height:72px;object-fit:cover;display:none;" />
+                                    Style="width:180px;height:180px;object-fit:cover;display:none;" />
                             </div>
-                            <div class="flex-grow-1" style="min-width:0;">
-                                <asp:FileUpload ID="fuHinhAnh" runat="server" ClientIDMode="Static"
-                                    CssClass="form-control form-control-sm" onchange="xemAnh()" />
-                                <div class="text-muted mt-1" style="font-size:11.5px;">Chọn file ảnh mới để xem trước</div>
-                            </div>
+                            <asp:FileUpload ID="fuHinhAnh" runat="server" ClientIDMode="Static"
+                                CssClass="form-control form-control-sm" onchange="xemAnh()" />
+                            <div class="text-muted mt-2" style="font-size:11.5px;">Chọn file ảnh mới để xem trước</div>
                         </div>
                     </div>
 
