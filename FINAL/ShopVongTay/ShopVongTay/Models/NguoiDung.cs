@@ -1,14 +1,17 @@
 namespace ShopVongTay.Models
 {
-    using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
 
     [Table("NguoiDung")]
     public partial class NguoiDung
     {
+        public NguoiDung()
+        {
+            DonHangs = new HashSet<DonHang>();
+        }
+
         [Key]
         public int MaND { get; set; }
 
@@ -27,5 +30,7 @@ namespace ShopVongTay.Models
         [Required]
         [StringLength(20)]
         public string Quyen { get; set; }
+
+        public virtual ICollection<DonHang> DonHangs { get; set; }
     }
 }

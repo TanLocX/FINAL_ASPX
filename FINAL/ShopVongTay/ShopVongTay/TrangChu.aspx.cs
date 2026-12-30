@@ -41,6 +41,7 @@ namespace ShopVongTay
                             sp.TenSP,
                             lh.TenLoai,
                             sp.Gia,
+                            sp.SoLuong,
                             sp.HinhAnh
                         };
 

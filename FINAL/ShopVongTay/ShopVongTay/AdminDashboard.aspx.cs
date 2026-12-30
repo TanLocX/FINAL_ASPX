@@ -58,8 +58,9 @@ namespace ShopVongTay
 
         private void LoadThongKe()
         {
-            var dsDH = LayDonHangTheoNam().ToList();
-            var dsMaDH = dsDH.Select(x => x.MaDH).ToList();
+            var dsTatCa = LayDonHangTheoNam().ToList();
+            var dsHopLe = dsTatCa.Where(x => x.TrangThai != "Đã hủy").ToList();
+            var dsMaDH = dsHopLe.Select(x => x.MaDH).ToList();
 
             var dsCT = (from ct in csdl.ChiTietDonHangs
                         join sp in csdl.SanPhams on ct.MaSP equals sp.MaSP
@@ -75,18 +76,16 @@ namespace ShopVongTay
                             ThanhTien = ct.SoLuong * ct.DonGia
                         }).ToList();
 
-            // 4 thẻ KPI
-            decimal tongDoanhThu = dsDH.Sum(x => x.TongTien);
+            decimal tongDoanhThu = dsHopLe.Sum(x => (decimal?)x.TongTien) ?? 0;
             lblTongDoanhThu.Text = tongDoanhThu.ToString("N0");
-            lblTongDonHang.Text = dsDH.Count.ToString();
+            lblTongDonHang.Text = dsHopLe.Count.ToString();
             lblTongSanPham.Text = csdl.SanPhams.Count().ToString();
-            lblTongTonKho.Text = csdl.SanPhams.Sum(x => x.SoLuong).ToString("N0");
-            lblTongDaBan.Text = dsCT.Sum(x => x.SoLuong).ToString("N0");
+            lblTongTonKho.Text = (csdl.SanPhams.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
+            lblTongDaBan.Text = (dsCT.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
 
             JavaScriptSerializer js = new JavaScriptSerializer();
 
-            // Biểu đồ doanh thu theo tháng
-            var theoThang = dsDH
+            var theoThang = dsHopLe
                 .GroupBy(x => new { x.NgayDat.Year, x.NgayDat.Month })
                 .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
                 .Select(g => new
@@ -98,7 +97,6 @@ namespace ShopVongTay
             JsonThang = js.Serialize(theoThang.Select(x => x.Nhan).ToList());
             JsonDoanhThu = js.Serialize(theoThang.Select(x => x.Tong).ToList());
 
-            // Biểu đồ doanh thu theo loại vòng
             var theoLoai = dsCT
                 .GroupBy(x => x.TenLoai)
                 .Select(g => new
@@ -110,7 +108,6 @@ namespace ShopVongTay
             JsonTenLoai = js.Serialize(theoLoai.Select(x => x.TenLoai).ToList());
             JsonDoanhThuLoai = js.Serialize(theoLoai.Select(x => x.Tong).ToList());
 
-            // Top 5 sản phẩm bán chạy
             var topSP = dsCT
                 .GroupBy(x => new { x.MaSP, x.TenSP, x.HinhAnh })
                 .Select(g => new
@@ -128,9 +125,16 @@ namespace ShopVongTay
             RepeaterTopSP.DataSource = topSP;
             RepeaterTopSP.DataBind();
 
-            // 10 đơn hàng gần đây
-            RepeaterDonHang.DataSource = dsDH.OrderByDescending(x => x.NgayDat).Take(10).ToList();
+            RepeaterDonHang.DataSource = dsTatCa.OrderByDescending(x => x.NgayDat).Take(10).ToList();
             RepeaterDonHang.DataBind();
+        }
+
+        public string LayMauTrangThai(string tt)
+        {
+            if (tt == "Hoàn thành") return "tt-don tt-xong";
+            if (tt == "Đang giao") return "tt-don tt-giao";
+            if (tt == "Đã hủy") return "tt-don tt-huy";
+            return "tt-don tt-cho";
         }
 
         protected void ddlNam_SelectedIndexChanged(object sender, EventArgs e)
@@ -144,11 +148,11 @@ namespace ShopVongTay
 
             StringBuilder sb = new StringBuilder();
             sb.Append('\uFEFF');
-            sb.AppendLine("MaDH,TenKhach,SoDienThoai,DiaChi,NgayDat,TongTien");
+            sb.AppendLine("MaDH,TenKhach,SoDienThoai,DiaChi,NgayDat,TrangThai,PhiShip,TongTien");
             foreach (var dh in dsDH)
             {
-                sb.AppendLine(string.Format("{0},\"{1}\",\"{2}\",\"{3}\",{4:dd/MM/yyyy},{5:0}",
-                    dh.MaDH, dh.TenKhach, dh.SoDienThoai, dh.DiaChi, dh.NgayDat, dh.TongTien));
+                sb.AppendLine(string.Format("{0},\"{1}\",\"{2}\",\"{3}\",{4:dd/MM/yyyy},\"{5}\",{6:0},{7:0}",
+                    dh.MaDH, dh.TenKhach, dh.SoDienThoai, dh.DiaChi, dh.NgayDat, dh.TrangThai, dh.PhiShip, dh.TongTien));
             }
 
             Response.Clear();

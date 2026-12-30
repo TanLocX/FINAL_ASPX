@@ -76,7 +76,14 @@
   <ItemGroup>
     <Content Include="AdminDashboard.aspx" />
     <Content Include="ChiTietSanPham.aspx" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Controls\AdminNav.ascx" />
+    <Content Include="DangKy.aspx" />
+    <Content Include="DonHangCuaToi.aspx" />
     <Content Include="GioHang.aspx" />
+    <Content Include="HoaDon.aspx" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\chart.umd.min.js" />
     <Content Include="hinh_anh\a1.jpg" />
     <Content Include="hinh_anh\a2.jpg" />
     <Content Include="hinh_anh\a3.jpg" />
@@ -159,6 +166,8 @@
     <Content Include="hinh_anh\z4.jpg" />
     <Content Include="Login.aspx" />
     <Content Include="Logout.aspx" />
+    <Content Include="QuanLyDonHang.aspx" />
+    <Content Include="QuanLyLoai.aspx" />
     <Content Include="QuanLySanPham.aspx" />
     <Content Include="Site.Master" />
     <Content Include="TrangChu.aspx" />
@@ -179,12 +188,40 @@
     <Compile Include="ChiTietSanPham.aspx.designer.cs">
       <DependentUpon>ChiTietSanPham.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controls\AdminNav.ascx.cs">
+      <DependentUpon>AdminNav.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminNav.ascx.designer.cs">
+      <DependentUpon>AdminNav.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="DangKy.aspx.cs">
+      <DependentUpon>DangKy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DangKy.aspx.designer.cs">
+      <DependentUpon>DangKy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DonHangCuaToi.aspx.cs">
+      <DependentUpon>DonHangCuaToi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DonHangCuaToi.aspx.designer.cs">
+      <DependentUpon>DonHangCuaToi.aspx</DependentUpon>
+    </Compile>
     <Compile Include="GioHang.aspx.cs">
       <DependentUpon>GioHang.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="GioHang.aspx.designer.cs">
       <DependentUpon>GioHang.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HoaDon.aspx.cs">
+      <DependentUpon>HoaDon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HoaDon.aspx.designer.cs">
+      <DependentUpon>HoaDon.aspx</DependentUpon>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
@@ -208,6 +245,20 @@
     <Compile Include="Models\SanPham.cs" />
     <Compile Include="Models\ShopVongTayModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QuanLyDonHang.aspx.cs">
+      <DependentUpon>QuanLyDonHang.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="QuanLyDonHang.aspx.designer.cs">
+      <DependentUpon>QuanLyDonHang.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="QuanLyLoai.aspx.cs">
+      <DependentUpon>QuanLyLoai.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="QuanLyLoai.aspx.designer.cs">
+      <DependentUpon>QuanLyLoai.aspx</DependentUpon>
+    </Compile>
     <Compile Include="QuanLySanPham.aspx.cs">
       <DependentUpon>QuanLySanPham.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

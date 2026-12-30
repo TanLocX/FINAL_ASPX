@@ -1,7 +1,4 @@
-using System;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
-using System.Linq;
 
 namespace ShopVongTay.Models
 {
@@ -25,12 +22,22 @@ namespace ShopVongTay.Models
                 .HasPrecision(18, 0);
 
             modelBuilder.Entity<DonHang>()
+                .Property(e => e.PhiShip)
+                .HasPrecision(18, 0);
+
+            modelBuilder.Entity<DonHang>()
                 .Property(e => e.TongTien)
                 .HasPrecision(18, 0);
 
             modelBuilder.Entity<DonHang>()
                 .HasMany(e => e.ChiTietDonHangs)
                 .WithRequired(e => e.DonHang)
+                .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<NguoiDung>()
+                .HasMany(e => e.DonHangs)
+                .WithOptional(e => e.NguoiDung)
+                .HasForeignKey(e => e.MaND)
                 .WillCascadeOnDelete(false);
 
             modelBuilder.Entity<LoaiVong>()

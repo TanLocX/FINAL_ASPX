@@ -15,13 +15,13 @@ namespace ShopVongTay
         {
             if (!IsPostBack)
             {
-                if (Request.QueryString["id"] == null)
+                int masp;
+                if (Request.QueryString["id"] == null || !int.TryParse(Request.QueryString["id"], out masp))
                 {
                     Response.Redirect("TrangChu.aspx");
                     return;
                 }
 
-                int masp = int.Parse(Request.QueryString["id"]);
                 var sp = (from s in csdl.SanPhams
                           join l in csdl.LoaiVongs on s.MaLoai equals l.MaLoai
                           where s.MaSP == masp
@@ -37,15 +37,33 @@ namespace ShopVongTay
                               s.HinhAnh
                           }).FirstOrDefault();
 
+                if (sp == null)
+                {
+                    Response.Redirect("TrangChu.aspx");
+                    return;
+                }
+
                 hfMaSP.Value = sp.MaSP.ToString();
                 lblLoaiNav.Text = sp.TenLoai;
                 lblTenNav.Text = sp.TenSP;
                 lblTenSP.Text = sp.TenSP;
                 lblLoai.Text = sp.TenLoai;
                 lblGia.Text = sp.Gia.ToString("N0");
-                lblSoLuong.Text = sp.SoLuong.ToString();
                 lblMoTa.Text = sp.MoTa;
                 imgSP.ImageUrl = "~/hinh_anh/" + sp.HinhAnh;
+
+                if (sp.SoLuong > 0)
+                {
+                    lblSoLuong.Text = "Còn " + sp.SoLuong + " sản phẩm";
+                    btnThemGio.Enabled = true;
+                }
+                else
+                {
+                    lblSoLuong.Text = "Tạm hết hàng";
+                    lblSoLuong.ForeColor = Color.Red;
+                    btnThemGio.Enabled = false;
+                    btnThemGio.Text = "Hết hàng";
+                }
 
                 List<string> dsAnh = new List<string>();
                 if (!string.IsNullOrEmpty(sp.HinhAnh) && sp.HinhAnh.EndsWith("1.jpg"))
@@ -78,16 +96,32 @@ namespace ShopVongTay
 
         protected void btnThemGio_Click(object sender, EventArgs e)
         {
-            int masp = int.Parse(hfMaSP.Value);
-            int slMua = int.Parse(txtSoLuongMua.Text.Trim());
+            int masp;
+            int slMua;
+            if (!int.TryParse(hfMaSP.Value, out masp) || !int.TryParse(txtSoLuongMua.Text.Trim(), out slMua) || slMua <= 0)
+                return;
 
             var sp = csdl.SanPhams.FirstOrDefault(x => x.MaSP == masp);
+            if (sp == null)
+            {
+                Response.Redirect("TrangChu.aspx");
+                return;
+            }
 
             List<CartItem> gioHang = Session["GioHang"] as List<CartItem>;
             if (gioHang == null)
                 gioHang = new List<CartItem>();
 
             var item = gioHang.FirstOrDefault(x => x.MaSP == masp);
+            int daCoTrongGio = item != null ? item.SoLuong : 0;
+
+            if (daCoTrongGio + slMua > sp.SoLuong)
+            {
+                lblKQ.Text = "Số lượng vượt quá tồn kho hiện có (" + sp.SoLuong + " sản phẩm)!";
+                lblKQ.ForeColor = Color.Red;
+                return;
+            }
+
             if (item != null)
             {
                 item.SoLuong += slMua;
