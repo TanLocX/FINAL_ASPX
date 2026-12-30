@@ -7,10 +7,6 @@ namespace ShopVongTay.Controls
     {
         public string ActiveTab { get; set; }
 
-        protected void Page_Load(object sender, EventArgs e)
-        {
-        }
-
         public string LayClass(string tab)
         {
             if (string.Equals(ActiveTab, tab, StringComparison.OrdinalIgnoreCase))

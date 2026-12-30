@@ -84,7 +84,8 @@ namespace ShopVongTay
                 }
 
                 var dslq = csdl.SanPhams
-                    .Where(x => x.MaLoai == sp.MaLoai && x.MaSP != sp.MaSP)
+                    .Where(x => x.MaLoai == sp.MaLoai && x.MaSP != sp.MaSP
+                        && (x.MoTa == null || !x.MoTa.StartsWith("[Thiết kế riêng]")))
                     .OrderByDescending(x => x.MaSP)
                     .Take(4)
                     .ToList();
@@ -96,17 +97,10 @@ namespace ShopVongTay
 
         protected void btnThemGio_Click(object sender, EventArgs e)
         {
-            int masp;
-            int slMua;
-            if (!int.TryParse(hfMaSP.Value, out masp) || !int.TryParse(txtSoLuongMua.Text.Trim(), out slMua) || slMua <= 0)
-                return;
+            int masp = int.Parse(hfMaSP.Value);
+            int slMua = int.Parse(txtSoLuongMua.Text.Trim());
 
-            var sp = csdl.SanPhams.FirstOrDefault(x => x.MaSP == masp);
-            if (sp == null)
-            {
-                Response.Redirect("TrangChu.aspx");
-                return;
-            }
+            var sp = csdl.SanPhams.First(x => x.MaSP == masp);
 
             List<CartItem> gioHang = Session["GioHang"] as List<CartItem>;
             if (gioHang == null)

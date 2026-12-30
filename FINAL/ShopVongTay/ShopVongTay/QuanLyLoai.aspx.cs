@@ -32,7 +32,7 @@ namespace ShopVongTay
                 {
                     l.MaLoai,
                     l.TenLoai,
-                    SoSP = l.SanPhams.Count
+                    SoSP = l.SanPhams.Count(x => x.MoTa == null || !x.MoTa.StartsWith("[Thiết kế riêng]"))
                 })
                 .OrderBy(x => x.MaLoai)
                 .ToList();

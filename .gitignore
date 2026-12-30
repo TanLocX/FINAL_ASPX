@@ -27,3 +27,6 @@ QBC/*.out
 QBC/*.synctex.gz
 QBC/*.toc
 QBC/*.xdv
+
+# Custom design preview images generated during testing
+FINAL/ShopVongTay/ShopVongTay/hinh_anh/custom_*.png

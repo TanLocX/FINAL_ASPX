@@ -124,7 +124,7 @@
                                         <td><%# Eval("NgayDat", "{0:dd/MM/yyyy}") %></td>
                                         <td><span class='<%# LayMauTrangThai(Eval("TrangThai").ToString()) %>'><%# Eval("TrangThai") %></span></td>
                                         <td class="text-end gia text-nowrap"><%# Eval("TongTien", "{0:N0}") %> đ</td>
-                                        <td class="text-end"><a href='HoaDon.aspx?id=<%# Eval("MaDH") %>' class="menu-link small">Hóa đơn</a></td>
+                                        <td class="text-end"><a href='HoaDon.aspx?id=<%# Eval("MaDH") %>' class="nutvien py-1 px-2" style="font-size:12px;">Hóa đơn</a></td>
                                     </tr>
                                 </ItemTemplate>
                             </asp:Repeater>
