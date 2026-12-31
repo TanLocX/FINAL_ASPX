@@ -23,19 +23,55 @@
 \chapter{CƠ SỞ LÝ THUYẾT}\label{chap:ly_thuyet}
 \endgroup
 
-\textit{[Hướng dẫn: Trình bày cô đọng các lý thuyết và công nghệ thực sự được nhóm ứng dụng trong bài tập lớn. Lưu ý: lần đầu tiên xuất hiện thuật ngữ viết tắt trong nội dung, luôn viết đầy đủ kèm chữ viết tắt trong ngoặc đơn.]}
+Chương này trình bày cô đọng các nền tảng công nghệ, thư viện và phương pháp mô hình hóa được nhóm trực tiếp áp dụng trong quá trình xây dựng website \texttt{ShopVongTay}.
 
 \section{Tổng quan về công nghệ Web và ASP.NET Web Forms}\label{sec:ly_thuyet_webforms}
-\textit{[Hướng dẫn: Trình bày mô hình client-server qua giao thức truyền tải siêu văn bản (HyperText Transfer Protocol --- HTTP), ngôn ngữ đánh dấu siêu văn bản (HyperText Markup Language --- HTML), ngôn ngữ định kiểu trang web (Cascading Style Sheets --- CSS), khái niệm ASP.NET Web Forms (Active Server Pages Extended --- ASPX), vòng đời trang (Page Life Cycle) và ưu/nhược điểm~\cite{ms_webforms,thuan2015web}.]}
+Ứng dụng web vận hành theo mô hình \textit{client-server} thông qua giao thức truyền tải siêu văn bản (HyperText Transfer Protocol --- HTTP/HTTPS): trình duyệt gửi yêu cầu tới máy chủ web, máy chủ xử lý nghiệp vụ, truy vấn dữ liệu rồi phản hồi mã nguồn ngôn ngữ đánh dấu siêu văn bản (HyperText Markup Language --- HTML), ngôn ngữ định kiểu trang web (Cascading Style Sheets --- CSS) và JavaScript (JS) để hiển thị giao diện~\cite{thuan2015web}. ASP.NET Web Forms là mô hình lập trình web hướng sự kiện trên nền tảng .NET Framework của Microsoft, cho phép thiết kế trang bằng tệp Active Server Pages Extended (ASPX) tách biệt với mã xử lý phía máy chủ (\textit{code-behind} \texttt{.aspx.cs})~\cite{ms_webforms}.
 
-\section{Ngôn ngữ C\# và cơ chế quản lý trạng thái}\label{sec:ly_thuyet_csharp}
-\textit{[Hướng dẫn: Giới thiệu vai trò của ngôn ngữ C\# trong mã xử lý phía máy chủ (code-behind) và so sánh ngắn gọn ba cơ chế quản lý trạng thái thường dùng trong Web Forms gồm \texttt{Session}, \texttt{Cookie} và \texttt{ViewState}~\cite{ms_csharp}.]}
+Trong \texttt{ShopVongTay}, nhóm vận dụng các cơ chế cốt lõi của Web Forms gồm: kiểm tra \texttt{IsPostBack} trong vòng đời \texttt{Page\_Load} để tránh nạp đè dữ liệu; trang khung dùng chung \texttt{MasterPage} (\texttt{Site.Master}) đồng bộ thanh điều hướng và chân trang; điều khiển người dùng \texttt{UserControl} (\texttt{Controls/AdminNav.ascx}) tái sử dụng menu quản trị ở cả 5~trang Admin; cùng đối tượng \texttt{Session} lưu trạng thái đăng nhập (\texttt{Session["Quyen"]}) và giỏ hàng (\texttt{Session["GioHang"]}). Ngoài ra, kỹ thuật truyền dữ liệu JavaScript Object Notation (JSON) xuống trình duyệt thông qua \texttt{<asp:HiddenField ClientIDMode="Static">} giúp loại bỏ lỗi xung đột phân tích cú pháp trên môi trường VS.
 
-\section{Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và truy xuất dữ liệu}\label{sec:ly_thuyet_sql}
-\textit{[Hướng dẫn: Giới thiệu Microsoft SQL Server (phiên bản 2016 trở lên), ngôn ngữ truy vấn có cấu trúc (Structured Query Language --- SQL) và cơ chế kết nối/truy xuất dữ liệu được nhóm sử dụng như \texttt{ADO.NET} hoặc truy vấn tích hợp ngôn ngữ (Language Integrated Query --- LINQ) to Entities~\cite{ms_sqlserver}.]}
+\section{Entity Framework 6 và ngôn ngữ truy vấn LINQ}\label{sec:ly_thuyet_ef6}
+Entity Framework~6 (EF6) là thư viện ánh xạ đối tượng--quan hệ (Object-Relational Mapping --- ORM) đóng vai trò cầu nối giữa các lớp đối tượng C\# và các bảng dữ liệu quan hệ~\cite{ms_ef6}. Thay vì phải viết nhiều câu lệnh SQL thủ công và tự đọc từng dòng dữ liệu qua \texttt{DataReader}, lập trình viên tương tác thông qua lớp ngữ cảnh \texttt{DbContext} (\texttt{ShopVongTayModel}), các tập thực thể \texttt{DbSet<T>} và thuộc tính chú giải dữ liệu như \texttt{[Table]}, \texttt{[Key]}, \texttt{[Required]}, \texttt{[StringLength]}.
 
-\section{Công cụ phát triển Visual Studio và máy chủ ứng dụng IIS}\label{sec:ly_thuyet_vs}
-\textit{[Hướng dẫn: Trình bày vai trò của Visual Studio (phiên bản 2019 trở lên) trong quá trình thiết kế, lập trình, gỡ lỗi và triển khai ứng dụng trên máy chủ web Internet Information Services (IIS) hoặc IIS Express~\cite{ms_vs}.]}
+Kết hợp với EF6, ngôn ngữ truy vấn tích hợp LINQ cho phép lọc, sắp xếp, kết nối bảng, gom nhóm và tính tổng doanh thu trực tiếp bằng cú pháp C\# có kiểm tra kiểu khi biên dịch. Các biểu thức LINQ được EF6 chuyển đổi sang câu lệnh SQL tham số hóa, giúp mã nguồn ngắn gọn, dễ bảo trì và hạn chế rủi ro lỗi cú pháp.
 
-\section{Phân tích và thiết kế hệ thống hướng đối tượng với UML}\label{sec:ly_thuyet_uml}
-\textit{[Hướng dẫn: Giới thiệu ngôn ngữ mô hình hóa thống nhất (Unified Modeling Language --- UML) và các sơ đồ được sử dụng trong Chương~\ref{chap:xay_dung} như sơ đồ Use Case, sơ đồ hoạt động (Activity Diagram), sơ đồ thành phần (Component Diagram) và sơ đồ cơ sở dữ liệu~\cite{cuong2013uml}.]}
+\section{Hệ quản trị cơ sở dữ liệu Microsoft SQL Server}\label{sec:ly_thuyet_sql}
+Microsoft SQL Server là hệ quản trị cơ sở dữ liệu quan hệ (Relational Database Management System --- RDBMS) hỗ trợ lưu trữ giao dịch ổn định, bảo đảm tính nhất quán và an toàn dữ liệu~\cite{ms_sqlserver}. Bằng ngôn ngữ truy vấn có cấu trúc (Structured Query Language --- SQL), đề tài thiết lập đầy đủ các cơ chế toàn vẹn ngay tại tầng lưu trữ: khóa chính tự tăng (\texttt{IDENTITY}), khóa ngoại (\texttt{FOREIGN KEY}), ràng buộc duy nhất (\texttt{UNIQUE}), giá trị mặc định (\texttt{DEFAULT}) và 10~ràng buộc kiểm tra miền giá trị (\texttt{CHECK}).
+
+Chuỗi kết nối được quản lý tập trung tại \texttt{Web.config} với tên \texttt{ShopVongTayConn}, trỏ tới máy chủ SQL Server cục bộ (\texttt{localhost}) theo chế độ \texttt{Integrated Security}. Đồng thời, toàn bộ khóa ngoại trong \texttt{ShopVongTayModel} đều cấu hình \texttt{WillCascadeOnDelete(false)} để tránh mất dữ liệu lịch sử đơn hàng khi xóa nhầm danh mục hoặc sản phẩm.
+
+\section{Công nghệ đồ họa HTML5 Canvas và Pointer Events}\label{sec:ly_thuyet_canvas}
+Phiên bản HTML5 cung cấp phần tử đồ họa \texttt{<canvas>} cùng giao diện lập trình ứng dụng (Application Programming Interface --- API) \texttt{CanvasRenderingContext2D} để vẽ ghép trực tiếp nhiều lớp ảnh định dạng Portable Network Graphics (PNG) có nền trong suốt~\cite{w3c_canvas_pointer}. Nhờ xử lý tức thời trên trình duyệt qua mô hình đối tượng tài liệu (Document Object Model --- DOM), công nghệ này phù hợp cho xưởng tự phối vòng charm mà không cần tải lại trang sau mỗi thao tác.
+
+Đặc tả Pointer Events hợp nhất sự kiện chuột và cảm ứng qua \texttt{pointerdown}, \texttt{pointermove}, \texttt{pointerup} và \texttt{setPointerCapture}~\cite{w3c_canvas_pointer}, giúp người dùng kéo-thả đổi vị trí charm trực tiếp (\textit{live swap}), kéo xuống vùng đáy để xóa món hoặc nhấp đúp nhân đôi đối xứng. Khi đặt hàng, hàm \texttt{toDataURL('image/png')} kết xuất ảnh vuông \texttt{640$\times$640} dưới dạng chuỗi Base64 gửi về máy chủ lưu thành tệp ảnh thật.
+
+\section{Thư viện giao diện Bootstrap 5 và Chart.js}\label{sec:ly_thuyet_ui}
+Bootstrap là thư viện giao diện đáp ứng (\textit{responsive}) mã nguồn mở cung cấp hệ thống lưới 12~cột, bảng biểu, huy hiệu trạng thái và hộp thoại \texttt{Modal} giúp tối ưu trải nghiệm giao diện người dùng (UI/UX)~\cite{bootstrap_chartjs}. Chart.js là thư viện vẽ biểu đồ tương tác trực tiếp trên HTML5 Canvas, phù hợp để trình bày các chỉ số đo lường hiệu quả chính (Key Performance Indicator --- KPI) qua biểu đồ cột doanh thu theo tháng và biểu đồ tròn cơ cấu doanh thu theo loại vòng~\cite{bootstrap_chartjs}.
+
+Toàn bộ tệp thư viện Bootstrap~v5.3.8 và Chart.js~v4.4.1 đều được lưu cục bộ trong thư mục \texttt{Content/} và \texttt{Scripts/} của dự án nhằm bảo đảm hệ thống hoạt động ổn định cả trong môi trường không có kết nối Internet.
+
+\section{Phân tích thiết kế hướng đối tượng với UML}\label{sec:ly_thuyet_uml}
+Ngôn ngữ mô hình hóa thống nhất UML cung cấp tập sơ đồ tiêu chuẩn giúp chuyển hóa yêu cầu nghiệp vụ thành thiết kế phần mềm trực quan trước khi lập trình~\cite{cuong2013uml}. Trong Chương~\ref{chap:xay_dung}, nhóm áp dụng bốn sơ đồ cốt lõi gồm: sơ đồ ca sử dụng (Use Case Diagram) xác định biên hệ thống và quyền hạn tác nhân; sơ đồ hoạt động (Activity Diagram) mô tả luồng tự thiết kế và tính phí giao hàng; sơ đồ tuần tự (Sequence Diagram) đặc tả thứ tự thông điệp giữa trình duyệt, máy chủ ASPX và SQL Server; cùng sơ đồ kiến trúc thành phần ánh xạ 4~thư mục dự án.
+
+Tổng hợp toàn bộ công nghệ và phiên bản được sử dụng trong \texttt{ShopVongTay} được trình bày tại Bảng~\ref{tab:cong_nghe_ch1}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp công nghệ, thư viện và phiên bản áp dụng trong dự án \texttt{ShopVongTay}}\label{tab:cong_nghe_ch1}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.10}
+    \begin{tabularx}{\textwidth}{l l c X}
+        \toprule
+        \textbf{Nhóm công nghệ} & \textbf{Công nghệ / Thư viện} & \textbf{Phiên bản} & \textbf{Vai trò chính} \\
+        \midrule
+        Nền tảng Web & ASP.NET Web Forms (.NET) & v4.7.2 & Xây dựng trang ASPX, \texttt{MasterPage}, \texttt{Session}. \\
+        Ngôn ngữ máy chủ & C\# (Roslyn CodeDom) & v2.0.1 & Xử lý logic \textit{code-behind} và mô hình dữ liệu. \\
+        ORM \& Truy vấn & Entity Framework \& LINQ & v6.5.2 & Ánh xạ 6~bảng SQL và truy vấn an toàn. \\
+        Hệ quản trị CSDL & Microsoft SQL Server & \texttt{localhost} & Lưu trữ giao dịch, FK và 10~ràng buộc \texttt{CHECK}. \\
+        Đồ họa \& Tương tác & HTML5 Canvas, Pointer Events & Chuẩn W3C & Phối ảnh PNG thật, kéo-thả và xuất Base64. \\
+        Giao diện (cục bộ) & Bootstrap & v5.3.8 & Lưới đáp ứng, bảng biểu và \texttt{Modal} xem ảnh. \\
+        Biểu đồ (cục bộ) & Chart.js & v4.4.1 & Biểu đồ cột và tròn trên \texttt{AdminDashboard}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

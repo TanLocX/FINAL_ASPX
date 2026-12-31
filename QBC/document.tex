@@ -1,6 +1,6 @@
 % =============================================================================
 % BÁO CÁO BÀI TẬP LỚN MÔN LẬP TRÌNH WEB ASPX
-% TRƯỜNG ĐẠI HỌC ĐỒNG THÁP - KHOA SƯ PHẠM TOÁN - TIN
+% TRƯỜNG ĐẠI HỌC ĐỒNG THÁP - KHOA CÔNG NGHỆ VÀ KỸ THUẬT
 % Biên dịch bằng: xelatex -> bibtex -> xelatex -> xelatex
 % =============================================================================
 \documentclass[12pt,a4paper,oneside]{report}
@@ -13,10 +13,10 @@
 % --- Căn lề chuẩn đóng gáy báo cáo Việt Nam (A4) ---
 \usepackage[
     a4paper,
-    left=3cm,
+    left=3.5cm,
     right=2cm,
-    top=2.5cm,
-    bottom=2.5cm,
+    top=3cm,
+    bottom=3.5cm,
     headheight=18pt,
     headsep=18pt,
     footskip=25pt
@@ -57,12 +57,13 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
+\emergencystretch=1.5em
 
-% --- Độ sâu đánh số mục và Mục lục (hỗ trợ tới cấp 2.3.1.1) ---
+% --- Độ sâu đánh số mục (tới cấp 2.3.1.1) và Mục lục (tới cấp 2.3.1) ---
 \setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{2}
 
-% --- Bảng màu theo mẫu báo cáo Khoa Sư phạm Toán - Tin (ĐH Đồng Tháp) ---
+% --- Bảng màu theo mẫu báo cáo Trường ĐH Đồng Tháp ---
 \definecolor{dthuRed}{HTML}{6B2323}
 \definecolor{dthuBlue}{HTML}{1F4E79}
 
@@ -87,7 +88,7 @@
 \captionsetup[table]{position=top}
 \captionsetup[figure]{position=bottom}
 
-% --- Định dạng Mục lục / Danh mục hình / Danh mục bảng gọn gàng ---
+% --- Định dạng Mục lục / Danh mục hình / Danh mục bảng chuẩn học thuật ---
 \renewcommand{\cfttoctitlefont}{\hfill\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}}
 \renewcommand{\cftaftertoctitle}{\hfill}
 \renewcommand{\cftloftitlefont}{\hfill\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}}
@@ -95,30 +96,55 @@
 \renewcommand{\cftlottitlefont}{\hfill\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}}
 \renewcommand{\cftafterlottitle}{\hfill}
 \setlength{\cftbeforetoctitleskip}{0pt}
-\setlength{\cftaftertoctitleskip}{12pt}
+\setlength{\cftaftertoctitleskip}{14pt}
 \setlength{\cftbeforeloftitleskip}{0pt}
-\setlength{\cftafterloftitleskip}{12pt}
+\setlength{\cftafterloftitleskip}{14pt}
 \setlength{\cftbeforelottitleskip}{0pt}
-\setlength{\cftafterlottitleskip}{12pt}
+\setlength{\cftafterlottitleskip}{14pt}
+
+% Mật độ dấu chấm dẫn mịn và đồng bộ
+\renewcommand{\cftdotsep}{1.5}
+
+% Phân cấp màu & font cho cấp Chương / Phần (có dấu chấm dẫn đồng bộ)
+\renewcommand{\cftchapfont}{\bfseries\color{dthuBlue}}
+\renewcommand{\cftchappagefont}{\bfseries\color{dthuBlue}}
+\renewcommand{\cftchapleader}{\normalfont\color{dthuBlue!55}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{:}
+\setlength{\cftchapnumwidth}{2.55cm}
+
+% Phân cấp Section / Subsection gọn đều, không hở khoảng trống thừa
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftsecindent}{0.55cm}
+\setlength{\cftsecnumwidth}{0.85cm}
+
+\renewcommand{\cftsubsecfont}{\normalfont\fontsize{11.5}{14}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont\fontsize{11.5}{14}\selectfont}
+\setlength{\cftsubsecindent}{1.40cm}
+\setlength{\cftsubsecnumwidth}{1.15cm}
+
+% Khoảng cách dọc cân đối
+\setlength{\cftbeforechapskip}{7pt}
+\setlength{\cftbeforesecskip}{2.2pt}
+\setlength{\cftbeforesubsecskip}{1.0pt}
+
+% Đồng bộ Danh mục hình & Danh mục bảng
 \setlength{\cftfigindent}{0pt}
 \setlength{\cfttabindent}{0pt}
 \renewcommand{\cftfigpresnum}{Hình }
 \renewcommand{\cfttabpresnum}{Bảng }
-\setlength{\cftfignumwidth}{2.2cm}
-\setlength{\cfttabnumwidth}{2.2cm}
-\setlength{\cftchapnumwidth}{2.6cm}
-\renewcommand{\cftchappresnum}{CHƯƠNG }
-\renewcommand{\cftchapaftersnum}{:}
-\setlength{\cftsecnumwidth}{1.1cm}
-\setlength{\cftsubsecnumwidth}{1.4cm}
-\setlength{\cftsubsubsecnumwidth}{1.7cm}
+\setlength{\cftfignumwidth}{2.05cm}
+\setlength{\cfttabnumwidth}{2.05cm}
+\setlength{\cftbeforefigskip}{1.5pt}
+\setlength{\cftbeforetabskip}{1.5pt}
 
 % --- Định dạng tiêu đề Chương / Mục theo phong cách mẫu Khoa ---
-\titleformat{\chapter}[hang]
-    {\normalfont\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}}
+\titleformat{\chapter}[block]
+    {\normalfont\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}\centering}
     {\chaptername~\thechapter:}{0.5em}{}
-\titleformat{name=\chapter,numberless}[hang]
-    {\normalfont\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}}
+\titleformat{name=\chapter,numberless}[block]
+    {\normalfont\fontsize{15}{18}\selectfont\bfseries\color{dthuBlue}\centering}
     {}{0pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{14pt}
 
@@ -158,7 +184,7 @@
     xleftmargin=20pt,
     xrightmargin=0pt,
     framexleftmargin=16pt,
-    extendedchars=true
+    escapeinside={(*@}{@*)}
 }
 
 % --- Cấu hình danh sách liệt kê gọn gàng ---
@@ -169,17 +195,17 @@
 % THÔNG TIN ĐỀ TÀI (NHÓM CHỈ CẦN CHỈNH SỬA TẠI ĐÂY)
 % =============================================================================
 \newcommand{\TenTruong}{TRƯỜNG ĐẠI HỌC ĐỒNG THÁP}
-\newcommand{\TenKhoa}{KHOA SƯ PHẠM TOÁN - TIN}
+\newcommand{\TenKhoa}{KHOA CÔNG NGHỆ VÀ KỸ THUẬT}
 \newcommand{\TenMonHoc}{LẬP TRÌNH WEB ASPX}
-\newcommand{\LopHoc}{ĐH...}
-\newcommand{\ChuyenNganh}{KHMT}
-\newcommand{\TenDeTai}{<TÊN ĐỀ TÀI>}
-\newcommand{\TenDeTaiNgan}{<Tên đề tài rút gọn>}
+\newcommand{\TenNganh}{Công nghệ thông tin}
+\newcommand{\LopHocPhan}{ĐHCNTT24A-IT}
+\newcommand{\TenDeTai}{XÂY DỰNG WEBSITE BÁN VÒNG TAY VÀ TỰ THIẾT KẾ VÒNG CHARM TRỰC TUYẾN (TIỆM VÒNG TAY MỘC AN)}
+\newcommand{\TenDeTaiNgan}{Website bán vòng tay Mộc An}
 \newcommand{\TenGVHD}{ThS.~Trần Kim Hương}
 \newcommand{\NgayThangNam}{Đồng Tháp, ngày~\ldots~tháng~\ldots~năm~2026}
-\newcommand{\SVMot}{<MSSV 1> -- <Họ và tên sinh viên 1>}
-\newcommand{\SVHai}{<MSSV 2> -- <Họ và tên sinh viên 2>}
-\newcommand{\SVBa}{<MSSV 3> -- <Họ và tên sinh viên 3>}
+\newcommand{\SVMot}{0024417501 -- Nguyễn Tấn Lộc (Lớp: ĐHCNTT24B-IT)}
+\newcommand{\SVHai}{0024417689 -- Phan Trần Gia Hưng (Lớp: ĐHCNTT24B-IT)}
+\newcommand{\SVBa}{0024418123 -- Nguyễn Hoàng Thuận (Lớp: ĐHCNTT24B-CS)}
 
 % --- Đường kẻ ngang kép màu dthuRed cho Header và Footer ---
 \renewcommand{\headrulewidth}{0pt}
@@ -229,8 +255,8 @@
     bookmarks=true,
     bookmarksnumbered=true,
     hidelinks,
-    pdfauthor={Nhom BTL LT Web ASPX},
-    pdftitle={Bao cao Bai tap lon mon Lap trinh Web ASPX}
+    pdfauthor={Nguyen Tan Loc - Phan Tran Gia Hung - Nguyen Hoang Thuan},
+    pdftitle={Bao cao BTL LT Web ASPX - Tiem Vong Tay Moc An}
 ]{hyperref}
 
 % =============================================================================
@@ -248,10 +274,9 @@
 
 \input{chapters/loi_noi_dau}
 
-% Mục lục tự động
+% Mục lục tự động (không tự liệt kê chính mình)
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{MỤC LỤC}
 \tableofcontents
 
 % Danh mục hình tự động

@@ -30,3 +30,8 @@ QBC/*.xdv
 
 # Custom design preview images generated during testing
 FINAL/ShopVongTay/ShopVongTay/hinh_anh/custom_*.png
+
+# Office temp lock files & local submission/draft folders
+~$*
+NOP_BAI/
+BAO_CAO_WORD/

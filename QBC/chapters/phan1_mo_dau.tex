@@ -17,51 +17,59 @@
 \renewcommand{\theHfigure}{p1.\arabic{figure}}
 
 \section{Đặt vấn đề}
-\textit{[Hướng dẫn: Nêu bối cảnh thực tế của lĩnh vực đề tài, những khó khăn/bất cập của quy trình thủ công hiện tại và lý do cấp thiết phải xây dựng hệ thống website.]}
+Ngày nay, phụ kiện thời trang như vòng tay bạc, vòng đá phong thủy, lắc tay dây mảnh và vòng tay handmade charm được giới trẻ ưa chuộng không chỉ để làm đẹp mà còn để thể hiện cá tính riêng. Tuy nhiên, phần lớn các cửa hàng phụ kiện trực tuyến quy mô nhỏ hiện nay chỉ dừng lại ở việc đăng bán các mẫu dựng sẵn kèm hình ảnh tĩnh. Khi khách hàng muốn tự phối màu dây, sắp xếp vị trí hạt charm hoặc xem trước chiếc vòng sau khi kết hợp nhiều phụ kiện, việc trao đổi thủ công qua tin nhắn thường tốn thời gian và dễ phát sinh sai sót.
+
+Từ nhu cầu thực tế đó, đề tài xây dựng website ``Tiệm Vòng Tay Mộc An'' (\texttt{ShopVongTay}) trên nền tảng ASP.NET Web Forms kết hợp xưởng tự thiết kế vòng charm trực tuyến. Ứng dụng giúp người mua vừa dễ dàng chọn các mẫu vòng có sẵn, vừa có thể tự phối vòng trực quan bằng ảnh PNG thật ngay trên trình duyệt và đặt hàng trong cùng một hệ thống quản trị thống nhất.
 
 \section{Ý nghĩa lý thuyết, thực tiễn của đề tài}
 \subsection{Ý nghĩa lý thuyết}
-\textit{[Hướng dẫn: Trình bày đóng góp về mặt kiến thức, áp dụng quy trình phân tích thiết kế hệ thống thông tin và công nghệ ASP.NET Web Forms, SQL Server.]}
+Đề tài giúp sinh viên vận dụng đồng bộ kiến thức học phần Lập trình Web ASPX: thiết kế cơ sở dữ liệu (CSDL) quan hệ chuẩn hóa trên SQL Server, ánh xạ thực thể bằng Entity Framework 6 (EF6), truy vấn tích hợp ngôn ngữ (Language Integrated Query --- LINQ), tổ chức giao diện dùng chung với \texttt{MasterPage} và \texttt{UserControl}, quản lý trạng thái phiên bằng \texttt{Session} và xử lý đồ họa tương tác phía trình duyệt bằng HTML5 Canvas kết hợp Pointer Events.
 
 \subsection{Ý nghĩa thực tiễn}
-\textit{[Hướng dẫn: Trình bày lợi ích cụ thể cho người dùng, đơn vị/cửa hàng áp dụng (tiết kiệm thời gian, hạn chế sai sót, quản lý tập trung, dễ mở rộng).]}
+Sản phẩm cung cấp giải pháp website bán hàng gọn nhẹ, dễ triển khai cho các cửa hàng phụ kiện nhỏ. Chủ cửa hàng có thể theo dõi doanh thu theo tháng và loại vòng bằng biểu đồ trực quan, quản lý kho nguyên liệu PNG thật, duyệt mẫu vòng do khách tự thiết kế lên danh mục bán sẵn và in hóa đơn bán hàng chuẩn khổ A4.
 
 \section{Mục tiêu của đề tài}
-\textit{[Hướng dẫn: Liệt kê các mục tiêu cụ thể mà nhóm cần đạt được khi hoàn thiện website (về nghiệp vụ, kỹ thuật, giao diện, bảo mật và cơ sở dữ liệu).]}
 \begin{itemize}
-    \item \textit{Mục tiêu 1: ...}
-    \item \textit{Mục tiêu 2: ...}
-    \item \textit{Mục tiêu 3: ...}
+    \item \textbf{Mục tiêu 1:} Xây dựng hoàn chỉnh website thương mại điện tử cho Tiệm Vòng Tay Mộc An gồm 4~phân hệ độc lập: Tài khoản (\texttt{TaiKhoan/}), Khách hàng (\texttt{KhachHang/}), Xưởng tự thiết kế (\texttt{ThietKe/}) và Quản trị (\texttt{Admin/}).
+    \item \textbf{Mục tiêu 2:} Phát triển xưởng tự thiết kế vòng charm sử dụng 68~nguyên liệu ảnh PNG trong suốt (82~tệp trong thư mục \texttt{studio/}), hỗ trợ kéo-thả đổi chỗ trực tiếp, xóa/nhân đôi đối xứng, giới hạn tối đa 9~món trên dây và kết xuất ảnh PNG thật gửi vào giỏ hàng.
+    \item \textbf{Mục tiêu 3:} Xây dựng phân hệ quản trị tích hợp Dashboard thống kê doanh thu bằng Chart.js, xuất báo cáo CSV, quản lý tạo/đọc/cập nhật/xóa (CRUD) sản phẩm, loại vòng, đơn hàng kèm xem ảnh phóng to và quản lý kho nguyên liệu thiết kế 2~tab.
+    \item \textbf{Mục tiêu 4:} Thiết kế CSDL \texttt{ShopVongTay} gồm 6~bảng chuẩn hóa có đầy đủ khóa chính (PK), khóa ngoại (FK) và 10~ràng buộc miền giá trị (\texttt{CHECK}) bảo đảm tính toàn vẹn dữ liệu.
 \end{itemize}
 
 \section{Phạm vi của đề tài}
-\textit{[Hướng dẫn: Xác định rõ đối tượng người dùng, các chức năng nằm trong phạm vi thực hiện của bài tập lớn và các nội dung chưa triển khai (ví dụ: thanh toán thật qua cổng ngân hàng, ứng dụng di động gốc).]}
+\begin{itemize}
+    \item \textbf{Đối tượng sử dụng:} Khách vãng lai, Khách hàng thành viên (\texttt{User}) và Quản trị viên cửa hàng (\texttt{Admin}).
+    \item \textbf{Phạm vi nghiệp vụ:} Quản lý 4~nhóm vòng tay (Vòng tay đá phong thủy, Lắc tay dây mảnh, Vòng tay handmade charm, Vòng tay bạc) với 68~mẫu bán sẵn, xưởng tự thiết kế tối đa 9~món/vòng, quy trình đặt hàng với chính sách miễn phí giao hàng từ 500.000~VNĐ (dưới mức này đồng giá 30.000~VNĐ) và in hóa đơn khổ A4.
+    \item \textbf{Phạm vi kỹ thuật:} Triển khai trên môi trường Windows, Visual Studio (VS) Community, .NET Framework~4.7.2, IIS Express và SQL Server cục bộ (\texttt{localhost}). Trong khuôn khổ bài tập lớn, hệ thống áp dụng thanh toán khi nhận hàng (COD)/xác nhận nội bộ; chưa tích hợp cổng thanh toán trực tuyến thực tế (VNPay/MoMo) và chưa gửi thông báo tự động qua Email/SMS.
+\end{itemize}
 
 \section{Các phương pháp nghiên cứu}
-Để thực hiện đề tài, nhóm sử dụng kết hợp hai nhóm phương pháp chính sau đây:
+Để hoàn thành đề tài, nhóm kết hợp các nhóm phương pháp chính sau đây:
 \begin{itemize}
-    \item \textbf{Phương pháp nghiên cứu lý thuyết:} Tìm hiểu tài liệu về công nghệ ASP.NET Web Forms, ngôn ngữ C\#, cơ chế quản lý trạng thái, hệ quản trị cơ sở dữ liệu (CSDL) Microsoft SQL Server và phương pháp phân tích thiết kế hệ thống theo hướng đối tượng.
-    \item \textbf{Phương pháp nghiên cứu thực nghiệm:} Khảo sát nghiệp vụ thực tế, xây dựng mô hình CSDL, lập trình các chức năng theo từng phân hệ, chạy kiểm thử và hiệu chỉnh chương trình dựa trên kết quả thực nghiệm.
+    \item \textbf{Phương pháp nghiên cứu lý thuyết:} Tìm hiểu giáo trình ASP.NET Web Forms, phân tích thiết kế hướng đối tượng, tài liệu Microsoft Learn, đặc tả kỹ thuật W3C và tài liệu chính thức của Bootstrap~5, Chart.js.
+    \item \textbf{Phương pháp phân tích thiết kế hệ thống:} Mô hình hóa chức năng, luồng nghiệp vụ và lược đồ dữ liệu bằng ngôn ngữ mô hình hóa thống nhất (Unified Modeling Language --- UML) cùng mô hình dữ liệu vật lý (Physical Data Model --- PDM).
+    \item \textbf{Phương pháp thực nghiệm và kiểm thử:} Xây dựng theo từng vòng lặp ngắn từ CSDL đến từng phân hệ, chuẩn hóa mã nguồn, sau đó kiểm thử hộp đen trực tiếp trên trình duyệt Microsoft Edge với dữ liệu mẫu thực tế.
 \end{itemize}
 
 \section{Kế hoạch thực hiện đề tài}
-Lộ trình triển khai bài tập lớn của nhóm được phân chia theo từng giai đoạn cụ thể như trình bày tại Bảng~\ref{tab:ke_hoach}.
+Lộ trình triển khai bài tập lớn trong 6~tuần và phân công phụ trách giữa 3~thành viên được trình bày tại Bảng~\ref{tab:ke_hoach}.
 
 \begin{table}[H]
     \centering
-    \caption{Kế hoạch thực hiện đề tài bài tập lớn}\label{tab:ke_hoach}
+    \caption{Kế hoạch thực hiện đề tài bài tập lớn (6 tuần)}\label{tab:ke_hoach}
     \footnotesize
-    \setlength{\tabcolsep}{4.5pt}
-    \renewcommand{\arraystretch}{1.12}
-    \begin{tabularx}{\textwidth}{c l X l}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.10}
+    \begin{tabularx}{\textwidth}{c X p{4.2cm} c}
         \toprule
-        \textbf{STT} & \textbf{Thời gian} & \textbf{Nội dung công việc thực hiện} & \textbf{Người thực hiện} \\
+        \textbf{Tuần} & \textbf{Nội dung công việc thực hiện} & \textbf{Sản phẩm đầu ra} & \textbf{Phụ trách} \\
         \midrule
-        1 & Tuần 1--2 & Khảo sát đề tài, thu thập yêu cầu nghiệp vụ và tài liệu ASP.NET Web Forms, SQL Server & Cả nhóm \\
-        2 & Tuần 3--4 & Phân tích thiết kế hệ thống (Use Case, Activity, ERD) và xây dựng CSDL (\texttt{script.sql}) & Cả nhóm \\
-        3 & Tuần 5--8 & Lập trình các phân hệ chức năng người dùng, quản trị và các module xử lý chính & Theo phân công \\
-        4 & Tuần 9 & Tích hợp, kiểm thử chức năng, rà soát bảo mật cơ bản và hiệu chỉnh giao diện & Cả nhóm \\
-        5 & Tuần 10 & Hoàn thiện quyển báo cáo, slide PowerPoint và chuẩn bị demo trên lớp & Cả nhóm \\
+        Tuần 1 & Khảo sát đề tài, thiết kế CSDL SQL Server 6~bảng, viết \texttt{script.sql} và phân tích sơ đồ UML. & CSDL \texttt{ShopVongTay}, sơ đồ Use Case, Activity, Sequence. & Lộc, Hưng \\
+        Tuần 2 & Dựng khung 4~phân hệ, \texttt{Site.Master}; lập trình phân hệ Tài khoản (\texttt{Login}, \texttt{DangKy}, \texttt{Logout}), \texttt{AdminNav.ascx}; sưu tầm \& chuẩn hóa ảnh. & Khung dự án build sạch, bộ ảnh sản phẩm JPG đồng bộ. & Lộc, Thuận \\
+        Tuần 3 & Lập trình phân hệ Khách hàng (\texttt{TrangChu}, lọc, \texttt{ChiTietSanPham}, \texttt{GioHang}, \texttt{DonHangCuaToi}, \texttt{HoaDon}) và \texttt{QuanLyLoai}. & Luồng mua sắm và hóa đơn A4 hoàn chỉnh. & Hưng, Thuận \\
+        Tuần 4 & Phát triển xưởng tự thiết kế vòng charm (Canvas PNG thật, kéo-thả Pointer Events, Base64) và \texttt{QuanLyThietKe.aspx}. & Thư mục \texttt{ThietKe/} ổn định với 68~nguyên liệu. & Lộc \\
+        Tuần 5 & Phát triển \texttt{AdminDashboard} (Chart.js, CSV), \texttt{QuanLySanPham}, \texttt{QuanLyDonHang} (ảnh tự thiết kế + modal); chuẩn hóa mã \& Git. & Phân hệ quản trị đầy đủ biểu đồ và xem ảnh. & Hưng, Lộc \\
+        Tuần 6 & Kiểm thử tích hợp, hỗ trợ kiểm thử giao diện, biên soạn báo cáo LaTeX, thiết kế Slide thuyết trình và rà soát nộp bài. & Mã nguồn hoàn chỉnh, tệp PDF báo cáo và Slide. & Cả nhóm \\
         \bottomrule
     \end{tabularx}
 \end{table}

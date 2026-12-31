@@ -11,15 +11,28 @@
 \renewcommand{\theHsection}{p3.\arabic{section}}
 
 \section{Kết quả đạt được}
-\textit{[Hướng dẫn: Tóm tắt các chức năng đã hoàn thành cho từng nhóm người dùng, các kiến thức/kỹ thuật ASP.NET Web Forms và SQL Server đã vận dụng thành công.]}
+Đối chiếu với 4~mục tiêu đã đặt ra tại Phần Mở đầu, nhóm đã hoàn thiện website bán vòng tay và tự thiết kế vòng charm trực tuyến \texttt{ShopVongTay} (Tiệm Vòng Tay Mộc An) với các kết quả nổi bật sau:
 \begin{itemize}
-    \item \textit{Về phân tích và thiết kế: ...}
-    \item \textit{Về xây dựng chương trình và cơ sở dữ liệu: ...}
-    \item \textit{Về trải nghiệm người dùng và phân quyền bảo mật: ...}
+    \item \textbf{Về kiến trúc và phân hệ chức năng:} Xây dựng hoàn chỉnh 4~phân hệ độc lập (\texttt{TaiKhoan/}, \texttt{KhachHang/}, \texttt{ThietKe/}, \texttt{Admin/}) dùng chung \texttt{Site.Master} và \texttt{Controls/AdminNav.ascx}, biên dịch sạch 0~lỗi trên .NET Framework~4.7.2 và hiển thị ổn định tiếng Việt trên Visual Studio.
+    \item \textbf{Về tính năng nổi bật (Xưởng tự thiết kế vòng charm):} Tích hợp kho 68~nguyên liệu ảnh PNG trong suốt (82~tệp trong \texttt{hinh\_anh/studio/}), mô phỏng dây đeo ngang \texttt{1200$\times$360} trên HTML5 Canvas với thao tác kéo-thả đổi chỗ trực tiếp, xóa món, nhân đôi đối xứng qua Pointer Events, giới hạn 9~món/vòng và xuất ảnh vuông \texttt{640$\times$640} lưu trực tiếp vào giỏ hàng, đơn hàng và hóa đơn.
+    \item \textbf{Về quản trị và thống kê:} Xây dựng \texttt{AdminDashboard.aspx} sử dụng Chart.js~v4.4.1 hiển thị 2~biểu đồ doanh thu trực quan, tách lọc số lượng/tồn kho hàng bán sẵn khỏi mẫu thiết kế riêng, hỗ trợ xuất báo cáo CSV, quản lý sản phẩm có tải ảnh, quản lý kho nguyên liệu thiết kế 2~tab và xem ảnh phóng to sản phẩm tự thiết kế ngay trong trang quản lý đơn hàng.
+    \item \textbf{Về cơ sở dữ liệu:} Thiết kế chuẩn hóa 6~bảng dữ liệu trên SQL Server với 4~khóa ngoại (tắt xóa dây chuyền bảo vệ lịch sử đơn hàng) và 10~ràng buộc miền giá trị (\texttt{CHECK}), đáp ứng đầy đủ dữ liệu mẫu thật (68~mẫu vòng, 68~nguyên liệu studio, 8~tài khoản, 33~đơn hàng và 70~chi tiết đơn hàng).
 \end{itemize}
 
 \section{Hạn chế}
-\textit{[Hướng dẫn: Nêu trung thực những điểm chưa hoàn thiện trong khuôn khổ thời gian bài tập lớn (ví dụ: thiết kế tương thích thiết bị di động, thanh toán trực tuyến thực tế, hiệu năng khi dữ liệu lớn).]}
+Trong khuôn khổ thời gian của bài tập lớn, hệ thống vẫn còn một số hạn chế nhất định cần tiếp tục hoàn thiện:
+\begin{itemize}
+    \item Chưa tích hợp cổng thanh toán trực tuyến thực tế (như VNPay, MoMo hoặc chuyển khoản QR động), hiện mới dừng ở hình thức đặt hàng thanh toán khi nhận hàng (COD).
+    \item Mật khẩu tài khoản hiện lưu dạng văn bản thuần để thuận tiện kiểm thử nhanh trên lớp; khi triển khai thực tế cần bổ sung băm mật khẩu an toàn.
+    \item Chưa tích hợp gửi thông báo xác nhận đơn hàng tự động qua Email hoặc tin nhắn SMS.
+    \item Chưa có chức năng đánh giá/bình luận sản phẩm và chưa phân trang phía máy chủ khi danh mục mở rộng lên hàng trăm mẫu vòng.
+\end{itemize}
 
 \section{Hướng phát triển}
-\textit{[Hướng dẫn: Đề xuất các nâng cấp khả thi trong tương lai như tích hợp cổng thanh toán trực tuyến, gửi thông báo tự động qua Email, tối ưu truy vấn và triển khai thực tế lên máy chủ hosting/IIS.]}
+Từ nền tảng hiện có, website \texttt{ShopVongTay} có thể được nâng cấp theo các hướng khả thi sau:
+\begin{itemize}
+    \item Bổ sung băm mật khẩu (BCrypt/SHA-256 kèm \textit{salt}), xác thực hai lớp cho tài khoản quản trị và kiểm tra quyền chi tiết theo từng thao tác.
+    \item Tích hợp cổng thanh toán trực tuyến QR/VNPay và tự động gửi hóa đơn điện tử PDF qua Email sau khi đặt hàng thành công.
+    \item Cho phép khách hàng đăng nhập lưu nháp nhiều bản thiết kế vòng charm yêu thích để mở chỉnh sửa lại hoặc chia sẻ liên kết cho bạn bè.
+    \item Nâng cấp cơ chế tìm kiếm thông minh, phân trang phía SQL Server, bổ sung chức năng đánh giá sản phẩm và triển khai chính thức lên máy chủ IIS hoặc dịch vụ đám mây Azure.
+\end{itemize}
