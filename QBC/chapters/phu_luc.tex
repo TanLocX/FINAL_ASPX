@@ -19,46 +19,61 @@
 \section{Hướng dẫn sử dụng}
 \subsection{Cài đặt và cấu hình chương trình}
 \begin{enumerate}
-    \item Mở SQL Server Management Studio (phiên bản 2016 trở lên) và thực thi tệp \texttt{script.sql} để khởi tạo cơ sở dữ liệu cùng dữ liệu mẫu.
-    \item Giải nén mã nguồn dự án và mở tệp solution (\texttt{.sln}) bằng Visual Studio 2019 trở lên.
-    \item Cập nhật chuỗi kết nối (\texttt{connectionStrings}) trong tệp \texttt{Web.config} cho phù hợp với tên máy chủ SQL Server trên máy chạy demo.
-    \item Nhấn \texttt{F5} (hoặc \texttt{Ctrl+F5}) để biên dịch và chạy ứng dụng trên trình duyệt.
+    \item Mở SQL Server Management Studio (SSMS) và thực thi tệp \texttt{FINAL\textbackslash\allowbreak ShopVongTay\textbackslash\allowbreak script.sql} để khởi tạo CSDL \texttt{ShopVongTay} gồm 6~bảng và toàn bộ dữ liệu mẫu.
+    \item Mở tệp giải pháp \texttt{ShopVongTay.sln} bằng Visual Studio~2022 (hoặc phiên bản 2019 trở lên hỗ trợ .NET Framework~4.7.2).
+    \item Kiểm tra chuỗi kết nối \texttt{ShopVongTayConn} trong tệp \texttt{Web.config} cho phù hợp với tên máy chủ SQL Server trên máy chạy demo (mặc định đang cấu hình \texttt{data source=localhost}).
+    \item Nhấn \texttt{Ctrl+F5} để biên dịch và khởi chạy website trên trình duyệt qua \texttt{IIS Express}.
 \end{enumerate}
 
-\subsection{Hướng dẫn thao tác theo vai trò}
-\textit{[Hướng dẫn: Ghi rõ tài khoản demo (User / Admin) và các bước thao tác chính cho từng vai trò.]}
+\subsection{Tài khoản kiểm thử và hướng dẫn thao tác theo vai trò}
+Các tài khoản mẫu dùng để kiểm thử và trình bày demo trên lớp được liệt kê tại Bảng~\ref{tab:tai_khoan_demo}.
+
+\begin{table}[H]
+    \centering
+    \caption{Danh sách tài khoản kiểm thử demo của hệ thống}\label{tab:tai_khoan_demo}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{l c c c X}
+        \toprule
+        \textbf{Tên đăng nhập} & \textbf{Mật khẩu} & \textbf{Họ tên hiển thị} & \textbf{Quyền} & \textbf{Phạm vi truy cập} \\
+        \midrule
+        \texttt{admin} & \texttt{123} & Quản trị viên & \texttt{Admin} & Toàn bộ cửa hàng và 5~trang quản trị. \\
+        \texttt{user} & \texttt{123} & Nguyễn Minh Anh & \texttt{User} & Mua sắm, tự thiết kế, lịch sử đơn và hóa đơn. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 \begin{itemize}
-    \item \textbf{Người dùng (User):} \textit{<Tài khoản demo và hướng dẫn các bước thao tác chính>}
-    \item \textbf{Quản trị viên (Admin):} \textit{<Tài khoản demo và hướng dẫn quản trị, xem thống kê>}
+    \item \textbf{Khách hàng / Người dùng:} Duyệt và lọc vòng tay tại \texttt{TrangChu.aspx} $\rightarrow$ xem chi tiết 4~ảnh hoặc vào mục ``Tự thiết kế'' để kéo-thả phối vòng $\rightarrow$ nhấn ``Thêm vào giỏ hàng'' $\rightarrow$ điền thông tin nhận hàng và đặt hàng $\rightarrow$ xem/in hóa đơn A4 tại \texttt{DonHangCuaToi.aspx}.
+    \item \textbf{Quản trị viên (Admin):} Đăng nhập bằng \texttt{admin/123} $\rightarrow$ chọn mục ``Quản trị'' trên thanh điều hướng $\rightarrow$ theo dõi doanh thu và xuất CSV tại \texttt{AdminDashboard.aspx}; quản lý sản phẩm, loại vòng, đơn hàng (nhấn ảnh để phóng to); thêm/ẩn/hiện nguyên liệu PNG và duyệt mẫu khách thiết kế tại \texttt{QuanLyThietKe.aspx}.
 \end{itemize}
 
 \section{Bảng phân công công việc}
-Nhiệm vụ của từng thành viên trong nhóm thực hiện bài tập lớn được phân công cụ thể như trình bày tại Bảng~\ref{tab:phan_cong}.
+Nhiệm vụ của 3~thành viên trong nhóm thực hiện bài tập lớn được ghi nhận đầy đủ và chia đều tỷ lệ hoàn thành tại Bảng~\ref{tab:phan_cong}.
 
 \begin{table}[H]
     \centering
     \caption{Bảng phân công công việc của các thành viên trong nhóm}\label{tab:phan_cong}
     \footnotesize
-    \setlength{\tabcolsep}{5pt}
-    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.15}
     \begin{tabularx}{\textwidth}{c p{4.6cm} X c}
         \toprule
-        \textbf{STT} & \textbf{MSSV -- Họ và tên sinh viên} & \textbf{Nội dung công việc thực hiện} & \textbf{Tỷ lệ} \\
+        \textbf{STT} & \textbf{MSSV -- Họ tên (Lớp)} & \textbf{Nội dung công việc thực hiện} & \textbf{Tỷ lệ} \\
         \midrule
-        1 & \SVMot & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\[6pt]
-        2 & \SVHai & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\[6pt]
-        3 & \SVBa  & \textit{<Liệt kê chức năng, phần báo cáo \& demo cá nhân>} & \textit{33.3\%} \\
+        1 & \SVMot & Thiết kế CSDL SQL Server 6~bảng \& \texttt{script.sql}; dựng khung kiến trúc 4~phân hệ \& \texttt{Site.Master}; phát triển Xưởng tự thiết kế vòng charm (\texttt{ThietKeVong.aspx}, \texttt{QuanLyThietKe.aspx}); chuẩn hóa mã nguồn, tối ưu UI \& quản lý Git/GitHub. & 33,3\% \\[4pt]
+        2 & \SVHai & Phát triển phân hệ Khách hàng (\texttt{TrangChu}, lọc/tìm kiếm, \texttt{ChiTietSanPham}, \texttt{GioHang}, \texttt{DonHangCuaToi}, hóa đơn A4 \texttt{HoaDon}); phát triển phân hệ Quản trị (\texttt{AdminDashboard}, \texttt{QuanLySanPham}, \texttt{QuanLyDonHang}); phân tích thiết kế UML \& kiểm thử tích hợp. & 33,3\% \\[4pt]
+        3 & \SVBa & Phát triển các module phụ trợ gồm phân hệ Tài khoản (\texttt{Login}, \texttt{DangKy}, \texttt{Logout}), Quản lý loại vòng (\texttt{QuanLyLoai.aspx}) và thanh menu \texttt{AdminNav.ascx}; hỗ trợ sưu tầm/chuẩn hóa ảnh sản phẩm; phụ trách biên soạn báo cáo LaTeX, thiết kế Slide thuyết trình \& hỗ trợ kiểm thử giao diện. & 33,3\% \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \section{Các biểu mẫu của hệ thống}
-\textit{[Hướng dẫn: Chèn ảnh hoặc mẫu thiết kế các biểu mẫu đầu ra như hóa đơn, đơn đặt hàng, phiếu xác nhận, biên bản bàn giao...]}
-
-Một biểu mẫu tiêu biểu được xuất từ hệ thống (ví dụ: hóa đơn / đơn đặt hàng) được trình bày tại Hình~\ref{fig:bieu_mau_hoadon}.
+Biểu mẫu đầu ra tiêu biểu của \texttt{ShopVongTay} là \textbf{Hóa đơn bán hàng khổ A4} được kết xuất trực tiếp từ trang \texttt{KhachHang/HoaDon.aspx} (Hình~\ref{fig:bieu_mau_hoadon}). Hóa đơn thể hiện đầy đủ thông tin nhận diện cửa hàng, mã đơn hàng, ngày đặt, trạng thái, thông tin người nhận, bảng kê chi tiết từng dòng sản phẩm (tên, đơn giá, số lượng, thành tiền), phí vận chuyển, tổng thanh toán và lời cảm ơn cuối phiếu. Khi người dùng nhấn nút ``In / Lưu PDF hóa đơn'', định dạng \texttt{@media print} tự động ẩn thanh tiêu đề/chân trang website để bản in sạch đẹp trên đúng 1~trang A4.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/bieu\_mau\_hoa\_don.png}\\Biểu mẫu hóa đơn / đơn đặt hàng của hệ thống}
-    \caption{Mẫu hóa đơn / đơn đặt hàng của hệ thống}\label{fig:bieu_mau_hoadon}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.88\linewidth]{hinh_2_12_hoa_don.png}}}
+    \caption{Biểu mẫu hóa đơn bán hàng khổ A4 kết xuất từ hệ thống}\label{fig:bieu_mau_hoadon}
 \end{figure}

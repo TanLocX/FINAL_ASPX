@@ -80,6 +80,121 @@
             border-radius: 0;
             border: none;
         }
+        .studio-spotlight {
+            background: linear-gradient(135deg, #1c1917 0%, #2c2621 100%);
+            border: 1px solid #3c332b;
+            border-radius: 10px;
+            color: #f5f0e8;
+            overflow: hidden;
+        }
+        .studio-eyebrow {
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #d8bc8a;
+            font-weight: 600;
+        }
+        .studio-buoc {
+            font-size: 12.5px;
+            color: #d6cec2;
+        }
+        .studio-buoc strong {
+            color: #d8bc8a;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+        .nutvang {
+            background: #b08d57;
+            color: #ffffff;
+            border: 1px solid #b08d57;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 9px 20px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .nutvang:hover {
+            background: #c8a46c;
+            border-color: #c8a46c;
+            color: #1c1917;
+        }
+        .studio-stage {
+            position: relative;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(216, 188, 138, 0.22);
+            border-radius: 10px;
+            padding: 28px 18px;
+            overflow: hidden;
+        }
+        .studio-cord {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 50%;
+            height: 18px;
+            transform: translateY(-50%);
+            background: url('hinh_anh/studio/day_CUOC-1.png') repeat-x center;
+            background-size: auto 100%;
+            opacity: 0.95;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+        }
+        .studio-charms-row {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .studio-charms-row img {
+            height: 68px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.42));
+            animation: noiNhe 3.4s ease-in-out infinite;
+        }
+        .studio-charms-row img.vc-img {
+            height: 48px;
+        }
+        .studio-charms-row img:nth-child(2) { animation-delay: 0.3s; }
+        .studio-charms-row img:nth-child(3) { animation-delay: 0.6s; height: 78px; }
+        .studio-charms-row img:nth-child(4) { animation-delay: 0.9s; }
+        .studio-charms-row img:nth-child(5) { animation-delay: 1.2s; }
+        @keyframes noiNhe {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .preset-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(216, 188, 138, 0.3);
+            color: #f5f0e8;
+            border-radius: 999px;
+            padding: 5px 12px 5px 6px;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .preset-pill:hover {
+            background: #b08d57;
+            border-color: #b08d57;
+            color: #ffffff;
+        }
+        .preset-pill img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #fcfbf9;
+            object-fit: contain;
+            padding: 2px;
+        }
     </style>
 </asp:Content>
 
@@ -95,8 +210,8 @@
                     Ảnh chụp thật từng mẫu, đủ kiểu dễ phối đồ hằng ngày cho nam và nữ. Miễn phí giao hàng cho đơn từ 500.000đ.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="#bosuutap" class="nutden">Xem các mẫu có sẵn</a>
-                    <a href="ThietKeVong.aspx" class="nutvien">Tự thiết kế vòng</a>
+                    <a href="ThietKe/ThietKeVong.aspx" class="nutden">✦ Tự thiết kế vòng ngay</a>
+                    <a href="#bosuutap" class="nutvien">Xem các mẫu có sẵn</a>
                 </div>
             </div>
             <div class="col-md-5">
@@ -135,6 +250,47 @@
                     <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="studio-spotlight p-4 p-lg-5 mb-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="studio-eyebrow mb-2">Tính năng nổi bật &bull; Mộc An Studio</div>
+                <h3 class="font-serif fw-semibold mb-3" style="color:#ffffff;line-height:1.28;">
+                    Tự tay phối chiếc vòng charm mang dấu ấn riêng
+                </h3>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <span class="studio-buoc"><strong>01</strong>Chọn dây đeo</span>
+                    <span class="studio-buoc"><strong>02</strong>Kéo-thả charm thật</span>
+                    <span class="studio-buoc"><strong>03</strong>Đặt làm giao tận nơi</span>
+                </div>
+                <a href="ThietKe/ThietKeVong.aspx" class="nutvang">Bắt đầu thiết kế ngay &rarr;</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="studio-stage mb-3">
+                    <div class="studio-cord"></div>
+                    <div class="studio-charms-row">
+                        <img src="hinh_anh/studio/vc_HOA-1_trenvong.png" class="vc-img" alt="Hạt hoa" />
+                        <img src="hinh_anh/studio/charm_BEAR-1.png" alt="Butter Bear" />
+                        <img src="hinh_anh/studio/charm_HK-1.png" alt="Hello Kitty" />
+                        <img src="hinh_anh/studio/charm_PHAT-1.png" alt="Phật vàng" />
+                        <img src="hinh_anh/studio/vc_HOA-1_trenvong.png" class="vc-img" alt="Hạt hoa" />
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
+                    <span class="small" style="color:#c8bfb1;">Phối nhanh:</span>
+                    <a href="ThietKe/ThietKeVong.aspx?preset=bear" class="preset-pill">
+                        <img src="hinh_anh/studio/charm_BEAR-1.png" alt="Butter Bear" />Mẫu Butter Bear
+                    </a>
+                    <a href="ThietKe/ThietKeVong.aspx?preset=kitty" class="preset-pill">
+                        <img src="hinh_anh/studio/charm_HK-1.png" alt="Hello Kitty" />Mẫu Hello Kitty
+                    </a>
+                    <a href="ThietKe/ThietKeVong.aspx?preset=phat" class="preset-pill">
+                        <img src="hinh_anh/studio/charm_PHAT-1.png" alt="Phật vàng" />Mẫu Phật vàng
+                    </a>
                 </div>
             </div>
         </div>
@@ -217,17 +373,17 @@
             <ItemTemplate>
                 <div class="col-6 col-md-4 col-lg-3">
                     <div class="thesp h-100 d-flex flex-column">
-                        <a href='ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="khunganh d-block">
+                        <a href='KhachHang/ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="khunganh d-block">
                             <img src='hinh_anh/<%# Eval("HinhAnh") %>' class="anhcard" alt='<%# Eval("TenSP") %>' />
                             <%# Convert.ToInt32(Eval("SoLuong")) <= 0 ? "<span class='nhan-het'>Hết hàng</span>" : "" %>
                         </a>
                         <div class="p-3 d-flex flex-column flex-grow-1 text-center">
                             <div class="nhan-loai mb-1"><%# Eval("TenLoai") %></div>
-                            <a href='ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="ten-sp-card text-decoration-none mb-2">
+                            <a href='KhachHang/ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="ten-sp-card text-decoration-none mb-2">
                                 <%# Eval("TenSP") %>
                             </a>
                             <div class="gia mb-3"><%# Eval("Gia", "{0:N0}") %> VNĐ</div>
-                            <a href='ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="nutvien mt-auto w-100 py-1">
+                            <a href='KhachHang/ChiTietSanPham.aspx?id=<%# Eval("MaSP") %>' class="nutvien mt-auto w-100 py-1">
                                 Xem chi tiết
                             </a>
                         </div>
@@ -256,6 +412,7 @@
     </section>
 
     <script>
+        // @ts-nocheck
         document.addEventListener('DOMContentLoaded', function () {
             var el = document.getElementById('heroCarousel');
             var c = new bootstrap.Carousel(el, { interval: 2800, pause: false, ride: 'carousel' });

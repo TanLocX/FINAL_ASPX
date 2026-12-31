@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo cáo BTL — Tiệm Vòng Tay Mộc An (ShopVongTay)</title>
+<style>
+  :root {
+    --blue: #0d639c;
+    --blue-line: #1c75a6;
+    --red: #c62828;
+    --ink: #1f2937;
+    --muted: #52606d;
+    --rule: #d5e0ea;
+    --rule-light: #e5ebf1;
+    --slide-w: 1280px;
+    --slide-h: 720px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #111827;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .deck {
+    position: relative;
+    width: var(--slide-w);
+    height: var(--slide-h);
+    transform-origin: center center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    background: #0a6db0;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: var(--slide-w);
+    height: var(--slide-h);
+    background: #fff url("assets/background.png") center/cover no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  /* Page number only — clean PowerPoint style */
+  .page-no {
+    position: absolute;
+    top: 68px;
+    right: 68px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Safe white area inside DTHU frame (never touches logo or blue border) */
+  .safe {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    top: 134px;
+    bottom: 64px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Simple flat PowerPoint heading */
+  .s-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #cbd8e3;
+  }
+  .s-title h2 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .s-title .sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Simple flat layouts */
+  .body-flex {
+    flex: 1;
+    display: flex;
+    gap: 28px;
+    min-height: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .w-36 { flex: 1 1 0; min-width: 0; }
+  .w-40 { flex: 1 1 0; min-width: 0; }
+  .w-45 { flex: 0 0 43%; min-width: 0; }
+  .w-55 { flex: 1 1 0; min-width: 0; }
+  .w-60 { flex: 0 0 58%; min-width: 0; }
+  .w-64 { flex: 0 0 62%; min-width: 0; }
+
+  .sec-head {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--blue);
+    display: inline-block;
+  }
+  .sec-head.red {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* Classic clean dash list directly on white slide */
+  ul.simple {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  ul.simple li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15.5px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  ul.simple li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  ul.simple.red-dash li::before { color: var(--red); }
+  ul.simple li b { color: #0b4a76; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+    color: #0f3d5e;
+  }
+
+  /* Flat clean image frame (no heavy shadow) */
+  .img-box {
+    background: #fff;
+    border: 1px solid #cfdbe5;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .img-box img {
+    max-width: 100%;
+    max-height: calc(100% - 24px);
+    min-height: 0;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+  }
+  .img-cap {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  /* Vertical hairline separator */
+  .v-sep {
+    width: 1px;
+    background: var(--rule);
+    align-self: stretch;
+    flex: 0 0 1px;
+  }
+
+  /* ================= SLIDE 1: COVER (CLEAN, NO PILLS/BOXES) ================= */
+  .cover-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 36px 12px;
+  }
+  .cover-kicker {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--blue);
+    text-transform: uppercase;
+    max-width: 1040px;
+    margin-bottom: 10px;
+  }
+  .cover-sub {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 23px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 26px;
+  }
+  .cover-line {
+    width: 220px;
+    height: 1.5px;
+    background: var(--blue);
+    margin-bottom: 26px;
+  }
+  .cover-meta {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .cover-gvhd {
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .cover-gvhd b {
+    color: var(--red);
+  }
+
+  /* ================= SLIDE 2: TEAM TABLE (FLAT ACADEMIC) ================= */
+  table.flat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: transparent;
+  }
+  table.flat thead th {
+    padding: 12px 14px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue);
+    text-align: left;
+    border-bottom: 2px solid #094b76;
+  }
+  table.flat thead th.c, table.flat tbody td.c { text-align: center; }
+  table.flat tbody td {
+    padding: 18px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  table.flat tbody tr:last-child td { border-bottom: 2px solid var(--blue); }
+  .sv-name { font-weight: 700; color: var(--ink); font-size: 15.5px; }
+  .sv-cls { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .score-txt {
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--red);
+  }
+
+  /* Compact table for Slide 7 (DB schema summary) */
+  table.flat.sm {
+    font-size: 13.8px;
+  }
+  table.flat.sm thead th {
+    padding: 8px 10px;
+  }
+  table.flat.sm tbody td {
+    padding: 9px 10px;
+    line-height: 1.35;
+  }
+
+  /* ================= SLIDE 3: AGENDA (REFERENCE IMAGE 1) ================= */
+  .agenda-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 17px;
+    padding: 4px 10px 6px 26px;
+  }
+  .agenda-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ag-num-wrap {
+    position: relative;
+    width: 68px;
+    height: 50px;
+    flex: 0 0 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+  }
+  .ag-num-wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ag-num-wrap span {
+    position: relative;
+    z-index: 1;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .ag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.7px solid var(--blue-line);
+    background: #fff;
+    flex: 0 0 8px;
+  }
+  .ag-bar-svg {
+    position: relative;
+    flex: 1;
+    max-width: 810px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 28px 0 34px;
+  }
+  .ag-bar-svg svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ag-bar-svg span {
+    position: relative;
+    z-index: 1;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 22.5px;
+    font-weight: 700;
+    font-style: italic;
+    color: #111827;
+  }
+
+  /* ================= SLIDE 4: FLAT STATS STRIP ================= */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 14px 0 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-item {
+    text-align: center;
+    padding: 0 12px;
+    border-right: 1px solid var(--rule);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-val {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.05;
+  }
+  .stat-item:nth-child(2) .stat-val { color: var(--red); }
+  .stat-lbl {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ================= SLIDE 5: FLAT TECH LIST ================= */
+  .tech-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tech-row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .tech-row:first-child { padding-top: 4px; }
+  .tech-row:last-child { border-bottom: none; }
+  .tech-row b {
+    display: block;
+    font-size: 16.5px;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .tech-row span {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* ================= SLIDE 9: CLEAN NUMBERED STEPS ================= */
+  .num-steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .n-step {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule-light);
+    align-items: flex-start;
+  }
+  .n-step:last-child { border-bottom: none; }
+  .n-step .n {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1;
+    min-width: 24px;
+  }
+  .n-step b {
+    display: block;
+    font-size: 15.5px;
+    color: var(--blue);
+    margin-bottom: 3px;
+  }
+  .n-step span {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* ================= SLIDE 10 & 11: SCREENSHOT GRIDS ================= */
+  .shot-grid-2x2 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+  .admin-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 16px;
+    min-height: 0;
+  }
+  .admin-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  /* ================= SLIDE 12: 3 FLAT COLUMNS ================= */
+  .tri-flat {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 24px;
+    padding-top: 12px;
+    align-items: start;
+  }
+  .tri-flat .col {
+    padding-top: 6px;
+  }
+  .demo-line {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .demo-line span { color: var(--muted); font-weight: 400; }
+
+  /* ================= SLIDE 13: THANK YOU (REFERENCE IMAGE 2) ================= */
+  .thanks-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 18px;
+  }
+  .thanks-text {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  /* Subtle progress & HUD */
+  .progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--red);
+    transition: width 0.25s ease;
+    z-index: 20;
+  }
+
+  .hud {
+    position: fixed;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 34, 0.78);
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 12px;
+    z-index: 50;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+  }
+  .hud:hover { opacity: 1; }
+  .hud button {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .hud button:hover { background: rgba(255, 255, 255, 0.3); }
+  .hud .hud-info { padding: 0 6px; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* Grid overview */
+  .overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 18, 28, 0.92);
+    z-index: 100;
+    display: none;
+    padding: 28px 36px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+  .overview-head button {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .ov-item {
+    background: #fff;
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+  .ov-item.cur { border-color: var(--red); }
+  .ov-item .ov-n { font-size: 11px; font-weight: 700; color: var(--blue); }
+  .ov-item .ov-t { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 16, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    padding: 28px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Print 16:9 PDF */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { background: #fff; overflow: visible; width: 1280px; height: auto; }
+    .stage { position: static; display: block; }
+    .deck { transform: none !important; box-shadow: none; width: 1280px; height: auto; overflow: visible; }
+    .slide {
+      position: relative;
+      opacity: 1 !important;
+      pointer-events: auto;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-of-type { page-break-after: auto; }
+    .hud, .overview, .lightbox, .progress { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: TRANG BÌA ==================== -->
+    <section class="slide active" data-title="Trang bìa">
+      <div class="page-no">1 / 13</div>
+      <div class="safe">
+        <div class="cover-wrap">
+          <div class="cover-kicker">Báo cáo bài tập lớn môn Lập trình Web ASPX</div>
+          <h1 class="cover-title">Xây dựng Website bán vòng tay<br/>và tự thiết kế vòng charm trực tuyến</h1>
+          <div class="cover-sub">(Tiệm Vòng Tay Mộc An — ShopVongTay)</div>
+          <div class="cover-line"></div>
+          <div class="cover-meta">Khoa Công nghệ và Kỹ thuật &nbsp;–&nbsp; Ngành Công nghệ thông tin &nbsp;–&nbsp; Lớp học phần: ĐHCNTT24A-IT</div>
+          <div class="cover-gvhd">Giảng viên hướng dẫn: <b>ThS. Trần Kim Hương</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: THÀNH VIÊN & CHẤM ĐIỂM ==================== -->
+    <section class="slide" data-title="Thành viên nhóm & Phân công">
+      <div class="page-no">2 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>Thành viên nhóm, phân công &amp; chấm điểm</h2>
+          <span class="sub">Lớp học phần: ĐHCNTT24A-IT</span>
+        </div>
+        <div class="col" style="flex:1; justify-content:center;">
+          <table class="flat">
+            <thead>
+              <tr>
+                <th class="c" style="width:60px;">STT</th>
+                <th class="c" style="width:135px;">MSSV</th>
+                <th style="width:240px;">Họ và tên (Lớp)</th>
+                <th>Nội dung công việc thực hiện</th>
+                <th class="c" style="width:100px;">Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c">1</td>
+                <td class="c"><code>0024417501</code></td>
+                <td>
+                  <div class="sv-name">Nguyễn Tấn Lộc</div>
+                  <div class="sv-cls">ĐHCNTT24B-IT</div>
+                </td>
+                <td>Thiết kế CSDL 6 bảng &amp; <code>script.sql</code>; dựng khung 4 phân hệ &amp; <code>Site.Master</code>; xây dựng Xưởng tự thiết kế (<code>ThietKeVong</code>, <code>QuanLyThietKe</code>); chuẩn hóa mã nguồn &amp; quản lý Git.</td>
+                <td class="c"><span class="score-txt">10</span></td>
+              </tr>
+              <tr>
+                <td class="c">2</td>
+                <td class="c"><code>0024417689</code></td>
+                <td>
+                  <div class="sv-name">Phan Trần Gia Hưng</div>
+                  <div class="sv-cls">ĐHCNTT24B-IT</div>
+                </td>
+                <td>Phát triển phân hệ Khách hàng (<code>TrangChu</code>, lọc/tìm kiếm, <code>ChiTietSanPham</code>, <code>GioHang</code>, <code>DonHangCuaToi</code>, <code>HoaDon</code> A4); phân hệ Quản trị (<code>AdminDashboard</code>, <code>QuanLySanPham</code>, <code>QuanLyDonHang</code>); UML &amp; kiểm thử.</td>
+                <td class="c"><span class="score-txt">10</span></td>
+              </tr>
+              <tr>
+                <td class="c">3</td>
+                <td class="c"><code>0024418123</code></td>
+                <td>
+                  <div class="sv-name">Nguyễn Hoàng Thuận</div>
+                  <div class="sv-cls">ĐHCNTT24B-CS</div>
+                </td>
+                <td>Phát triển phân hệ Tài khoản (<code>Login</code>, <code>DangKy</code>, <code>Logout</code>), <code>QuanLyLoai.aspx</code> &amp; thanh menu <code>AdminNav.ascx</code>; sưu tầm/chuẩn hóa ảnh sản phẩm; biên soạn báo cáo LaTeX, thiết kế Slide &amp; hỗ trợ kiểm thử giao diện.</td>
+                <td class="c"><span class="score-txt">10</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TỔNG QUÁT NỘI DUNG (ẢNH MẪU 1) ==================== -->
+    <section class="slide" data-title="Nội dung trình bày">
+      <div class="page-no">3 / 13</div>
+      <div class="safe">
+        <div class="agenda-list">
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>1.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Tổng quan đề tài &amp; Mục tiêu</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>2.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Công nghệ &amp; Kiến trúc hệ thống</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>3.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Phân tích thiết kế &amp; Cơ sở dữ liệu (6 bảng)</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>4.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Chức năng nổi bật: Xưởng tự thiết kế vòng charm</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>5.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Giao diện Khách hàng &amp; Quản trị (Dashboard Chart.js)</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="ag-num-wrap">
+              <svg viewBox="0 0 68 50" fill="none"><path d="M8 2 H48 L65 25 L48 48 H8 Q2 48 2 42 V8 Q2 2 8 2 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>6.</span>
+            </div>
+            <div class="ag-dot"></div>
+            <div class="ag-bar-svg">
+              <svg viewBox="0 0 810 50" preserveAspectRatio="none"><path d="M18 2 H800 Q808 2 808 10 V40 Q808 48 800 48 H18 L2 25 Z" fill="#fff" stroke="#1c75a6" stroke-width="1.8"/></svg>
+              <span>Kết quả, Hướng phát triển &amp; Demo chương trình</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: TỔNG QUAN & MỤC TIÊU ==================== -->
+    <section class="slide" data-title="1. Tổng quan đề tài & Mục tiêu">
+      <div class="page-no">4 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>1. Tổng quan đề tài &amp; Mục tiêu</h2>
+          <span class="sub">Tiệm Vòng Tay Mộc An</span>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-item"><div class="stat-val">68</div><div class="stat-lbl">Mẫu vòng có sẵn (4 loại)</div></div>
+          <div class="stat-item"><div class="stat-val">68</div><div class="stat-lbl">Nguyên liệu PNG thiết kế</div></div>
+          <div class="stat-item"><div class="stat-val">6</div><div class="stat-lbl">Bảng CSDL SQL Server</div></div>
+          <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">Phân hệ mã nguồn</div></div>
+        </div>
+
+        <div class="body-flex" style="align-items:flex-start; gap:30px;">
+          <div class="col w-45">
+            <div><span class="sec-head red">Đặt vấn đề</span></div>
+            <ul class="simple red-dash">
+              <li>Các cửa hàng phụ kiện nhỏ thường chỉ bán mẫu tĩnh, khó cá nhân hóa.</li>
+              <li>Khách muốn tự phối charm phải nhắn tin thủ công, mất thời gian và dễ nhầm lẫn.</li>
+              <li>Cần một website gọn nhẹ kết hợp cả bán hàng sẵn và tự thiết kế trực quan.</li>
+            </ul>
+          </div>
+          <div class="v-sep"></div>
+          <div class="col w-55">
+            <div><span class="sec-head">Mục tiêu chính</span></div>
+            <ul class="simple">
+              <li><b>Tổ chức 4 phân hệ:</b> <code>TaiKhoan/</code>, <code>KhachHang/</code>, <code>ThietKe/</code>, <code>Admin/</code>.</li>
+              <li><b>Xưởng tự thiết kế:</b> Phối ảnh PNG thật, kéo-thả trực tiếp, tối đa 9 món/vòng.</li>
+              <li><b>Quản trị &amp; Thống kê:</b> Dashboard Chart.js, xuất CSV, CRUD &amp; duyệt mẫu khách.</li>
+              <li><b>CSDL toàn vẹn:</b> 6 bảng chuẩn hóa, 4 khóa ngoại và 10 ràng buộc <code>CHECK</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: CÔNG NGHỆ & KIẾN TRÚC ==================== -->
+    <section class="slide" data-title="2. Công nghệ & Kiến trúc hệ thống">
+      <div class="page-no">5 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>2. Công nghệ &amp; Kiến trúc 4 phân hệ</h2>
+          <span class="sub">.NET Framework 4.7.2</span>
+        </div>
+        <div class="body-flex">
+          <div class="col w-36 tech-list">
+            <div class="tech-row">
+              <b>ASP.NET Web Forms (.NET 4.7.2)</b>
+              <span>MasterPage, UserControl (<code>AdminNav</code>), Session và code-behind C#.</span>
+            </div>
+            <div class="tech-row">
+              <b>Entity Framework 6.5.2 &amp; SQL Server</b>
+              <span>ORM ánh xạ 6 bảng qua <code>DbContext</code> và truy vấn LINQ an toàn.</span>
+            </div>
+            <div class="tech-row">
+              <b>HTML5 Canvas &amp; Pointer Events</b>
+              <span>Ghép ảnh PNG thật <code>1200×360</code>, kéo-thả đổi chỗ và xuất Base64.</span>
+            </div>
+            <div class="tech-row">
+              <b>Bootstrap v5.3.8 &amp; Chart.js v4.4.1</b>
+              <span>Lưu cục bộ (chạy offline), giao diện đáp ứng và biểu đồ thống kê.</span>
+            </div>
+          </div>
+          <div class="col w-64">
+            <div class="img-box" style="flex:1;">
+              <img src="assets/hinh_2_4_architecture.png" alt="Kiến trúc 4 phân hệ" />
+              <div class="img-cap">Kiến trúc 4 tầng &amp; ánh xạ thư mục mã nguồn ShopVongTay</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: USE CASE & NGHIỆP VỤ ==================== -->
+    <section class="slide" data-title="3. Phân tích Use Case & Nghiệp vụ">
+      <div class="page-no">6 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>3. Phân tích Use Case &amp; Nghiệp vụ chính</h2>
+          <span class="sub">UML 2.5</span>
+        </div>
+        <div class="body-flex">
+          <div class="col w-64">
+            <div class="img-box" style="flex:1;">
+              <img src="assets/hinh_2_1_use_case.png" alt="Sơ đồ Use Case tổng quát" />
+              <div class="img-cap">3 tác nhân – 13 ca sử dụng – 2 quan hệ «include»</div>
+            </div>
+          </div>
+          <div class="col w-36" style="justify-content:center;">
+            <div><span class="sec-head">Quy định nghiệp vụ chính</span></div>
+            <ul class="simple">
+              <li><b>3 tác nhân:</b> Khách vãng lai, Khách hàng (kế thừa) và Quản trị viên.</li>
+              <li><b>Tối đa 9 món/vòng:</b> Gắn tiền tố <code>[Thiết kế riêng]</code> để tách khỏi tồn kho bán sẵn.</li>
+              <li><b>Phí vận chuyển:</b> Miễn phí từ <b>500.000đ</b>; dưới mức này đồng giá <b>30.000đ</b>.</li>
+              <li><b>4 trạng thái đơn:</b> Chờ xác nhận, Đang giao, Hoàn thành, Đã hủy.</li>
+              <li><b>Duyệt thiết kế:</b> Admin có thể đưa mẫu khách tự phối lên bán công khai.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CƠ SỞ DỮ LIỆU ==================== -->
+    <section class="slide" data-title="3. Thiết kế Cơ sở dữ liệu">
+      <div class="page-no">7 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>3. Thiết kế Cơ sở dữ liệu (Crow's Foot ERD)</h2>
+          <span class="sub">SQL Server – 6 bảng</span>
+        </div>
+        <div class="body-flex">
+          <div class="col w-64">
+            <div class="img-box" style="flex:1;">
+              <img src="assets/hinh_2_5_db_diagram.png" alt="Database Diagram 6 bảng" />
+              <div class="img-cap">Lược đồ quan hệ 6 bảng (4 khóa ngoại tắt xóa dây chuyền)</div>
+            </div>
+          </div>
+          <div class="col w-36" style="justify-content:center; gap:16px;">
+            <table class="flat sm">
+              <thead>
+                <tr>
+                  <th>Tên bảng</th>
+                  <th>Chức năng chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>NguoiDung</code></td><td>Tài khoản &amp; quyền (8 dòng)</td></tr>
+                <tr><td><code>LoaiVong</code></td><td>4 nhóm vòng tay</td></tr>
+                <tr><td><code>SanPham</code></td><td>68 mẫu sẵn + tự thiết kế</td></tr>
+                <tr><td><code>DonHang</code></td><td>Thông tin đơn &amp; phí ship (33)</td></tr>
+                <tr><td><code>ChiTietDonHang</code></td><td>Chi tiết sản phẩm đơn (70)</td></tr>
+                <tr><td><code>NguyenLieuThietKe</code></td><td>68 nguyên liệu / 82 tệp PNG</td></tr>
+              </tbody>
+            </table>
+            <ul class="simple" style="gap:7px;">
+              <li style="font-size:14px;"><b>10 ràng buộc CHECK</b> kiểm soát giá, tồn kho, quyền, nhóm và trạng thái đơn.</li>
+              <li style="font-size:14px;">Cấu hình <code>WillCascadeOnDelete(false)</code> trên cả 4 khóa ngoại.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: ĐIỂM NHẤN — XƯỞNG TỰ THIẾT KẾ ==================== -->
+    <section class="slide" data-title="4. Xưởng tự thiết kế vòng charm">
+      <div class="page-no">8 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>4. Điểm nhấn: Xưởng tự thiết kế vòng charm</h2>
+          <span class="sub">ThietKe/ThietKeVong.aspx</span>
+        </div>
+        <div class="body-flex">
+          <div class="col w-60">
+            <div class="img-box" style="flex:1;">
+              <img src="assets/hinh_2_10_thiet_ke_vong.png" alt="Giao diện Xưởng tự thiết kế vòng charm" />
+              <div class="img-cap">Xưởng phối vòng bằng ảnh PNG thật (?preset=bear)</div>
+            </div>
+          </div>
+          <div class="col w-40" style="justify-content:center;">
+            <div><span class="sec-head">Tính năng nổi bật</span></div>
+            <ul class="simple">
+              <li><b>Kho 68 nguyên liệu:</b> 12 dây đeo, 15 vòng chặn/khoen và 41 charm PNG nền trong suốt.</li>
+              <li><b>Thao tác trực tiếp:</b> Kéo-thả đổi vị trí ngay trên dây (<i>live swap</i>), kéo xuống đáy để xóa.</li>
+              <li><b>Tiện ích nhanh:</b> Rê chuột hiện khung, giá và nút <b>×</b>; nhấp đúp nhân đôi đối xứng.</li>
+              <li><b>3 mẫu gợi ý sẵn:</b> Chọn nhanh từ Trang chủ (<code>bear</code>, <code>kitty</code>, <code>phat</code>).</li>
+              <li><b>Tính giá tức thời:</b> Tự cộng giá từng món và chuyển thẳng vào giỏ hàng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: KỸ THUẬT CANVAS & BASE64 ==================== -->
+    <section class="slide" data-title="4. Kỹ thuật Canvas & Lưu ảnh Base64">
+      <div class="page-no">9 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>4. Kỹ thuật HTML5 Canvas &amp; Luồng lưu ảnh</h2>
+          <span class="sub">1200×360 → Base64 640×640</span>
+        </div>
+        <div class="body-flex">
+          <div class="col w-60">
+            <div class="img-box" style="flex:1;">
+              <img src="assets/hinh_2_6_canvas_layout.png" alt="Sơ đồ bố cục HTML5 Canvas" />
+              <div class="img-cap">Tọa độ dây đeo ngang, căn móc treo charm bạc &amp; vùng thả xóa món</div>
+            </div>
+          </div>
+          <div class="col w-40 num-steps">
+            <div class="n-step">
+              <div class="n">1.</div>
+              <div><b>Nạp nguyên liệu qua HiddenField</b><span>Dữ liệu JSON truyền qua <code>HiddenField</code> giúp tránh lỗi biên dịch trên Visual Studio.</span></div>
+            </div>
+            <div class="n-step">
+              <div class="n">2.</div>
+              <div><b>Dựng Canvas &amp; Pointer Events</b><span>Tự co giãn tối đa 9 món, ưu tiên ảnh góc nhìn <code>_trenvong.png</code>.</span></div>
+            </div>
+            <div class="n-step">
+              <div class="n">3.</div>
+              <div><b>Kết xuất ảnh vuông 640×640</b><span>Dùng <code>toDataURL('image/png')</code> gửi chuỗi Base64 về máy chủ.</span></div>
+            </div>
+            <div class="n-step">
+              <div class="n">4.</div>
+              <div><b>Lưu ảnh thật &amp; thêm giỏ hàng</b><span>Ghi tệp <code>custom_*.png</code>, tính lại giá phía server và tạo bản ghi <code>SanPham</code>.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: GIAO DIỆN KHÁCH HÀNG ==================== -->
+    <section class="slide" data-title="5. Giao diện Khách hàng">
+      <div class="page-no">10 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>5. Giao diện Khách hàng: Mua sắm &amp; Hóa đơn A4</h2>
+          <span class="sub">Nhấn vào ảnh để phóng to</span>
+        </div>
+        <div class="shot-grid-2x2">
+          <div class="img-box">
+            <img src="assets/hinh_2_7_trang_chu_hero.png" alt="Trang chủ Hero & Spotlight" />
+            <div class="img-cap">Trang chủ — Hero &amp; khu vực Studio Spotlight</div>
+          </div>
+          <div class="img-box">
+            <img src="assets/hinh_2_9_chi_tiet_sp.png" alt="Chi tiết sản phẩm 4 ảnh" />
+            <div class="img-cap">Chi tiết sản phẩm — Bộ sưu tập 4 ảnh &amp; tồn kho</div>
+          </div>
+          <div class="img-box">
+            <img src="assets/hinh_2_11_gio_hang.png" alt="Giỏ hàng" />
+            <div class="img-cap">Giỏ hàng — Gộp mẫu thường &amp; tự thiết kế (freeship 500k)</div>
+          </div>
+          <div class="img-box">
+            <img src="assets/hinh_2_12_hoa_don.png" alt="Hóa đơn A4" />
+            <div class="img-cap">Hóa đơn bán hàng — Định dạng chuẩn in 1 trang A4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: GIAO DIỆN QUẢN TRỊ ==================== -->
+    <section class="slide" data-title="5. Giao diện Quản trị (Admin)">
+      <div class="page-no">11 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>5. Phân hệ Quản trị: Dashboard &amp; Quản lý thiết kế</h2>
+          <span class="sub">Tài khoản demo: admin / 123</span>
+        </div>
+        <div class="admin-layout">
+          <div class="img-box">
+            <img src="assets/hinh_2_15_admin_dashboard.png" alt="Admin Dashboard Chart.js" />
+            <div class="img-cap">Dashboard KPI &amp; 2 biểu đồ Chart.js + xuất CSV</div>
+          </div>
+          <div class="admin-right">
+            <div class="img-box">
+              <img src="assets/hinh_2_17_admin_don_hang.png" alt="Quản lý đơn hàng có ảnh tự thiết kế" />
+              <div class="img-cap">Quản lý đơn hàng — Hiện ảnh «Tự thiết kế» &amp; Modal phóng to</div>
+            </div>
+            <div class="img-box">
+              <img src="assets/hinh_2_18_admin_quan_ly_thiet_ke.png" alt="Quản lý xưởng thiết kế 2 tab" />
+              <div class="img-cap">Quản lý thiết kế 2 tab — Kho PNG &amp; Duyệt mẫu lên shop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: KẾT QUẢ & HƯỚNG PHÁT TRIỂN ==================== -->
+    <section class="slide" data-title="6. Kết quả, Hạn chế & Hướng phát triển">
+      <div class="page-no">12 / 13</div>
+      <div class="safe">
+        <div class="s-title">
+          <h2>6. Kết quả, Hạn chế &amp; Hướng phát triển</h2>
+          <span class="sub">Tổng kết đề tài</span>
+        </div>
+        <div class="tri-flat">
+          <div class="col">
+            <div><span class="sec-head">Kết quả đạt được</span></div>
+            <ul class="simple">
+              <li>Hoàn thiện đủ 4 phân hệ, biên dịch sạch <b>0 lỗi</b> trên .NET 4.7.2.</li>
+              <li>Xưởng tự thiết kế PNG thật, kéo-thả mượt và lưu ảnh vào đơn hàng.</li>
+              <li>CSDL 6 bảng, 10 ràng buộc <code>CHECK</code>; đạt <b>10/10 ca kiểm thử</b> hộp đen.</li>
+              <li>Dashboard Chart.js, xuất CSV và hóa đơn chuẩn in A4.</li>
+            </ul>
+          </div>
+          <div class="v-sep"></div>
+          <div class="col">
+            <div><span class="sec-head red">Hạn chế hiện tại</span></div>
+            <ul class="simple red-dash">
+              <li>Chưa tích hợp cổng thanh toán online (mới hỗ trợ COD).</li>
+              <li>Mật khẩu lưu dạng thuần ở quy mô bài tập lớn.</li>
+              <li>Chưa gửi Email/SMS tự động xác nhận đơn hàng.</li>
+              <li>Chưa có đánh giá sản phẩm và phân trang phía máy chủ.</li>
+            </ul>
+          </div>
+          <div class="v-sep"></div>
+          <div class="col">
+            <div><span class="sec-head">Hướng phát triển</span></div>
+            <ul class="simple">
+              <li>Băm mật khẩu (BCrypt/SHA-256) và tăng cường bảo mật.</li>
+              <li>Tích hợp thanh toán QR/VNPay và gửi hóa đơn PDF qua Email.</li>
+              <li>Lưu nháp và chia sẻ bản thiết kế vòng theo tài khoản.</li>
+              <li>Phân trang SQL Server và triển khai lên IIS / Azure.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-line">Tiếp theo: Demo trực tiếp chương trình <span>(Trang chủ → Xưởng tự thiết kế → Đặt hàng → Quản trị)</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: CẢM ƠN (ẢNH MẪU 2) ==================== -->
+    <section class="slide" data-title="Cảm ơn">
+      <div class="page-no">13 / 13</div>
+      <div class="safe">
+        <div class="thanks-wrap">
+          <div class="thanks-text">
+            CẢM ƠN CÔ VÀ CÁC BẠN<br/>
+            ĐÃ LẮNG NGHE BÀI THUYẾT TRÌNH!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+
+<div class="hud">
+  <button id="btnPrev" title="Slide trước (←)">◀</button>
+  <span class="hud-info" id="hudInfo">1 / 13</span>
+  <button id="btnNext" title="Slide sau (→ / Space)">▶</button>
+  <button id="btnGrid" title="Xem lưới slide (G)">☰ Lưới</button>
+  <button id="btnFull" title="Toàn màn hình (F)">⛶</button>
+  <button id="btnPrint" title="Xuất PDF 16:9 (Ctrl+P)">PDF</button>
+</div>
+
+<div class="overview" id="overview">
+  <div class="overview-head">
+    <h3>Danh sách 13 slide thuyết trình</h3>
+    <button id="btnCloseOv">Đóng (Esc)</button>
+  </div>
+  <div class="overview-grid" id="ovGrid"></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" src="" alt="Zoom" />
+</div>
+
+<script>
+  const deck = document.getElementById("deck");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const progress = document.getElementById("progress");
+  const hudInfo = document.getElementById("hudInfo");
+  const overview = document.getElementById("overview");
+  const ovGrid = document.getElementById("ovGrid");
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+
+  let cur = 0;
+
+  function fitDeck() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${scale})`;
+  }
+
+  function showSlide(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === cur));
+    hudInfo.textContent = `${cur + 1} / ${slides.length}`;
+    progress.style.width = `${((cur + 1) / slides.length) * 100}%`;
+    history.replaceState(null, "", `#${cur + 1}`);
+    Array.from(ovGrid.children).forEach((el, idx) => el.classList.toggle("cur", idx === cur));
+  }
+
+  slides.forEach((s, idx) => {
+    const d = document.createElement("div");
+    d.className = "ov-item" + (idx === 0 ? " cur" : "");
+    d.innerHTML = `<div class="ov-n">SLIDE ${String(idx + 1).padStart(2, "0")}</div><div class="ov-t">${s.dataset.title || ""}</div>`;
+    d.onclick = () => { showSlide(idx); overview.classList.remove("open"); };
+    ovGrid.appendChild(d);
+  });
+
+  document.querySelectorAll(".img-box img").forEach(img => {
+    img.addEventListener("click", (e) => {
+      e.stopPropagation();
+      lbImg.src = img.src;
+      lightbox.classList.add("open");
+    });
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  document.getElementById("btnPrev").onclick = () => showSlide(cur - 1);
+  document.getElementById("btnNext").onclick = () => showSlide(cur + 1);
+  document.getElementById("btnGrid").onclick = () => overview.classList.toggle("open");
+  document.getElementById("btnCloseOv").onclick = () => overview.classList.remove("open");
+  document.getElementById("btnPrint").onclick = () => window.print();
+  document.getElementById("btnFull").onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      overview.classList.remove("open");
+      lightbox.classList.remove("open");
+      return;
+    }
+    if (overview.classList.contains("open") || lightbox.classList.contains("open")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === "Home") showSlide(0);
+    else if (e.key === "End") showSlide(slides.length - 1);
+    else if (e.key.toLowerCase() === "g") overview.classList.toggle("open");
+    else if (e.key.toLowerCase() === "f") document.getElementById("btnFull").click();
+  });
+
+  const m = /^#(\d+)$/.exec(location.hash);
+  window.addEventListener("resize", fitDeck);
+  fitDeck();
+  showSlide(m ? parseInt(m[1], 10) - 1 : 0);
+</script>
+</body>
+</html>

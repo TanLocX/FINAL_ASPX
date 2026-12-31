@@ -3,251 +3,694 @@
 % =============================================================================
 \chapter{XÂY DỰNG CHƯƠNG TRÌNH}\label{chap:xay_dung}
 
+Chương này trình bày chi tiết quá trình xây dựng website \texttt{ShopVongTay} (Tiệm Vòng Tay Mộc An) từ bước đặc tả bài toán, phân tích thiết kế theo UML, thiết kế cơ sở dữ liệu vật lý (PDM) gồm 6~bảng chuẩn hóa đến các giải thuật, module xử lý cốt lõi và triển khai giao diện thực tế.
+
+% =============================================================================
+% 2.1. ĐẶC TẢ BÀI TOÁN
+% =============================================================================
 \section{Đặc tả bài toán}\label{sec:dac_ta}
-\textit{[Hướng dẫn: Mô tả tổng quan bài toán nghiệp vụ theo yêu cầu môn Phân tích thiết kế hệ thống thông tin (PTTK HTTT), liệt kê rõ chức năng cho từng nhóm tác nhân.]}
+Tiệm Vòng Tay Mộc An là cửa hàng phụ kiện chuyên kinh doanh 4~dòng vòng tay (Vòng tay đá phong thủy, Lắc tay dây mảnh, Vòng tay handmade charm và Vòng tay bạc) với 68~mẫu bán sẵn có hình ảnh chụp thật. Điểm khác biệt nổi bật của hệ thống là phân hệ \textbf{Xưởng tự thiết kế vòng charm}, cho phép khách hàng tự lựa chọn dây đeo, vòng chặn/khoen và hạt charm từ kho 68~nguyên liệu ảnh PNG trong suốt để phối trực tiếp trên màn hình trước khi đặt hàng.
 
+Các quy định nghiệp vụ chính được áp dụng thống nhất trong toàn hệ thống gồm:
 \begin{itemize}
-    \item \textbf{Khách hàng / Người dùng cuối:} \textit{<Mô tả các chức năng: xem danh mục, tìm kiếm, đăng ký/đăng nhập, thực hiện nghiệp vụ chính, theo dõi lịch sử...>}
-    \item \textbf{Nhân viên (nếu có):} \textit{<Mô tả các chức năng xử lý đơn/phiếu, cập nhật trạng thái...>}
-    \item \textbf{Quản trị viên (Admin):} \textit{<Mô tả các chức năng quản lý danh mục, sản phẩm/dữ liệu nghiệp vụ, tài khoản, phân quyền, thống kê...>}
+    \item \textbf{Giới hạn thiết kế vòng:} Mỗi chiếc vòng tự phối chứa tối đa 9~món (charm và vòng chặn) trên một sợi dây đeo đang mở bán. Mọi sản phẩm tạo từ xưởng đều lưu kèm tiền tố \texttt{[Thiết kế riêng]} trong trường mô tả (\texttt{MoTa}) để tách biệt với số lượng sản phẩm và tồn kho hàng bán sẵn trên trang thống kê.
+    \item \textbf{Chính sách phí vận chuyển:} Miễn phí giao hàng (\texttt{PhiShip = 0}) cho đơn hàng có tổng tiền sản phẩm từ 500.000~VNĐ trở lên; các đơn nhỏ hơn áp dụng mức phí đồng giá 30.000~VNĐ.
+    \item \textbf{Vòng đời trạng thái đơn hàng:} Gồm 4~trạng thái hợp lệ là ``Chờ xác nhận'', ``Đang giao'', ``Hoàn thành'' và ``Đã hủy''. Doanh thu thống kê trên Dashboard không tính các đơn ở trạng thái ``Đã hủy''.
+    \item \textbf{Duyệt mẫu lên cửa hàng:} Quản trị viên có thể xem ảnh và thông số các mẫu vòng khách đã tự phối; nếu thấy phù hợp, quản trị viên nhấn ``Đưa lên Cửa hàng'' để bỏ tiền tố \texttt{[Thiết kế riêng]} và mở bán công khai.
 \end{itemize}
 
+Quyền truy cập của 3~nhóm tác nhân đối với từng chức năng của hệ thống được phân định rõ tại Bảng~\ref{tab:phan_quyen}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng phân quyền chức năng theo tác nhân hệ thống}\label{tab:phan_quyen}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{X c c c}
+        \toprule
+        \textbf{Nhóm chức năng} & \textbf{Khách vãng lai} & \textbf{Khách hàng} & \textbf{Quản trị viên} \\
+        \midrule
+        Xem trang chủ, lọc/tìm kiếm và xem chi tiết 4~ảnh & \checkmark & \checkmark & \checkmark \\
+        Tự thiết kế vòng charm trên Canvas PNG (tối đa 9~món) & \checkmark & \checkmark & \checkmark \\
+        Thêm vào giỏ hàng, chỉnh số lượng và đặt hàng & \checkmark & \checkmark & \checkmark \\
+        Đăng ký tài khoản mới và đăng nhập hệ thống & \checkmark & \checkmark & \checkmark \\
+        Xem lịch sử ``Đơn hàng của tôi'' & --- & \checkmark & \checkmark \\
+        Xem và in hóa đơn bán hàng khổ A4 & --- & \checkmark & \checkmark \\
+        Xem Dashboard thống kê doanh thu Chart.js \& xuất CSV & --- & --- & \checkmark \\
+        Quản lý sản phẩm (CRUD, tải ảnh) \& loại vòng & --- & --- & \checkmark \\
+        Quản lý đơn hàng (xem ảnh phóng to, đổi trạng thái) & --- & --- & \checkmark \\
+        Quản lý kho nguyên liệu PNG \& duyệt mẫu khách thiết kế & --- & --- & \checkmark \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% =============================================================================
+% 2.2. PHÂN TÍCH THIẾT KẾ HỆ THỐNG
+% =============================================================================
 \section{Phân tích thiết kế hệ thống}\label{sec:pttk}
-\textit{[Hướng dẫn: Trình bày đầy đủ các sơ đồ phân tích như môn PTTK HTTT đã học. Ưu tiên xuất sơ đồ dạng vector (\texttt{.pdf}) hoặc ảnh PNG sắc nét, đặt vào thư mục \texttt{images/}.]}
+Dựa trên phương pháp phân tích thiết kế hướng đối tượng bằng UML~\cite{cuong2013uml}, nhóm mô hình hóa hệ thống thông qua bốn góc nhìn bổ trợ: sơ đồ ca sử dụng tổng quát, sơ đồ hoạt động, sơ đồ tuần tự và sơ đồ kiến trúc 4~phân hệ ánh xạ trực tiếp với cấu trúc thư mục mã nguồn.
 
-\subsection{Sơ đồ hệ thống}
-Tổng quan cấu trúc chức năng theo từng nhóm người dùng của hệ thống được minh họa tại Hình~\ref{fig:so_do_he_thong}.
-
-\begin{figure}[H]
-    \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/so\_do\_he\_thong.png} (hoặc \texttt{.pdf})\\Sơ đồ phân rã chức năng / Sơ đồ hệ thống}
-    \caption{Sơ đồ tổng quan các chức năng của hệ thống}\label{fig:so_do_he_thong}
-\end{figure}
-
-\subsection{Sơ đồ Use Case}
-\subsubsection{Sơ đồ Use Case tổng quát}
-Mối quan hệ giữa các tác nhân (Actor) và các ca sử dụng (Use Case) chính của hệ thống được thể hiện tại Hình~\ref{fig:usecase_tong_quat}.
+\subsection{Sơ đồ Use Case tổng quát và đặc tả ca sử dụng}
+Sơ đồ Use Case tổng quát của hệ thống \texttt{ShopVongTay} gồm 3~tác nhân (Khách vãng lai, Khách hàng kế thừa từ Khách vãng lai và Quản trị viên) với 13~ca sử dụng chính cùng 2~quan hệ \textit{include} (xuất ảnh PNG khi lưu thiết kế và tính phí giao hàng tự động khi đặt hàng) được thể hiện tại Hình~\ref{fig:use_case}.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.5cm}{Chèn ảnh tại \texttt{images/usecase\_tong\_quat.png}\\Sơ đồ Use Case tổng quát của hệ thống}
-    \caption{Sơ đồ Use Case tổng quát}\label{fig:usecase_tong_quat}
+    \includegraphics[width=0.96\linewidth]{hinh_2_1_use_case.png}
+    \caption{Sơ đồ Use Case tổng quát hệ thống \texttt{ShopVongTay}}\label{fig:use_case}
 \end{figure}
 
-\subsubsection{Sơ đồ Use Case thành phần}
-\textit{[Hướng dẫn: Nhân bản khối mô tả và hình dưới đây cho từng Use Case quan trọng: Đăng nhập, Quản lý dữ liệu chính, Nghiệp vụ đặt/xử lý đơn, Quản lý người dùng...]}
+Mô tả tóm tắt 4~ca sử dụng trọng tâm nhất của hệ thống được trình bày tại Bảng~\ref{tab:dac_ta_uc}.
 
-\begin{itemize}
-    \item \textbf{Tác nhân:} \textit{<Tên tác nhân thực hiện>}
-    \item \textbf{Điều kiện tiên quyết:} \textit{<Ví dụ: Người dùng đã có tài khoản và đăng nhập thành công>}
-    \item \textbf{Mô tả:} \textit{<Mô tả ngắn gọn luồng chính và các trường hợp ngoại lệ>}
-\end{itemize}
-
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \khungHinhMau{4.2cm}{Chèn ảnh tại \texttt{images/usecase\_thanh\_phan\_1.png}\\Use Case thành phần: <Tên Use Case>}
-    \caption{Sơ đồ Use Case thành phần mẫu}\label{fig:usecase_tp1}
-\end{figure}
+    \caption{Đặc tả một số Use Case trọng tâm của hệ thống}\label{tab:dac_ta_uc}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{l p{2.3cm} p{2.8cm} X}
+        \toprule
+        \textbf{Mã UC} & \textbf{Tác nhân} & \textbf{Điều kiện} & \textbf{Luồng xử lý chính} \\
+        \midrule
+        UC3 & Khách vãng lai / Khách hàng & Có ít nhất 1~dây đeo đang mở bán & Chọn dây, thêm/kéo-thả charm (tối đa 9~món), hệ thống kết xuất ảnh PNG \texttt{640$\times$640} Base64, lưu \texttt{SanPham [Thiết kế riêng]} và đưa vào \texttt{Session["GioHang"]}. \\
+        UC5 & Khách hàng (hoặc đặt nhanh) & Giỏ hàng có $\ge 1$~sản phẩm còn đủ tồn kho & Nhập tên, SĐT, địa chỉ; hệ thống tính phí ship (\texttt{0~đ} nếu tổng $\ge 500.000$~VNĐ, ngược lại \texttt{30.000~đ}), lưu \texttt{DonHang} + \texttt{ChiTietDonHang} và mở \texttt{HoaDon.aspx}. \\
+        UC8 & Quản trị viên & Đã đăng nhập với quyền \texttt{Admin} & Lọc theo năm, tổng hợp doanh thu không tính đơn ``Đã hủy'', hiển thị 2~biểu đồ Chart.js, Top~5 bán chạy và xuất báo cáo \texttt{.csv}. \\
+        UC11 / UC13 & Quản trị viên & Đã đăng nhập với quyền \texttt{Admin} & Xem thumbnail và ảnh phóng to của sản phẩm thường lẫn tự thiết kế trong đơn hàng; cập nhật trạng thái; duyệt mẫu khách thiết kế lên cửa hàng. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 \subsection{Sơ đồ hoạt động (Activity Diagram)}
-\textit{[Hướng dẫn: Vẽ sơ đồ hoạt động cho chức năng đăng nhập và các quy trình nghiệp vụ cốt lõi.]}
-
-Luồng xử lý của chức năng đăng nhập và phân quyền truy cập được mô tả chi tiết tại Hình~\ref{fig:activity_login}.
+Quy trình xuyên suốt từ lúc khách hàng mở xưởng tự thiết kế vòng charm, thao tác trên HTML5 Canvas, kiểm tra điều kiện tối đa 9~món, lưu ảnh Base64 vào giỏ hàng, xét ngưỡng miễn phí giao hàng 500.000~VNĐ cho đến khi xuất hóa đơn A4 được phân tách rõ theo 3~làn bơi (\textit{swimlane}) như minh họa tại Hình~\ref{fig:activity}.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/activity\_dang\_nhap.png}\\Sơ đồ hoạt động chức năng Đăng nhập}
-    \caption{Sơ đồ hoạt động chức năng đăng nhập}\label{fig:activity_login}
+    \includegraphics[width=0.94\linewidth]{hinh_2_2_activity.png}
+    \caption{Sơ đồ Activity --- Quy trình tự thiết kế vòng charm và đặt hàng}\label{fig:activity}
 \end{figure}
 
-\subsection{Sơ đồ thành phần / Sơ đồ lớp}
-Kiến trúc thành phần phần mềm và mối liên hệ giữa các lớp xử lý trong ứng dụng được minh họa tại Hình~\ref{fig:component_diagram}.
+\subsection{Sơ đồ tuần tự (Sequence Diagram)}
+Để làm rõ thứ tự trao đổi thông điệp giữa người dùng, trình duyệt Canvas JS, máy chủ ASP.NET (\textit{code-behind}), hệ thống tệp \texttt{hinh\_anh/}, tầng EF6/SQL Server và đối tượng \texttt{Session["GioHang"]}, nhóm xây dựng sơ đồ tuần tự gồm 6~đường sống (\textit{lifeline}) và 17~thông điệp liên tiếp tại Hình~\ref{fig:sequence}.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{4.8cm}{Chèn ảnh tại \texttt{images/component\_diagram.png}\\Sơ đồ thành phần / Sơ đồ lớp (Component / Class Diagram)}
-    \caption{Sơ đồ thành phần của hệ thống}\label{fig:component_diagram}
+    \includegraphics[width=0.97\linewidth]{hinh_2_3_sequence.png}
+    \caption{Sơ đồ Sequence --- Luồng lưu thiết kế Base64, giỏ hàng và lập hóa đơn}\label{fig:sequence}
 \end{figure}
 
+\subsection{Sơ đồ kiến trúc 4 phân hệ và ánh xạ thư mục dự án}
+Thay vì đặt toàn bộ tệp \texttt{.aspx} chung một thư mục gốc gây khó bảo trì, mã nguồn \texttt{ShopVongTay} được tổ chức theo kiến trúc 4~tầng rõ ràng gồm khung giao diện dùng chung, 4~thư mục phân hệ nghiệp vụ (\texttt{TaiKhoan/}, \texttt{KhachHang/}, \texttt{ThietKe/}, \texttt{Admin/}), tầng thực thể EF6 (\texttt{Models/}) và tầng lưu trữ SQL Server cùng hệ thống tệp hình ảnh như trình bày tại Hình~\ref{fig:architecture}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{hinh_2_4_architecture.png}
+    \caption{Sơ đồ kiến trúc 4~phân hệ và ánh xạ thư mục dự án}\label{fig:architecture}
+\end{figure}
+
+% =============================================================================
+% 2.3. THIẾT KẾ CƠ SỞ DỮ LIỆU
+% =============================================================================
 \section{Thiết kế cơ sở dữ liệu}\label{sec:thiet_ke_csdl}
+Cơ sở dữ liệu \texttt{ShopVongTay} được thiết kế trên Microsoft SQL Server~\cite{ms_sqlserver} và ánh xạ sang các lớp thực thể C\# thông qua EF6~\cite{ms_ef6}. Lược đồ gồm đúng \textbf{6~bảng} chuẩn hóa, không dư thừa dữ liệu lặp và hỗ trợ trọn vẹn cả bán hàng có sẵn lẫn xưởng tự thiết kế vòng charm.
 
 \subsection{Thiết kế dữ liệu vật lý -- PDM}
-\textit{[Hướng dẫn: Trình bày lần lượt từng bảng dữ liệu theo đúng mẫu của Khoa. Mỗi bảng gồm: (1) tên và chức năng bảng, (2) bảng lưu trữ dữ liệu minh họa các thuộc tính, và (3) bảng cấu trúc đủ 5 cột: STT, Tên trường, Kiểu dữ liệu, Ràng buộc, Mô tả.]}
+Theo đúng quy chuẩn trình bày, mỗi bảng dữ liệu gồm một \textit{Bảng lưu trữ dữ liệu} (trích mẫu thật từ SQL Server \texttt{localhost}) và một \textit{Bảng cấu trúc} đủ 5~cột (\texttt{STT}, \texttt{Tên trường}, \texttt{Kiểu dữ liệu}, \texttt{Ràng buộc}, \texttt{Mô tả}) khớp chính xác với tệp \texttt{script.sql}.
 
-\subsubsection{Bảng NGUOIDUNG: Lưu trữ thông tin tài khoản và phân quyền}
-Bảng \texttt{NGUOIDUNG} dùng để lưu trữ thông tin đăng nhập, hồ sơ cơ bản và vai trò phân quyền của người dùng trong hệ thống. Các thuộc tính của bảng được thể hiện gọn trong Bảng~\ref{tab:pdm_nguoidung_dl}, và đặc tả cấu trúc chi tiết được trình bày tại Bảng~\ref{tab:pdm_nguoidung}.
+\subsubsection{Bảng \texttt{NguoiDung}: Lưu trữ thông tin tài khoản và phân quyền}
+Bảng \texttt{NguoiDung} lưu thông tin đăng nhập, họ tên và vai trò của 8~tài khoản mẫu (1~Admin, 7~User). Dữ liệu minh họa và cấu trúc chi tiết được trình bày lần lượt tại Bảng~\ref{tab:pdm_nd_dl} và Bảng~\ref{tab:pdm_nd}.
 
 \begin{table}[H]
     \centering
-    \caption{Bảng lưu trữ dữ liệu của bảng \texttt{NGUOIDUNG}}\label{tab:pdm_nguoidung_dl}
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{NguoiDung}}\label{tab:pdm_nd_dl}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.08}
-    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l c X c}
         \toprule
-        \textbf{MaND} & \textbf{TenDangNhap} & \textbf{MatKhau} & \textbf{HoTen} & \textbf{VaiTro} & \textbf{TrangThai} \\
+        \textbf{MaND} & \textbf{TenDangNhap} & \textbf{MatKhau} & \textbf{HoTen} & \textbf{Quyen} \\
         \midrule
-        \textit{1} & \textit{admin} & \textit{<hash>} & \textit{Quản trị viên} & \textit{Admin} & \textit{1} \\
+        1 & \texttt{admin} & \texttt{123} & Quản trị viên & \texttt{Admin} \\
+        2 & \texttt{user} & \texttt{123} & Nguyễn Minh Anh & \texttt{User} \\
+        3 & \texttt{ngocb} & \texttt{123} & Lê Thị Bảo Ngọc & \texttt{User} \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \begin{table}[H]
     \centering
-    \caption{Bảng cấu trúc dữ liệu bảng \texttt{NGUOIDUNG}}\label{tab:pdm_nguoidung}
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{NguoiDung}}\label{tab:pdm_nd}
     \footnotesize
-    \setlength{\tabcolsep}{4.5pt}
-    \renewcommand{\arraystretch}{1.08}
-    \begin{tabularx}{\textwidth}{c l l l X}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.3cm} X}
         \toprule
         \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
         \midrule
-        1 & \texttt{MaND} & \texttt{INT} & PK, IDENTITY & Mã người dùng (tự tăng) \\
-        2 & \texttt{TenDangNhap} & \texttt{VARCHAR(50)} & UNIQUE, NOT NULL & Tên tài khoản đăng nhập \\
-        3 & \texttt{MatKhau} & \texttt{VARCHAR(255)} & NOT NULL & Mật khẩu đã băm bảo mật \\
-        4 & \texttt{HoTen} & \texttt{NVARCHAR(100)} & NOT NULL & Họ và tên đầy đủ \\
-        5 & \texttt{VaiTro} & \texttt{VARCHAR(20)} & NOT NULL, CHECK & Vai trò (\texttt{Admin}/\texttt{User}) \\
-        6 & \texttt{TrangThai} & \texttt{BIT} & DEFAULT 1 & Trạng thái hoạt động \\
+        1 & \texttt{MaND} & \texttt{INT} & PK, IDENTITY(1,1) & Mã tài khoản tự tăng. \\
+        2 & \texttt{TenDangNhap} & \texttt{NVARCHAR(50)} & UNIQUE, NOT NULL & Tên đăng nhập duy nhất. \\
+        3 & \texttt{MatKhau} & \texttt{NVARCHAR(100)} & NOT NULL & Mật khẩu đăng nhập. \\
+        4 & \texttt{HoTen} & \texttt{NVARCHAR(100)} & NOT NULL & Họ và tên người dùng. \\
+        5 & \texttt{Quyen} & \texttt{NVARCHAR(20)} & NOT NULL, DEFAULT, CHECK & Vai trò (\texttt{Admin}/\texttt{User}). \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-\subsubsection{Bảng <TENBANG\_MAU>: <Mô tả chức năng bảng>}
-\textit{[Hướng dẫn: Nhân bản mẫu dưới đây cho toàn bộ các bảng nghiệp vụ còn lại của đề tài.]} Danh sách thuộc tính và đặc tả cấu trúc minh họa được trình bày tại Bảng~\ref{tab:pdm_mau_dl} và Bảng~\ref{tab:pdm_mau}.
+\subsubsection{Bảng \texttt{LoaiVong}: Lưu trữ danh mục phân loại vòng tay}
+Bảng \texttt{LoaiVong} quản lý 4~nhóm sản phẩm chính của cửa hàng. Dữ liệu thực tế và cấu trúc bảng được trình bày tại Bảng~\ref{tab:pdm_lv_dl} và Bảng~\ref{tab:pdm_lv}.
 
 \begin{table}[H]
     \centering
-    \caption{Bảng lưu trữ dữ liệu của bảng \texttt{<TENBANG\_MAU>}}\label{tab:pdm_mau_dl}
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{LoaiVong}}\label{tab:pdm_lv_dl}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c X}
+        \toprule
+        \textbf{MaLoai} & \textbf{TenLoai} \\
+        \midrule
+        1 & Vòng tay đá phong thủy \\
+        2 & Lắc tay dây mảnh \\
+        3 & Vòng tay handmade charm \\
+        4 & Vòng tay bạc \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{LoaiVong}}\label{tab:pdm_lv}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.08}
-    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
-        \toprule
-        \textbf{<MaChinh>} & \textbf{<Ten>} & \textbf{<MaND>} & \textbf{<NgayTao>} & \textbf{<GhiChu>} \\
-        \midrule
-        \textit{\ldots} & \textit{\ldots} & \textit{\ldots} & \textit{\ldots} & \textit{\ldots} \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\begin{table}[H]
-    \centering
-    \caption{Bảng cấu trúc dữ liệu bảng \texttt{<TENBANG\_MAU>}}\label{tab:pdm_mau}
-    \footnotesize
-    \setlength{\tabcolsep}{4.5pt}
-    \renewcommand{\arraystretch}{1.08}
-    \begin{tabularx}{\textwidth}{c l l l X}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.3cm} X}
         \toprule
         \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
         \midrule
-        1 & \texttt{<MaChinh>} & \texttt{INT} & PK, IDENTITY & Khóa chính của bảng \\
-        2 & \texttt{<Ten>} & \texttt{NVARCHAR(150)} & NOT NULL & Tên đối tượng nghiệp vụ \\
-        3 & \texttt{<MaND>} & \texttt{INT} & FK (\texttt{NGUOIDUNG}) & Mã người dùng liên quan \\
-        4 & \texttt{<NgayTao>} & \texttt{DATETIME} & DEFAULT \texttt{GETDATE()} & Ngày giờ tạo bản ghi \\
-        5 & \texttt{<GhiChu>} & \texttt{NVARCHAR(500)} & NULL & Thông tin ghi chú thêm \\
+        1 & \texttt{MaLoai} & \texttt{INT} & PK, IDENTITY(1,1) & Mã loại vòng tự tăng. \\
+        2 & \texttt{TenLoai} & \texttt{NVARCHAR(100)} & NOT NULL & Tên dòng sản phẩm vòng tay. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bảng \texttt{SanPham}: Lưu trữ sản phẩm có sẵn và mẫu tự thiết kế}
+Bảng \texttt{SanPham} lưu 68~mẫu vòng bán sẵn cùng các bản ghi vòng khách tự phối (phân biệt bằng tiền tố \texttt{[Thiết kế riêng]} trong \texttt{MoTa}). Dữ liệu mẫu và cấu trúc chi tiết thể hiện tại Bảng~\ref{tab:pdm_sp_dl} và Bảng~\ref{tab:pdm_sp}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{SanPham}}\label{tab:pdm_sp_dl}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\textwidth}{c c X r c l}
+        \toprule
+        \textbf{MaSP} & \textbf{MaLoai} & \textbf{TenSP} & \textbf{Gia (VNĐ)} & \textbf{SoLuong} & \textbf{HinhAnh} \\
+        \midrule
+        1 & 4 & Lắc tay bạc dây đôi đá vuông & 150.000 & 20 & \texttt{thach-anh-trang.jpg} \\
+        6 & 2 & Vòng tay mắt xích vàng đính đá & 280.000 & 15 & \texttt{a1.jpg} \\
+        40 & 1 & Vòng kiềng vàng đính đá vàng chanh & 560.000 & 4 & \texttt{o2.jpg} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{SanPham}}\label{tab:pdm_sp}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.5cm} X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{MaSP} & \texttt{INT} & PK, IDENTITY(1,1) & Mã sản phẩm tự tăng. \\
+        2 & \texttt{MaLoai} & \texttt{INT} & FK (\texttt{LoaiVong}), NOT NULL & Mã phân loại vòng tay. \\
+        3 & \texttt{TenSP} & \texttt{NVARCHAR(150)} & NOT NULL & Tên hiển thị sản phẩm. \\
+        4 & \texttt{MoTa} & \texttt{NVARCHAR(500)} & NULL & Mô tả chi tiết / thông số thiết kế. \\
+        5 & \texttt{Gia} & \texttt{DECIMAL(18,0)} & NOT NULL, CHECK ($>0$) & Giá bán đơn vị (VNĐ). \\
+        6 & \texttt{SoLuong} & \texttt{INT} & NOT NULL, DEFAULT 0, CHECK & Số lượng tồn kho ($\ge 0$). \\
+        7 & \texttt{HinhAnh} & \texttt{NVARCHAR(255)} & NULL & Tên tệp ảnh trong \texttt{hinh\_anh/}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bảng \texttt{DonHang}: Lưu trữ thông tin đầu đơn đặt hàng}
+Bảng \texttt{DonHang} lưu thông tin người nhận, ngày đặt, phí vận chuyển, trạng thái xử lý và tổng thanh toán (cột \texttt{MaND} cho phép \texttt{NULL} đối với khách đặt nhanh không đăng nhập). Chi tiết trình bày tại Bảng~\ref{tab:pdm_dh_dl} và Bảng~\ref{tab:pdm_dh}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{DonHang}}\label{tab:pdm_dh_dl}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\textwidth}{c c X l c r c r}
+        \toprule
+        \textbf{MaDH} & \textbf{MaND} & \textbf{TenKhach} & \textbf{SoDienThoai} & \textbf{NgayDat} & \textbf{PhiShip} & \textbf{TrangThai} & \textbf{TongTien} \\
+        \midrule
+        31 & 3 & Lê Thị Bảo Ngọc & 0987654323 & 22/12/2026 & 30.000 & Chờ xác nhận & 220.000 \\
+        30 & NULL & Lý Gia Bảo & 0919876540 & 18/12/2026 & 0 & Chờ xác nhận & 1.350.000 \\
+        29 & 2 & Nguyễn Minh Anh & 0901234561 & 03/12/2026 & 0 & Đang giao & 1.290.000 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{DonHang}}\label{tab:pdm_dh}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.6cm} X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{MaDH} & \texttt{INT} & PK, IDENTITY(1,1) & Mã đơn hàng tự tăng. \\
+        2 & \texttt{MaND} & \texttt{INT} & FK (\texttt{NguoiDung}), NULL & Tài khoản đặt (nếu có). \\
+        3 & \texttt{TenKhach} & \texttt{NVARCHAR(100)} & NOT NULL & Họ tên người nhận hàng. \\
+        4 & \texttt{SoDienThoai} & \texttt{NVARCHAR(20)} & NOT NULL & Số điện thoại liên hệ. \\
+        5 & \texttt{DiaChi} & \texttt{NVARCHAR(255)} & NOT NULL & Địa chỉ giao hàng chi tiết. \\
+        6 & \texttt{NgayDat} & \texttt{DATETIME} & NOT NULL, DEFAULT GETDATE() & Thời điểm tạo đơn. \\
+        7 & \texttt{PhiShip} & \texttt{DECIMAL(18,0)} & NOT NULL, DEFAULT 0, CHECK & Phí giao hàng (0 / 30.000~đ). \\
+        8 & \texttt{TrangThai} & \texttt{NVARCHAR(30)} & NOT NULL, DEFAULT, CHECK & 4~trạng thái xử lý đơn. \\
+        9 & \texttt{TongTien} & \texttt{DECIMAL(18,0)} & NOT NULL, CHECK ($\ge 0$) & Tổng tiền thanh toán. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bảng \texttt{ChiTietDonHang}: Lưu trữ từng dòng sản phẩm của đơn hàng}
+Bảng \texttt{ChiTietDonHang} giải quyết mối quan hệ nhiều--nhiều giữa \texttt{DonHang} và \texttt{SanPham}, đồng thời lưu cố định \texttt{DonGia} tại thời điểm đặt để bảo toàn giá trị hóa đơn lịch sử. Minh họa tại Bảng~\ref{tab:pdm_ct_dl} và Bảng~\ref{tab:pdm_ct}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{ChiTietDonHang} (đơn \#30)}\label{tab:pdm_ct_dl}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c c c c r}
+        \toprule
+        \textbf{MaCT} & \textbf{MaDH} & \textbf{MaSP} & \textbf{SoLuong} & \textbf{DonGia (VNĐ)} \\
+        \midrule
+        36 & 30 & 17 & 1 & 480.000 \\
+        46 & 30 & 22 & 1 & 380.000 \\
+        51 & 30 & 25 & 1 & 490.000 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{ChiTietDonHang}}\label{tab:pdm_ct}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.5cm} X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{MaCT} & \texttt{INT} & PK, IDENTITY(1,1) & Mã chi tiết tự tăng. \\
+        2 & \texttt{MaDH} & \texttt{INT} & FK (\texttt{DonHang}), NOT NULL & Đơn hàng chứa dòng hàng. \\
+        3 & \texttt{MaSP} & \texttt{INT} & FK (\texttt{SanPham}), NOT NULL & Sản phẩm được đặt mua. \\
+        4 & \texttt{SoLuong} & \texttt{INT} & NOT NULL, CHECK ($>0$) & Số lượng đặt của món. \\
+        5 & \texttt{DonGia} & \texttt{DECIMAL(18,0)} & NOT NULL, CHECK ($>0$) & Đơn giá tại thời điểm đặt. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bảng \texttt{NguyenLieuThietKe}: Lưu trữ kho nguyên liệu PNG cho xưởng thiết kế}
+Bảng \texttt{NguyenLieuThietKe} phục vụ trực tiếp cho trang \texttt{ThietKeVong.aspx} và \texttt{QuanLyThietKe.aspx}, quản lý 68~món thuộc 3~nhóm (\texttt{DayDeo}: 12, \texttt{Charm}: 41, \texttt{VongChan}: 15) với ảnh chính và ảnh mặt ngang khi xỏ lên vòng (\texttt{HinhTrenVong}). Dữ liệu mẫu và cấu trúc chi tiết trình bày tại Bảng~\ref{tab:pdm_nl_dl} và Bảng~\ref{tab:pdm_nl}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng lưu trữ dữ liệu minh họa của bảng \texttt{NguyenLieuThietKe}}\label{tab:pdm_nl_dl}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\textwidth}{c l X l r l c}
+        \toprule
+        \textbf{MaNL} & \textbf{MaCode} & \textbf{TenNL} & \textbf{Nhom} & \textbf{Gia} & \textbf{HinhAnh} & \textbf{MoBan} \\
+        \midrule
+        1 & \texttt{day-cuoc-1} & Dây cước xoắn \#1 & \texttt{DayDeo} & 40.000 & \texttt{day\_CUOC-1.png} & 1 \\
+        13 & \texttt{vc-vc-1} & Hạt trơn \#1 & \texttt{VongChan} & 15.000 & \texttt{vc\_VC-1.png} & 1 \\
+        17 & \texttt{vc-hoa-1} & Hạt hoa \#1 & \texttt{VongChan} & 25.000 & \texttt{vc\_HOA-1.png} & 1 \\
+        54 & \texttt{charm-banh-2} & Bánh ngọt \#2 & \texttt{Charm} & 55.000 & \texttt{charm\_BANH-2.png} & 1 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng cấu trúc dữ liệu bảng \texttt{NguyenLieuThietKe}}\label{tab:pdm_nl}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{c l l p{3.5cm} X}
+        \toprule
+        \textbf{STT} & \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+        \midrule
+        1 & \texttt{MaNL} & \texttt{INT} & PK, IDENTITY(1,1) & Mã nguyên liệu tự tăng. \\
+        2 & \texttt{MaCode} & \texttt{NVARCHAR(40)} & UNIQUE, NOT NULL & Mã định danh dùng trên Canvas. \\
+        3 & \texttt{TenNL} & \texttt{NVARCHAR(100)} & NOT NULL & Tên hiển thị nguyên liệu. \\
+        4 & \texttt{Nhom} & \texttt{NVARCHAR(20)} & NOT NULL, CHECK & \texttt{DayDeo}/\texttt{Charm}/\texttt{VongChan}. \\
+        5 & \texttt{ChuDe} & \texttt{NVARCHAR(50)} & NULL & Nhóm chủ đề con để lọc. \\
+        6 & \texttt{Gia} & \texttt{DECIMAL(18,0)} & NOT NULL, CHECK ($\ge 0$) & Đơn giá cộng vào vòng. \\
+        7 & \texttt{HinhAnh} & \texttt{NVARCHAR(255)} & NOT NULL & Ảnh PNG chính trong \texttt{studio/}. \\
+        8 & \texttt{HinhTrenVong} & \texttt{NVARCHAR(255)} & NULL & Ảnh PNG góc nhìn xỏ dây. \\
+        9 & \texttt{DangMoBan} & \texttt{BIT} & NOT NULL, DEFAULT 1 & Trạng thái mở bán (ẩn/hiện). \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Các ràng buộc toàn vẹn trên dữ liệu}
+Để bảo đảm dữ liệu nhất quán ở cả tầng CSDL lẫn tầng ứng dụng, hệ thống thiết lập 4~nhóm ràng buộc chính sau:
 \begin{itemize}
-    \item \textbf{Ràng buộc tham chiếu:} \textit{<Liệt kê các khóa ngoại FK giữa các bảng, ví dụ: khóa ngoại \texttt{MaND} ở bảng \texttt{<TENBANG\_MAU>} tham chiếu tới \texttt{MaND} của \texttt{NGUOIDUNG}.>}
-    \item \textbf{Ràng buộc miền giá trị:} \textit{<Liệt kê các ràng buộc \texttt{CHECK}, ví dụ: số lượng $\ge 0$, đơn giá $> 0$, giá trị cột \texttt{VaiTro} chỉ nhận tập giá trị hợp lệ.>}
-    \item \textbf{Các ràng buộc dữ liệu khác:} \textit{<Liệt kê các ràng buộc duy nhất (\texttt{UNIQUE}), nghiệp vụ liên bảng hoặc ràng buộc thời gian nếu có.>}
+    \item \textbf{Ràng buộc tham chiếu (4~khóa ngoại FK):} \texttt{SanPham.MaLoai} $\rightarrow$ \texttt{LoaiVong.MaLoai}; \texttt{DonHang.MaND} $\rightarrow$ \texttt{NguoiDung.MaND} (cho phép \texttt{NULL}); \texttt{ChiTietDonHang.MaDH} $\rightarrow$ \texttt{DonHang.MaDH}; \texttt{ChiTietDonHang.MaSP} $\rightarrow$ \texttt{SanPham.MaSP}. Cả 4~liên kết đều cấu hình \texttt{WillCascadeOnDelete(false)} trong \texttt{ShopVongTayModel.cs}.
+    \item \textbf{Ràng buộc duy nhất và mặc định:} Trường \texttt{TenDangNhap} (bảng \texttt{NguoiDung}) và trường \texttt{MaCode} (bảng \texttt{NguyenLieuThietKe}) được đặt \texttt{UNIQUE}; các trường trạng thái và ngày đặt áp dụng \texttt{DEFAULT} tự động (\texttt{Quyen = N'User'}, \texttt{SoLuong = 0}, \texttt{NgayDat = GETDATE()}, \texttt{PhiShip = 0}, \texttt{TrangThai = N'Chờ xác nhận'}, \texttt{DangMoBan = 1}).
+    \item \textbf{Ràng buộc miền giá trị (10~ràng buộc \texttt{CHECK}):} Được tổng hợp đầy đủ tại Bảng~\ref{tab:rang_buoc_check}.
+    \item \textbf{Ràng buộc nghiệp vụ tại tầng ứng dụng:} Giới hạn tối đa 9~món trên dây thiết kế; kiểm tra tồn kho trước khi tạo đơn; tự động tính phí ship theo mốc 500.000~VNĐ; bắt buộc giữ tối thiểu 1~dây đeo đang mở bán trong \texttt{QuanLyThietKe.aspx}; kiểm tra \texttt{Session["Quyen"] == "Admin"} trước khi vào phân hệ quản trị.
 \end{itemize}
 
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp 10~ràng buộc miền giá trị (\texttt{CHECK}) trong cơ sở dữ liệu}\label{tab:rang_buoc_check}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\textwidth}{c l l X}
+        \toprule
+        \textbf{STT} & \textbf{Bảng} & \textbf{Tên ràng buộc} & \textbf{Biểu thức kiểm tra} \\
+        \midrule
+        1 & \texttt{NguoiDung} & \texttt{CK\_NguoiDung\_Quyen} & \texttt{Quyen IN (N'Admin', N'User')} \\
+        2 & \texttt{SanPham} & \texttt{CK\_SanPham\_Gia} & \texttt{Gia > 0} \\
+        3 & \texttt{SanPham} & \texttt{CK\_SanPham\_SoLuong} & \texttt{SoLuong >= 0} \\
+        4 & \texttt{DonHang} & \texttt{CK\_DonHang\_PhiShip} & \texttt{PhiShip >= 0} \\
+        5 & \texttt{DonHang} & \texttt{CK\_DonHang\_TrangThai} & \texttt{TrangThai IN (N'Chờ xác nhận', N'Đang giao', N'Hoàn thành', N'Đã hủy')} \\
+        6 & \texttt{DonHang} & \texttt{CK\_DonHang\_TongTien} & \texttt{TongTien >= 0} \\
+        7 & \texttt{ChiTietDonHang} & \texttt{CK\_CTDH\_SoLuong} & \texttt{SoLuong > 0} \\
+        8 & \texttt{ChiTietDonHang} & \texttt{CK\_CTDH\_DonGia} & \texttt{DonGia > 0} \\
+        9 & \texttt{NguyenLieuThietKe} & \texttt{CK\_NLTK\_Nhom} & \texttt{Nhom IN (N'DayDeo', N'Charm', N'VongChan')} \\
+        10 & \texttt{NguyenLieuThietKe} & \texttt{CK\_NLTK\_Gia} & \texttt{Gia >= 0} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 \subsection{Diagram}
-Sơ đồ quan hệ giữa các bảng dữ liệu (Database Diagram / ERD) được kết xuất từ SQL Server Management Studio được trình bày tại Hình~\ref{fig:erd_diagram}.
+Sơ đồ quan hệ giữa 6~bảng dữ liệu cùng khóa chính, khóa ngoại, kiểu dữ liệu, lực lượng quan hệ và luồng kết xuất nghiệp vụ từ \texttt{NguyenLieuThietKe} sang \texttt{SanPham} được minh họa trực quan tại Hình~\ref{fig:db_diagram}.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.5cm}{Chèn ảnh tại \texttt{images/database\_diagram.png}\\Database Diagram xuất từ SQL Server}
-    \caption{Sơ đồ quan hệ cơ sở dữ liệu (Database Diagram)}\label{fig:erd_diagram}
+    \includegraphics[width=0.99\linewidth]{hinh_2_5_db_diagram.png}
+    \caption{Sơ đồ quan hệ cơ sở dữ liệu (Database Diagram) 6~bảng \texttt{ShopVongTay}}\label{fig:db_diagram}
 \end{figure}
 
+% =============================================================================
+% 2.4. CÁC GIẢI THUẬT, MODULE XỬ LÝ TIÊU BIỂU
+% =============================================================================
 \section{Các giải thuật, module xử lý tiêu biểu}\label{sec:giai_thuat}
-\textit{[Hướng dẫn: Trình bày 2--3 kỹ thuật hoặc giải thuật nổi bật nhất của đề tài (khớp với phần slide báo cáo 15 phút trên lớp).]}
+Phần này trình bày 4~module có kỹ thuật xử lý đặc trưng nhất trong mã nguồn \texttt{ShopVongTay}. Toàn bộ đoạn mã trích dẫn đều giữ nguyên đúng logic thực tế đang vận hành.
 
-\subsection{Module tìm kiếm, lọc và phân trang dữ liệu}
-\begin{itemize}
-    \item \textbf{Mục tiêu:} Cho phép người dùng tra cứu nhanh, kết hợp lọc đa tiêu chí và phân trang trực tiếp để tối ưu tốc độ hiển thị.
-    \item \textbf{Đầu vào:} Từ khóa tìm kiếm, tiêu chí lọc, chỉ số trang hiện tại và số bản ghi trên mỗi trang.
-    \item \textbf{Các bước xử lý:} Kiểm tra đầu vào $\rightarrow$ Truy vấn có tham số (hoặc các toán tử LINQ \texttt{Where}, \texttt{Contains}, \texttt{OrderBy}) $\rightarrow$ Phân trang dữ liệu $\rightarrow$ Hiển thị lên điều khiển \texttt{GridView} hoặc \texttt{Repeater}.
-\end{itemize}
+\subsection{Module Xưởng tự thiết kế vòng charm}
+Khi người dùng mở trang \texttt{ThietKe/ThietKeVong.aspx}, máy chủ nạp danh sách nguyên liệu đang mở bán từ bảng \texttt{NguyenLieuThietKe}, tuần tự hóa sang JSON rồi ghi vào 3~thẻ \texttt{<asp:HiddenField ClientIDMode="Static">} (\texttt{hfJsonDay}, \texttt{hfJsonCharm}, \texttt{hfJsonVC}). Đồng thời, trang hỗ trợ tham số \texttt{?preset=bear|kitty|phat} để tự động bày sẵn 3~mẫu phối gợi ý từ trang chủ.
 
-\subsection{Module xác thực, phân quyền và xử lý nghiệp vụ cốt lõi}
-Đoạn mã~\ref{lst:auth_sample} minh họa cách bố trí khối mã nguồn C\# chống ngắt đôi trang bằng môi trường \texttt{minipage}. Nhóm có thể thay thế bằng hàm xử lý nghiệp vụ đặc trưng của đề tài.
+Phía trình duyệt, phần tử \texttt{<canvas id="cvVongTay" width="1200" height="360">} ghép lặp sợi dây đeo ngang tại trục giữa \texttt{Y = 180} kèm hiệu ứng làm mờ hai biên trái/phải, ưu tiên sử dụng ảnh góc nhìn \texttt{\_trenvong.png}, căn móc treo cho nhóm charm bạc và tự thu nhỏ tỷ lệ khi tổng số món tiến tới giới hạn \texttt{MAX\_MON = 9}. Tương tác trực tiếp được xử lý bằng Pointer Events~\cite{w3c_canvas_pointer}: kéo-thả đổi chỗ trực tiếp (\textit{live swap}), kéo xuống đáy canvas để xóa món, rê chuột hiện khung nét đứt kèm nút ``$\times$'', và nhấp đúp để nhân đôi đối xứng như minh họa tại Hình~\ref{fig:canvas_layout}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{hinh_2_6_canvas_layout.png}
+    \caption{Sơ đồ bố cục tọa độ HTML5 Canvas (\texttt{1200$\times$360}) và cơ chế Pointer Events}\label{fig:canvas_layout}
+\end{figure}
+
+Khi khách nhấn ``Thêm vào giỏ hàng'', trình duyệt kết xuất bản vẽ vuông \texttt{640$\times$640} dưới dạng chuỗi Base64 gửi về máy chủ. Đoạn mã~\ref{lst:luu_anh_thiet_ke} trích từ \texttt{ThietKeVong.aspx.cs} minh họa bước giải mã ảnh lưu thành tệp \texttt{custom\_*.png} và kiểm tra lại nguyên liệu mở bán cũng như giới hạn 9~món trực tiếp phía máy chủ.
 
 \noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[language={[Sharp]C}, caption={Minh họa kiểm tra phiên đăng nhập và phân quyền trang quản trị}, label={lst:auth_sample}]
-protected void Page_Load(object sender, EventArgs e)
+\begin{lstlisting}[language={[Sharp]C}, caption={Giải mã ảnh Base64 và tính lại tổng tiền vòng tự thiết kế (\texttt{ThietKeVong.aspx.cs})}, label={lst:luu_anh_thiet_ke}]
+private string LuuAnhThietKe(string base64)
 {
-    if (Session["UserName"] == null || Session["Role"] == null)
-    {
-        Response.Redirect("~/Login.aspx");
-        return;
-    }
+    if (string.IsNullOrWhiteSpace(base64))
+        return "charm-hoa-cuc.jpg";
 
-    string role = Session["Role"].ToString();
-    if (!string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase))
+    byte[] bytes = Convert.FromBase64String(base64);
+    string tenFile = "custom_" + DateTime.Now.ToString("yyyyMMddHHmmssfff") + ".png";
+    File.WriteAllBytes(Path.Combine(Server.MapPath("~/hinh_anh/"), tenFile), bytes);
+    return tenFile;
+}
+
+protected void btnThemGio_Click(object sender, EventArgs e)
+{
+    var dsMo = csdl.NguyenLieuThietKes.Where(x => x.DangMoBan).ToList();
+    var dayDeo = dsMo.FirstOrDefault(x => x.Nhom == "DayDeo" && x.MaCode == hfDayDeo.Value.Trim());
+    if (dayDeo == null) { lblLoi.Text = (*@\textcolor{red!70!black}{"Dây đeo đã chọn không còn mở bán!"}@*); return; }
+
+    decimal tongTien = dayDeo.Gia;
+    List<string> tenCacMon = new List<string>();
+    foreach (string item in hfDanhSachMon.Value.Split(','))
     {
-        Response.Redirect("~/AccessDenied.aspx");
-        return;
+        if (tenCacMon.Count >= 9) break;
+        var mon = dsMo.FirstOrDefault(x =>
+            (x.Nhom == "Charm" || x.Nhom == "VongChan") && x.MaCode == item.Trim());
+        if (mon != null) { tongTien += mon.Gia; tenCacMon.Add(mon.TenNL); }
     }
 }
 \end{lstlisting}
 \end{minipage}
 
+\subsection{Module Giỏ hàng, tính phí vận chuyển và lập hóa đơn}
+Tại phân hệ \texttt{KhachHang/GioHang.aspx}, giỏ hàng được lưu trữ trong phiên làm việc \texttt{Session["GioHang"]} dưới dạng danh sách \texttt{List<CartItem>} dùng chung cho cả sản phẩm bán sẵn lẫn vòng tự thiết kế. Trước khi ghi đơn hàng vào SQL Server, hệ thống rà soát tồn kho thực tế của từng sản phẩm và tự động áp dụng quy tắc miễn phí vận chuyển từ 500.000~VNĐ như thể hiện tại Đoạn mã~\ref{lst:dat_hang_ship}. Sau khi lưu xong \texttt{DonHang} và \texttt{ChiTietDonHang}, người dùng được chuyển thẳng sang \texttt{HoaDon.aspx?id=MaDH} định dạng sẵn chuẩn in A4 (\texttt{@media print}).
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language={[Sharp]C}, caption={Kiểm tra tồn kho, tính phí vận chuyển và tạo đơn hàng (\texttt{GioHang.aspx.cs})}, label={lst:dat_hang_ship}]
+foreach (var item in gioHang)
+{
+    var sp = csdl.SanPhams.FirstOrDefault(x => x.MaSP == item.MaSP);
+    if (sp == null || item.SoLuong > sp.SoLuong)
+    {
+        lblKQ.Text = (*@\textcolor{red!70!black}{"Sản phẩm \""}@*) + item.TenSP + (*@\textcolor{red!70!black}{"\" không đủ tồn kho!"}@*);
+        return;
+    }
+}
+
+decimal tamTinh = gioHang.Sum(x => x.ThanhTien);
+decimal phiShip = tamTinh >= 500000 ? 0 : 30000;
+DonHang dh = new DonHang
+{
+    MaND = Session["MaND"] != null ? (int?)Convert.ToInt32(Session["MaND"]) : null,
+    TenKhach = txtTenKhach.Text.Trim(),
+    SoDienThoai = txtSDT.Text.Trim(),
+    DiaChi = txtDiaChi.Text.Trim(),
+    NgayDat = DateTime.Now,
+    PhiShip = phiShip,
+    TrangThai = (*@\textcolor{red!70!black}{"Chờ xác nhận"}@*),
+    TongTien = tamTinh + phiShip
+};
+csdl.DonHangs.Add(dh);
+csdl.SaveChanges();
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Module Dashboard thống kê doanh thu và Chart.js}
+Trang quản trị tổng quan \texttt{Admin/AdminDashboard.aspx} sử dụng truy vấn LINQ to Entities kết nối 3~bảng \texttt{ChiTietDonHang}, \texttt{SanPham} và \texttt{LoaiVong} để tính doanh thu theo tháng, theo dòng sản phẩm và Top~5 vòng bán chạy (loại trừ hoàn toàn các đơn ``Đã hủy''). Riêng 2~chỉ số KPI tổng mẫu sản phẩm và tổng tồn kho được lọc bỏ tiền tố \texttt{[Thiết kế riêng]} để số liệu phản ánh đúng lượng hàng bán sẵn trong kho. Dữ liệu mảng nhãn/giá trị được tuần tự hóa qua \texttt{JavaScriptSerializer} đưa vào 4~\texttt{HiddenField} trước khi Chart.js~\cite{bootstrap_chartjs} vẽ biểu đồ cột và tròn (Đoạn mã~\ref{lst:dashboard_linq}).
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language={[Sharp]C}, caption={Tổng hợp KPI và dữ liệu biểu đồ theo tháng bằng LINQ (\texttt{AdminDashboard.aspx.cs})}, label={lst:dashboard_linq}]
+var dsHopLe = LayDonHangTheoNam().ToList().Where(x => x.TrangThai != (*@\textcolor{red!70!black}{"Đã hủy"}@*)).ToList();
+decimal tongDoanhThu = dsHopLe.Sum(x => (decimal?)x.TongTien) ?? 0;
+lblTongDoanhThu.Text = tongDoanhThu.ToString("N0");
+lblTongDonHang.Text = dsHopLe.Count.ToString();
+
+var spBanSan = csdl.SanPhams.Where(x => x.MoTa == null || !x.MoTa.StartsWith((*@\textcolor{red!70!black}{"[Thiết kế riêng]"}@*)));
+lblTongSanPham.Text = spBanSan.Count().ToString();
+lblTongTonKho.Text = (spBanSan.Sum(x => (int?)x.SoLuong) ?? 0).ToString("N0");
+
+var theoThang = dsHopLe
+    .GroupBy(x => new { x.NgayDat.Year, x.NgayDat.Month })
+    .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
+    .Select(g => new { Nhan = "T" + g.Key.Month + "/" + g.Key.Year, Tong = g.Sum(x => x.TongTien) })
+    .ToList();
+
+JavaScriptSerializer js = new JavaScriptSerializer();
+hfThang.Value = js.Serialize(theoThang.Select(x => x.Nhan).ToList());
+hfDoanhThu.Value = js.Serialize(theoThang.Select(x => x.Tong).ToList());
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Module Quản lý xưởng thiết kế và hiển thị ảnh đơn hàng}
+Trang \texttt{ThietKe/QuanLyThietKe.aspx} được thiết kế 2~tab gồm quản lý kho nguyên liệu PNG thật (tải lên cặp tệp ảnh chính và \texttt{\_trenvong.png} tùy chọn, bật/tắt \texttt{DangMoBan} một chạm) và duyệt danh sách mẫu khách đã tự phối (nút ``Đưa lên Cửa hàng'' gỡ tiền tố \texttt{[Thiết kế riêng]}). Để xưởng thiết kế luôn hoạt động an toàn, hệ thống chặn thao tác ẩn hoặc xóa mẫu dây đeo mở bán cuối cùng như trình bày tại Đoạn mã~\ref{lst:quan_ly_thiet_ke}. Song song đó, trang \texttt{Admin/QuanLyDonHang.aspx} hiển thị ảnh thu nhỏ \texttt{38$\times$38} (bảng trái), ảnh chi tiết \texttt{60$\times$60} (khung phải) kèm nhãn ``Tự thiết kế'' và hộp thoại phóng to \texttt{\#modalXemAnh} giúp quản trị viên đối chiếu đúng chiếc vòng khách đặt.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language={[Sharp]C}, caption={Ràng buộc giữ tối thiểu 1~dây đeo mở bán khi ẩn/hiện nguyên liệu (\texttt{QuanLyThietKe.aspx.cs})}, label={lst:quan_ly_thiet_ke}]
+else if (e.CommandName == "DoiTrangThai")
+{
+    if (nl.DangMoBan && nl.Nhom == "DayDeo")
+    {
+        int soDayMo = csdl.NguyenLieuThietKes.Count(x => x.Nhom == "DayDeo" && x.DangMoBan);
+        if (soDayMo <= 1)
+        {
+            lblKQ.Text = (*@\textcolor{red!70!black}{"Phải giữ lại ít nhất 1 mẫu dây đeo đang mở bán!"}@*);
+            lblKQ.ForeColor = Color.Red;
+            return;
+        }
+    }
+    nl.DangMoBan = !nl.DangMoBan;
+    csdl.SaveChanges();
+    LoadNguyenLieu();
+}
+\end{lstlisting}
+\end{minipage}
+
+% =============================================================================
+% 2.5. PHÁT TRIỂN HỆ THỐNG
+% =============================================================================
 \section{Phát triển hệ thống}\label{sec:phat_trien}
 
 \subsection{Công cụ và môi trường phát triển}
-Các công cụ, nền tảng và môi trường được sử dụng để xây dựng, kiểm thử và triển khai chương trình được tổng hợp tại Bảng~\ref{tab:cong_cu}.
+Quá trình lập trình, gỡ lỗi và kiểm thử website \texttt{ShopVongTay} được thực hiện trên môi trường Windows với bộ công cụ và thư viện tổng hợp tại Bảng~\ref{tab:cong_cu}. Bên cạnh việc hoàn thiện chức năng, nhóm đã chuẩn hóa mã nguồn để đảm bảo biên dịch sạch (\texttt{MSBuild Debug}: 0~lỗi) và hiển thị tiếng Việt ổn định trên Visual Studio: lưu 16/16 tệp \texttt{.Master}/\texttt{.aspx}/\texttt{.ascx} theo chuẩn UTF-8 có BOM, thay các khối \texttt{<script type="application/json">} bằng \texttt{<asp:HiddenField ClientIDMode="Static">}, bổ sung \texttt{// @ts-nocheck} cho các khối \texttt{<script>} nội tuyến và lưu cục bộ thư viện Bootstrap~v5.3.8, Chart.js~v4.4.1~\cite{bootstrap_chartjs}.
 
 \begin{table}[H]
     \centering
-    \caption{Danh sách công cụ và môi trường phát triển hệ thống}\label{tab:cong_cu}
+    \caption{Danh sách công cụ, thư viện và môi trường phát triển hệ thống}\label{tab:cong_cu}
     \footnotesize
-    \setlength{\tabcolsep}{5pt}
-    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
     \begin{tabularx}{\textwidth}{l l X}
         \toprule
-        \textbf{Thành phần} & \textbf{Phiên bản tối thiểu} & \textbf{Vai trò trong dự án} \\
+        \textbf{Thành phần} & \textbf{Phiên bản / Cấu hình} & \textbf{Vai trò trong dự án} \\
         \midrule
-        Visual Studio & 2019 trở lên & Môi trường lập trình, thiết kế giao diện và gỡ lỗi \\
-        SQL Server & 2016 trở lên & Hệ quản trị cơ sở dữ liệu lưu trữ dữ liệu \\
-        ASP.NET Web Forms & .NET Framework 4.7.2+ & Nền tảng xây dựng ứng dụng web ASPX phía máy chủ \\
-        IIS / IIS Express & Theo Visual Studio & Máy chủ chạy thử nghiệm và triển khai ứng dụng \\
-        HTML5 / CSS3 / JS & Chuẩn hiện hành & Xây dựng giao diện và xử lý tương tác phía trình duyệt \\
+        Visual Studio Community & 2022 & Thiết kế, lập trình, biên dịch và gỡ lỗi dự án. \\
+        .NET Framework / Web Forms & v4.7.2 & Nền tảng xây dựng trang ASPX và \textit{code-behind} C\#. \\
+        Roslyn CodeDom Provider & v2.0.1 & Trình biên dịch C\# tích hợp trong ứng dụng web. \\
+        Entity Framework & v6.5.2 & ORM ánh xạ 6~bảng CSDL và thực thi truy vấn LINQ. \\
+        Microsoft SQL Server & \texttt{localhost} & Lưu trữ CSDL \texttt{ShopVongTay} (Integrated Security). \\
+        IIS Express & HTTPS 44382 / HTTP 62391 & Máy chủ web cục bộ chạy thử nghiệm ứng dụng. \\
+        Bootstrap (cục bộ) & v5.3.8 & Hệ thống lưới đáp ứng, bảng biểu và \texttt{Modal}. \\
+        Chart.js (cục bộ) & v4.4.1 & Vẽ biểu đồ cột và tròn trên \texttt{AdminDashboard}. \\
+        Microsoft Edge & Bản hiện hành & Trình duyệt kiểm thử và chụp ảnh giao diện. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Một số giao diện chính của chương trình}
-\textit{[Hướng dẫn: Chụp màn hình ở độ phân giải gốc (100\%), cắt sạch thanh taskbar và các tab trình duyệt không liên quan. Mỗi hình đều kèm mô tả ngắn gọn chức năng chính.]}
+Toàn bộ 12~ảnh giao diện dưới đây được chụp trực tiếp từ hệ thống đang vận hành trên \texttt{IIS Express} (độ phân giải \texttt{1440$\times$900~px}, tỷ lệ thu phóng 100\%) với dữ liệu thật trong SQL Server \texttt{localhost}.
 
-\subsubsection{Giao diện trang chủ người dùng}
-Trang chủ cung cấp thanh điều hướng, khu vực tìm kiếm và danh sách dữ liệu nổi bật cho người dùng như minh họa tại Hình~\ref{fig:ui_home}.
-
-\begin{figure}[H]
-    \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_trang\_chu.png}\\Ảnh chụp giao diện trang chủ (User)}
-    \caption{Giao diện trang chủ phía người dùng}\label{fig:ui_home}
-\end{figure}
-
-\subsubsection{Giao diện trang quản trị (Admin)}
-Trang quản trị cho phép người dùng có quyền \texttt{Admin} thực hiện các thao tác tạo, đọc, cập nhật và xóa dữ liệu (CRUD), quản lý tài khoản và theo dõi báo cáo thống kê như thể hiện tại Hình~\ref{fig:ui_admin}.
+\subsubsection{Nhóm giao diện khách hàng và mua sắm}
+Trang chủ \texttt{TrangChu.aspx} nổi bật với thanh điều hướng chứa nút nhấn ``Tự thiết kế'', khối giới thiệu (\textit{Hero Banner}) kèm trình chiếu ảnh sản phẩm và khu vực điểm nhấn \texttt{studio-spotlight} nền tối--vàng đồng cho phép chọn nhanh 3~mẫu phối gợi ý như thể hiện tại Hình~\ref{fig:ui_hero}.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_admin.png}\\Ảnh chụp giao diện trang quản trị (Admin)}
-    \caption{Giao diện trang quản trị hệ thống}\label{fig:ui_admin}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_7_trang_chu_hero.png}}}
+    \caption{Giao diện Trang chủ --- Header, Hero Banner và khu vực Studio Spotlight}\label{fig:ui_hero}
 \end{figure}
 
-\subsubsection{Các giao diện tiêu biểu khác}
-\textit{[Hướng dẫn: Bổ sung thêm các màn hình nổi bật nhất của đề tài (chi tiết sản phẩm/dịch vụ, giỏ hàng/đặt hàng, trang tương tác đặc trưng, đăng nhập/đăng ký...).]} Minh họa vị trí chèn giao diện tiêu biểu tại Hình~\ref{fig:ui_other}.
+Khi cuộn xuống khu vực danh mục sản phẩm (Hình~\ref{fig:ui_catalog}), khách hàng có thể chuyển nhanh giữa 4~dòng vòng tay (tổng cộng 68~mẫu), tìm kiếm theo tên, lọc theo khoảng giá, sắp xếp và lọc sản phẩm còn hàng.
 
 \begin{figure}[H]
     \centering
-    \khungHinhMau{5.0cm}{Chèn ảnh tại \texttt{images/ui\_tieu\_bieu.png}\\Ảnh chụp các giao diện tiêu biểu khác}
-    \caption{Giao diện chức năng tiêu biểu của chương trình}\label{fig:ui_other}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_8_trang_chu_danh_muc.png}}}
+    \caption{Giao diện Trang chủ --- Danh mục 4~loại vòng và thanh lọc/tìm kiếm}\label{fig:ui_catalog}
 \end{figure}
+
+Trang chi tiết sản phẩm \texttt{KhachHang/ChiTietSanPham.aspx} hiển thị ảnh chính kích thước lớn kèm bộ sưu tập 4~ảnh thu nhỏ góc chụp khác nhau, giá bán, tồn kho thực tế và nút thêm vào giỏ hàng như trình bày tại Hình~\ref{fig:ui_detail}.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_9_chi_tiet_sp.png}}}
+    \caption{Giao diện Chi tiết sản phẩm (bộ sưu tập 4~ảnh)}\label{fig:ui_detail}
+\end{figure}
+
+Điểm nhấn của website là xưởng tự thiết kế vòng charm \texttt{ThietKe/ThietKeVong.aspx}. Hình~\ref{fig:ui_studio} minh họa trạng thái mở sẵn mẫu gợi ý \texttt{?preset=bear} với dây đeo và các charm PNG thật trên HTML5 Canvas ngang, 3~tab chọn nguyên liệu cùng thanh hiển thị giá trực tiếp.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_10_thiet_ke_vong.png}}}
+    \caption{Giao diện Xưởng Tự thiết kế vòng charm (\texttt{?preset=bear})}\label{fig:ui_studio}
+\end{figure}
+
+Trang giỏ hàng \texttt{KhachHang/GioHang.aspx} hiển thị đồng nhất cả mẫu vòng tự thiết kế lẫn mẫu bán sẵn kèm ảnh thu nhỏ, nút tăng/giảm số lượng, tính phí giao hàng tự động (miễn phí tại mốc 500.000~VNĐ) và biểu mẫu nhập thông tin nhận hàng như minh họa tại Hình~\ref{fig:ui_cart}.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_11_gio_hang.png}}}
+    \caption{Giao diện Giỏ hàng gồm mẫu thường và mẫu tự thiết kế}\label{fig:ui_cart}
+\end{figure}
+
+Sau khi đặt hàng thành công hoặc mở từ lịch sử đơn hàng, trang \texttt{KhachHang/\allowbreak HoaDon.aspx} trình bày hóa đơn bán hàng gọn theo khổ giấy A4 kèm nút ``In / Lưu PDF hóa đơn'' có viền rõ ràng (Hình~\ref{fig:ui_invoice}).
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.90\linewidth]{hinh_2_12_hoa_don.png}}}
+    \caption{Giao diện Hóa đơn bán hàng khổ A4 (đơn hàng \#30)}\label{fig:ui_invoice}
+\end{figure}
+
+Đối với khách hàng đã đăng nhập, trang \texttt{KhachHang/DonHangCuaToi.aspx} cho phép theo dõi toàn bộ đơn hàng đã đặt kèm huy hiệu màu thể hiện trạng thái xử lý và nút xem/in lại hóa đơn (Hình~\ref{fig:ui_myorders}).
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_13_don_hang_cua_toi.png}}}
+    \caption{Giao diện Đơn hàng của tôi (tài khoản khách hàng)}\label{fig:ui_myorders}
+\end{figure}
+
+\subsubsection{Giao diện đăng nhập và đăng ký tài khoản}
+Phân hệ \texttt{TaiKhoan/} gồm hai biểu mẫu Đăng nhập (\texttt{Login.aspx}) và Đăng ký tài khoản mới (\texttt{DangKy.aspx}) được thiết kế tối giản, đồng bộ bảng màu kem--vàng đồng với cửa hàng như trình bày cạnh nhau tại Hình~\ref{fig:ui_auth}.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.88\linewidth]{hinh_2_14_dang_nhap_dang_ky.png}}}
+    \caption{Giao diện Đăng nhập và Đăng ký tài khoản}\label{fig:ui_auth}
+\end{figure}
+
+\subsubsection{Nhóm giao diện quản trị hệ thống (Admin)}
+Trang tổng quan \texttt{Admin/AdminDashboard.aspx} hiển thị 4~thẻ KPI (tổng doanh thu, số đơn hợp lệ, 68~sản phẩm bán sẵn cùng 845~sản phẩm tồn kho và 76~sản phẩm đã bán), 2~biểu đồ Chart.js (cột doanh thu theo tháng và vòng cơ cấu doanh thu theo loại), danh sách Top~5 bán chạy và 10~đơn hàng gần đây như thể hiện tại Hình~\ref{fig:ui_dashboard}.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.88\linewidth,height=0.68\textheight,keepaspectratio]{hinh_2_15_admin_dashboard.png}}}
+    \caption{Giao diện Dashboard quản trị và biểu đồ doanh thu Chart.js}\label{fig:ui_dashboard}
+\end{figure}
+
+Trang quản lý sản phẩm \texttt{Admin/QuanLySanPham.aspx} cho phép tìm kiếm, lọc theo loại vòng, theo dõi số lượng tồn kho bằng màu cảnh báo trực quan và thực hiện thêm/sửa/xóa sản phẩm có tải ảnh mới kèm xem trước (Hình~\ref{fig:ui_admin_sp}).
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_16_admin_san_pham.png}}}
+    \caption{Giao diện Quản lý sản phẩm}\label{fig:ui_admin_sp}
+\end{figure}
+
+Trang quản lý đơn hàng \texttt{Admin/QuanLyDonHang.aspx} giúp quản trị viên nhận diện nhanh sản phẩm tự thiết kế qua ảnh thu nhỏ và nhãn ``Tự thiết kế'' ngay ở danh sách bên trái, đồng thời xem ảnh \texttt{60$\times$60} (nhấn để phóng to bằng \texttt{Modal}) cùng thông số chi tiết phối vòng ở khung bên phải như minh họa tại Hình~\ref{fig:ui_admin_dh}.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.92\linewidth]{hinh_2_17_admin_don_hang.png}}}
+    \caption{Giao diện Quản lý đơn hàng hiển thị ảnh sản phẩm tự thiết kế}\label{fig:ui_admin_dh}
+\end{figure}
+
+Cuối cùng, trang quản lý xưởng thiết kế \texttt{ThietKe/QuanLyThietKe.aspx} được tổ chức thành 2~tab trực quan: Tab~1 quản lý kho 68~nguyên liệu PNG thật (lọc, tìm kiếm, thêm/sửa cặp ảnh, ẩn/hiện một chạm) và Tab~2 quản lý danh sách mẫu khách đã thiết kế kèm nút ``Đưa lên Cửa hàng'' hoặc dọn mẫu chưa đặt đơn (Hình~\ref{fig:ui_admin_tk}).
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{gray!45}{white}{\includegraphics[width=0.86\linewidth,height=0.72\textheight,keepaspectratio]{hinh_2_18_admin_quan_ly_thiet_ke.png}}}
+    \caption{Giao diện Quản lý xưởng thiết kế (2~tab: Nguyên liệu PNG \& Mẫu khách)}\label{fig:ui_admin_tk}
+\end{figure}
+
+\subsection{Kiểm thử chức năng chính}
+Nhóm thực hiện kiểm thử hộp đen trên trình duyệt Microsoft Edge đối với 10~kịch bản cốt lõi bao phủ toàn bộ 4~phân hệ. Kết quả kiểm thử thực tế được tổng hợp tại Bảng~\ref{tab:kiem_thu}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kịch bản kiểm thử hộp đen các chức năng chính của hệ thống}\label{tab:kiem_thu}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{c p{2.5cm} p{3.5cm} X c}
+        \toprule
+        \textbf{Mã} & \textbf{Chức năng} & \textbf{Đầu vào / Thao tác} & \textbf{Kết quả mong đợi \& thực tế} & \textbf{Trạng thái} \\
+        \midrule
+        TC01 & Đăng nhập phân quyền & Nhập \texttt{admin/123} và \texttt{user/123}; thử vào \texttt{Admin/} bằng tài khoản \texttt{user}. & Điều hướng đúng vai trò; tài khoản \texttt{user} bị chuyển về \texttt{Login.aspx}. & Đạt \\
+        TC02 & Lọc \& tìm kiếm & Chọn tab ``Lắc tay dây mảnh'', nhập từ khóa và lọc còn hàng. & Hiển thị đúng danh sách sản phẩm khớp điều kiện, đếm lại số mẫu. & Đạt \\
+        TC03 & Chi tiết sản phẩm & Mở \texttt{ChiTietSanPham.aspx?id=6} và nhấn các ảnh thu nhỏ. & Hiển thị đủ 4~ảnh, đổi ảnh chính mượt, nút thêm giỏ đúng tồn kho. & Đạt \\
+        TC04 & Xưởng tự thiết kế & Mở \texttt{?preset=bear}, kéo-thả đổi chỗ charm, thêm quá 9~món. & Đổi thứ tự trực tiếp trên Canvas; chặn thêm khi đủ 9~món trên dây. & Đạt \\
+        TC05 & Xuất ảnh Base64 & Nhấn ``Thêm vào giỏ hàng'' trên xưởng thiết kế. & Tạo tệp \texttt{custom\_*.png}, lưu \texttt{SanPham [Thiết kế riêng]} và vào giỏ. & Đạt \\
+        TC06 & Tính phí vận chuyển & So sánh đơn 220.000~VNĐ và đơn đúng 500.000~VNĐ. & Đơn dưới 500k tính ship 30.000~đ; đơn từ 500k trở lên miễn phí ship. & Đạt \\
+        TC07 & In hóa đơn A4 & Mở \texttt{HoaDon.aspx?id=30} và xem trước bản in. & Bố cục gọn trên 1~trang A4, nút in có viền, ẩn thanh điều hướng khi in. & Đạt \\
+        TC08 & Dashboard Chart.js & Mở \texttt{AdminDashboard.aspx}, lọc năm và xuất CSV. & KPI tách riêng hàng bán sẵn; 2~biểu đồ vẽ đầy đủ; tải được file \texttt{.csv}. & Đạt \\
+        TC09 & Quản lý thiết kế & Tắt \texttt{DangMoBan} dây cuối cùng; bấm ``Đưa lên Cửa hàng''. & Chặn ẩn dây cuối; gỡ tiền tố \texttt{[Thiết kế riêng]} để bán công khai. & Đạt \\
+        TC10 & Ảnh trong đơn hàng & Mở \texttt{QuanLyDonHang.aspx}, chọn đơn \#33 và nhấn ảnh. & Hiện thumbnail, nhãn ``Tự thiết kế'', thông số và phóng to bằng \texttt{Modal}. & Đạt \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
